@@ -1,16 +1,16 @@
 # Installation and configuration
-See [Installation and configuration](https://github.com/PeaceNlove/gispro-python-deploy-manual/wiki/Installation-and-configuration) for instructions on installing and configuring ArcGIS Pro and Jenkins
+See [Installation and configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Installation-and-configuration) for instructions on installing and configuring ArcGIS Pro and Jenkins
 
 # Using the tools
 The gispro-python-deploy toolbox consist of several tools for authoring the deploy configurations and the deploy tool itself:
-* [CreateMapserviceJSONTool](https://github.com/PeaceNlove/gispro-python-deploy-manual/wiki/CreateMapserviceJSONTool)
-* [UpdateMapserviceJSONTool](https://github.com/PeaceNlove/gispro-python-deploy-manual/wiki/UpdateMapserviceJSONTool)
-* [AddDatabaseInfo](https://github.com/PeaceNlove/gispro-python-deploy-manual/wiki/AddDatabaseInfo)
-* [AddSecurityInfo](https://github.com/PeaceNlove/gispro-python-deploy-manual/wiki/AddSecurityInfo)
-* [InstallMapserviceTool](https://github.com/PeaceNlove/gispro-python-deploy-manual/wiki/InstallMapserviceTool)
+* [CreateMapserviceJSONTool](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/CreateMapserviceJSONTool)
+* [UpdateMapserviceJSONTool](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/UpdateMapserviceJSONTool)
+* [AddDatabaseInfo](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddDatabaseInfo)
+* [AddSecurityInfo](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddSecurityInfo)
+* [InstallMapserviceTool](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/InstallMapserviceTool)
 
-The Mapservice configuration is stored in a JSON file. The structure of this file can be found [here](https://github.com/PeaceNlove/gispro-python-deploy-manual/wiki/JSON-configuration)
+The Mapservice configuration is stored in a JSON file. The structure of this file can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/JSON-configuration)
 
-The tools use global configuration file PublishTools.ini to describe the server configurations which the tools use PublishTools.ini. The structure of this file can be found [here](https://github.com/PeaceNlove/gispro-python-deploy-manual/wiki/PublishTools.ini)
+The tools use global configuration file PublishTools.ini to describe the server configurations which the tools use PublishTools.ini. The structure of this file can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/PublishTools.ini)
 
 
