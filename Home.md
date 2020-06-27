@@ -9,7 +9,7 @@ The gispro-python-deploy toolbox consist of several tools for authoring the depl
 * [AddSecurityInfo](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddSecurityInfo)
 * [InstallMapserviceTool](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/InstallMapserviceTool)
 
-# Using the ArcGIS Pro plugin
+# Using the ArcGIS Pro Add-in
 * [Requirements](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddInRequirements)
 * [Export To JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddInExportToJSON)
 * [Import From JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddInImportFromJSON)
