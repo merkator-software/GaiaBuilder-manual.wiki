@@ -1,5 +1,6 @@
 # Export To JSON
 [[images/AddInToolbar.png]]
+
 The Export To JSON function saves the current mapview to JSON and removes the database connections. 
 
 Make sure a Map is visible, this map will be exported. If you have multiple maps in your project, open the map you wish to export from the Catalog Pane
