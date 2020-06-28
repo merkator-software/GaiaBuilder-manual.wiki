@@ -1,12 +1,12 @@
 Key| Type| Values | Description
 --- | --- | --- | --- 
 action | string | "publishSD" | Required, must be publishSD
-antialiasingMode | string | "FASTEST","FAST","NORMAL","BEST","NONE" | Optional, sets the geometry antialiasing mode
+antialiasingMode | string | "FASTEST", "FAST", "NORMAL", "BEST", "NONE" | Optional, sets the geometry antialiasing mode
 aprx | string | | Required, the filename of the ArcGIS Pro document. This file should be in the same directory when publishing from Aprx
 capabilities | string | "Map,Query,Data" | Optional, the map service operations which the service should support, should contain a combination of "Map,Query,Data"
 credits | string | | Optional, the Copyright credits of the mapservice
 dateFieldsRespectsDaylightSavingTime | bool | true / false | Optional, use daylight savings time when using  dateFieldsTimezoneID
-dateFieldsTimezoneID | string | "None","W. Europe Standard Time", etc |  Optional, set the UTC time field to follow a specific time zone
+dateFieldsTimezoneID | string | "None", "W. Europe Standard Time", etc |  Optional, set the UTC time field to follow a specific time zone
 description | string | | Optional, description text of the mapservice
 disableIdentifyRelates | bool | true / false | Optional, enable or disable the display of related information in identify results
 enableDynamicLayers | bool | true / false | Optional, enable or disable dynamic layers
@@ -39,6 +39,6 @@ serviceType | string | "MapServer" | Required, must be MapServer
 sharedSoc | bool | true / false |  Optional, true will publish the service to a Shared Instance SOC on ArcGIS Enterprise 10.7 or higher
 summary | string |  | Required, the summary of the Mapservice
 tags | string |  | Required, comma separated list of tags for the service
-textAntialiasingMode | string | "NORMAL","FORCE","NONE" | Optional, sets the label text antialiasing mode
+textAntialiasingMode | string | "NORMAL", "FORCE", "NONE" | Optional, sets the label text antialiasing mode
 uselimitations | string |  | Optional, use limitation description of the service
  
