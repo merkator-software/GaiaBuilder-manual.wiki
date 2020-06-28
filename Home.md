@@ -5,6 +5,7 @@ See [Installation and configuration](https://github.com/merkator-software/gispro
 The GaiaBuilder python toolbox consist of several tools for authoring the deploy configurations and the deploy tool itself:
 * [CreateMapserviceJSONTool](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/CreateMapserviceJSONTool)
 * [UpdateMapserviceJSONTool](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/UpdateMapserviceJSONTool)
+* [ImportMapserviceJSONTool](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/ImportMapserviceJSONTool)
 * [AddDatabaseInfo](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddDatabaseInfo)
 * [AddSecurityInfo](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddSecurityInfo)
 * [InstallMapserviceTool](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/InstallMapserviceTool)
