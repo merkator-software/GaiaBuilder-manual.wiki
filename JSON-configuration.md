@@ -2,7 +2,7 @@ Key| Type| Values | Description
 --- | --- | --- | --- 
 action | string | "publishSD" | Required, must be publishSD
 antialiasingMode | string | "FASTEST","FAST","NORMAL","BEST","NONE" | Optional, sets the geometry antialiasing mode
-aprx | string | | Required, the filename of the ArcGIS Pro document
+aprx | string | | Required, the filename of the ArcGIS Pro document. This file should be in the same directory when publishing from Aprx
 capabilities | string | "Map,Query,Data" | Optional, the map service operations which the service should support, should contain a combination of "Map,Query,Data"
 credits | string | | Optional, the Copyright credits of the mapservice
 dateFieldsRespectsDaylightSavingTime | bool | true / false | Optional, use daylight savings time when using  dateFieldsTimezoneID
@@ -12,6 +12,8 @@ disableIdentifyRelates | bool | true / false | Optional, enable or disable the d
 enableDynamicLayers | bool | true / false | Optional, enable or disable dynamic layers
 extensions | array | extensionobjects | Required, but can be an empty array, enable and configure Mapservice extensions
 keepAliveInterval | integer | -1 - 3600 | Optional, sets the interval in seconds to check and repair instances. -1 disables the check
+mapx | string | | Required, the filename of the ArcGIS Pro Mapx. This file should be in the same directory when publishing from Mapx and combined with the -m option
+mapxjson | string | | Required, the filename of the ArcGIS Pro Mapx JSON. This file should be in the same directory when publishing from Mapxjson and combined with the -q and -m option
 maxDomainCodeCount | integer |  1 - 1000000 | Optional, sets the maximum number of coded domains
 maxIdleTime | integer |  1 - 86400| Optional, sets the time in seconds an idle Mapservice can be kept running
 maxImageHeight | integer |  256 - 8192 | Optional, sets the maximum image height
@@ -23,8 +25,11 @@ maxStartupTime | integer |  1 - 2400 | Optional, sets the maximum startup time i
 maxUsageTime | integer |  1 - 2400 | Optional, sets the maximum time in seconds an instance can use to process a request before a timeout is returned
 maxWaitTime | integer |  1 - 2400 | Optional, sets the maximum time in seconds an client can wait for a request to be processed before a timeout is returned
 minInstancesPerNode | integer | 0 - 25 | Optional, sets the minimum number of instances of a Mapservice per server
-name
+name | string | | Required, the service name
 portalFolder | string | | Optional, the Portal folder the Mapservice is published to
+portalLogo| string | | Optional, configures the item logo in portal with specified file. This file should be in the same directory
+protected | bool | true / false | Optional, protect the items in portal from accidental removal
+content_status| string | "authoritative" / "deprecated" | Optional, label the content in portal as authoritative or deprecated
 recycleInterval | integer |  1 - 48 | Optional, sets the recycle interval of the service in hours
 recycleStartTime | string | "00:00" - "23:59" | Optional, sets the recycle start time, must be a formatted time string HH:mm
 schemaLockingEnabled | bool | true / false | Optional, enable or disable schema locking by the service
