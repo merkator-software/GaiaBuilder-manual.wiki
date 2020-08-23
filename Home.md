@@ -9,6 +9,7 @@ The GaiaBuilder python toolbox consist of several tools for authoring the deploy
 * [AddDatabaseInfo](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddDatabaseInfo)
 * [AddSecurityInfo](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddSecurityInfo)
 * [InstallMapserviceTool](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/InstallMapserviceTool)
+* [InstallGeoProcessorTool](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/InstallGeoProcessorTool)
 
 # Using the GaiaBuilder ArcGIS Pro Add-in
 * [Requirements](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddInRequirements)
