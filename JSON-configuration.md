@@ -4,6 +4,8 @@ action | string | "publishSD" | Required, must be publishSD
 antialiasingMode | string | "FASTEST", "FAST", "NORMAL", "BEST", "NONE" | Optional, sets the geometry antialiasing mode
 aprx | string | | Required, the filename of the ArcGIS Pro document. This file should be in the same directory when publishing from Aprx
 capabilities | string | "Map,Query,Data" | Optional, the map service operations which the service should support, should contain a combination of "Map,Query,Data"
+content_status| string | "authoritative" / "deprecated" | Optional, label the content in portal as authoritative or deprecated
+contentUser | string |  | Optional, the user account the published content must be assigned to
 credits | string | | Optional, the Copyright credits of the mapservice
 dateFieldsRespectsDaylightSavingTime | bool | true / false | Optional, use daylight savings time when using  dateFieldsTimezoneID
 dateFieldsTimezoneID | string | "None", "W. Europe Standard Time", etc |  Optional, set the UTC time field to follow a specific time zone
@@ -29,7 +31,6 @@ name | string | | Required, the service name
 portalFolder | string | | Optional, the Portal folder the Mapservice is published to
 portalLogo| string | | Optional, configures the item logo in portal with specified file. This file should be in the same directory
 protected | bool | true / false | Optional, protect the items in portal from accidental removal
-content_status| string | "authoritative" / "deprecated" | Optional, label the content in portal as authoritative or deprecated
 recycleInterval | integer |  1 - 48 | Optional, sets the recycle interval of the service in hours
 recycleStartTime | string | "00:00" - "23:59" | Optional, sets the recycle start time, must be a formatted time string HH:mm
 schemaLockingEnabled | bool | true / false | Optional, enable or disable schema locking by the service

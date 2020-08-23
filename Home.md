@@ -15,7 +15,8 @@ The GaiaBuilder python toolbox consist of several tools for authoring the deploy
 * [Export To JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddInExportToJSON)
 * [Import From JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddInImportFromJSON)
 
-The Mapservice configuration is stored in a JSON file. The structure of this file can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/JSON-configuration)
+The Mapservice configuration is stored in a JSON file. The structure of this file can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/JSON-configuration).
+The Geoprocessing Service configuration  can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/GP-JSON-configuration).
 
 The tools use global configuration file PublishTools.ini to describe the server configurations which the tools use PublishTools.ini. The structure of this file can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/PublishTools.ini)
 
