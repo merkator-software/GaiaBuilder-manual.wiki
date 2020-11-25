@@ -41,5 +41,12 @@ sharedSoc | bool | true / false |  Optional, true will publish the service to a 
 summary | string |  | Required, the summary of the Mapservice
 tags | string |  | Required, comma separated list of tags for the service
 textAntialiasingMode | string | "NORMAL", "FORCE", "NONE" | Optional, sets the label text antialiasing mode
-uselimitations | string |  | Optional, use limitation description of the service
+layerDescriptionTemplate | string |  | Optional, template text for individual layer description, placeholders {layerName}, {dataset}, {definitionExpression}. Requires version 1.3
+tableDescriptionTemplate | string |  | Optional, defaults to layerDescriptionTemplate when not present, template text for individual table description, placeholders {layerName}, {dataset}, {definitionExpression}. Requires version 1.3
+layerTitleTemplate | string |  | Optional, template text for individual layer or table title, placeholders {layerName}. Requires version 1.3
+layerSnippetTemplate | string |  | Optional, template text for individual layer or table snippet, placeholders {layerName}. Requires version 1.3
+registerMapserviceLayers | bool | true / false | Optional, register the individual layers in the mapservice as Portal items. Requires version 1.3
+registerMapserviceTables | bool | true / false | Optional, register the individual tables in the mapservice as Portal items. Requires version 1.3
+registerFeatureserviceLayers | bool | true / false | Optional, register the individual layers in the featureservice as Portal items. Requires version 1.3
+registerFeatureserviceTables | bool | true / false | Optional,  register the individual tables in the featureservice as Portal items. Requires version 1.3
  
