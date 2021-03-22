@@ -5,7 +5,7 @@ You can modify this file to change how your items are deployed
 The example below has been generated with a Webmap, Web Mapping Application and Dashboard
 * The first section up to "content_status" contains the global settings applied to all items and environments.
 * The second section "items" contains the input items 
-* The third section "servers" contains the servers or DTAP environment specific settings. A full DTAP is configured in this example and 
+* The third section "servers" contains the servers or DTAP environment specific settings. A full DTAP is configured in this example
 
 ```yaml 
 {
@@ -127,7 +127,7 @@ Key | Type| Values | Description
 action | string | "deployContent" | Required, must be deployContent
 content_status| string | "authoritative" / "deprecated" / "" | Optional, label the content in portal as authoritative or deprecated
 contentUser | string |  | Optional, the user account the published content must be assigned to
-portalFolder | string | | Optional, the Portal folder the Mapservice is published to
+portalFolder | string | | Optional, the Portal folder the content is published to
 portalLogo| string | | Optional, configures the item logo in portal with specified file. This file should be in the same directory
 protected | bool | true / false | Optional, protect the items in portal from accidental removal
 sourcePortal | string |  | The URL of the Portal where the content originated from
@@ -155,6 +155,6 @@ Key | Type | Values | Description
 protected | bool | "true" / "false" / null | Takes presedence over the global protected setting when "true" or "false" is specified
 rewrites  | json dictionary {string:string} | {"key: "value", "secondkey": "secondvalue} | Rewrite inputs. The Deploy script will search and replace the input values with the environment values using key mapping. All keys listed in this object should be present in the Environment keys
 portalLogo| string | | Optional, configures the item logo in portal with specified file. This file should be in the same directory
-portalFolder | string | | Optional, the Portal folder the Mapservice is published to
+portalFolder | string | | Optional, the Portal folder the content is published to
 content_status| string | "authoritative" / "deprecated" / "" | Optional, label the content in portal as authoritative or deprecated
-sharing :json dictionary {string:string / list} | {"esriEveryone": "true / false","organization": "true / false","groups": ["Windmills users" ]}
+sharing :json dictionary {string:string / list} | | {"esriEveryone": "true / false","organization": "true / false","groups": ["Group1","Group2" ]} | Setting esriEveryone to "true" makes the content available to anonymous users. Setting organization to "true" makes the content available to logged in users. groups contains a list of group names, separated by comma.

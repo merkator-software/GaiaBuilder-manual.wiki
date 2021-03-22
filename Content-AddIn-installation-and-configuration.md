@@ -8,6 +8,7 @@
 1. Download the GaiaBuilder Content Add-In for ArcGIS Pro
 2. Doubleclick the GaiaBuilder.ProAddIn.Content.esriAddinX to install the Add-In
 [[images/InstallContentAddIn.png]]
+
 Click install Add-In to confirm
 3. Open ArcGIS Pro
 
