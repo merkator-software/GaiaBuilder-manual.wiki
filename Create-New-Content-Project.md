@@ -1,4 +1,3 @@
-# Create new Content Project
 A content project contains the deploy configuration and the downloaded ArcGIS Enterprise content.
 
 The following item types are officially supported:
@@ -38,10 +37,10 @@ Open ArcGIS Pro, open a project and navigate to the Add-In Section of the Ribbon
 [[images/createcontentproject.png]]
 
 The deploy configuration file and JSON are stored on disk. Next steps:
-1. [Finetune the deploy configuration JSON to optimize your deployment](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/)
+1. [Finetune the deploy configuration JSON to optimize your deployment](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Content-JSON-configuration)
 2. [Commit the content to a GIT repository](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/)
-3. [Update the content from your Development Environment](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddInUpdateContentProject)
-4. [Deploy the content to Test, Acceptance or Production](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddInUploadProject)
+3. [Update the content from your Development Environment](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Update-Content-Project)
+4. [Deploy the content to Test, Acceptance or Production](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Upload-Content-Project)
 
 
 

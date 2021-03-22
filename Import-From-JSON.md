@@ -1,4 +1,3 @@
-# Import From JSON
 [[images/AddInToolbar.png]]
 
 The Import From JSON restores the database connections to create a Mapx file. The Mapx can be imported into the current project or saved to a Mapx file on disk.

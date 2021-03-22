@@ -1,4 +1,3 @@
-# Update Content
 The Update content function uses an existing deploy configuration file to download the latest version from your Portal
 1. Verify you are logged in to the same Portal which was used to create the content project
 2. Click Update Content and select the deploy configuration file from the file browser

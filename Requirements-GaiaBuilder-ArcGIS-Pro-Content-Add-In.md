@@ -1,4 +1,3 @@
-# Requirements GaiaBuilder ArcGIS Pro Add-in
 [[images/AddInContentToolbar.png]]
 * ArcGIS Pro 2.5 or later
 * Unrestricted Add-ins in ArcGIS Pro

@@ -11,18 +11,18 @@ What's included in GaiaBuilder Content:
 See [Content Add-In Installation and configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Content-AddIn-installation-and-configuration) for instructions on installing and configuring the ArcGIS Pro GaiaBuilder Content Add-In
 
 ### Using the GaiaBuilder Content Add-In
-* [Requirements](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Requirements-GaiaBuilder-ArcGIS-Pro-Add-In)
-* [Create New Content Project](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddInCreateNewContentProject)
-* [Update Content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddInUpdateContentProject)
-* [Upload Content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddInUploadProject)
+* [Requirements](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Requirements-GaiaBuilder-ArcGIS-Pro-Content-Add-In)
+* [Create New Content Project](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Create-New-Content-Project)
+* [Update Content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Update-Content-Project)
+* [Upload Content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Upload-Content-Project)
 
 ### JSON project file
-The Content deploy configuration is stored in a JSON file. The structure of this file can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/content-JSON-configuration).
+The Content deploy configuration is stored in a JSON file. The structure of this file can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Content-JSON-configuration).
 
 ### ArcGIS Pro Python Toolbox
-* [Add Environment](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/add-environment)
-* [Remove Item From ItemRegistry](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/remove-item-from-item-registry)
-* Publish Content. Do not use this tool from the Toolbox, use the [Upload Content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddInUploadProject) function from the Add-In instead
+* [Add Environment](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Add-environment)
+* [Remove Item From ItemRegistry](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Remove-item-from-item-registry)
+* Publish Content. Do not use this tool from the Toolbox, use the [Upload Content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Upload-Content-Project) function from the Add-In instead
 
 ## GaiaBuilder Advanced
 What's included in GaiaBuilder Advanced:
@@ -50,17 +50,17 @@ for instructions on configuring GaiaBuilder with Azure Devops or Team Foundation
 The tools use global configuration file GaiaBuilder.ini to describe the server configurations which the tools use GaiaBuilder.ini. The structure of this file can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/GaiaBuilder.ini)
 
 ### Using the GaiaBuilder Map to JSON Add-In
-* [Requirements](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddInRequirements)
-* [Export To JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddInExportToJSON)
-* [Import From JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddInImportFromJSON)
+* [Requirements](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Requirements-GaiaBuilder-ArcGIS-Pro-MapxJSON-Add-In)
+* [Export To JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Export-To-JSON)
+* [Import From JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Import-From-JSON)
 
 ### Service Configuration
-The Mapservice configuration is stored in a JSON file. The structure of this file can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/JSON-configuration).
+The Mapservice configuration is stored in a JSON file. The structure of this file can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Mapservice-JSON-configuration).
 The Geoprocessing Service configuration  can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/GP-JSON-configuration).
 
 ### ArcGIS Pro Python Toolbox
 The GaiaBuilder python toolbox consist of several tools for authoring the deploy configurations:
-* [Create Mapservice JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/CreateMapserviceJSONTool)
-* [Import Mapservice to JSON From Current Portal](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/ImportMapserviceJSONTool)
-* [Add Database Configuration to JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddDatabaseInfo)
-* [Add Security Configuration to JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddSecurityInfo)
+* [Create Mapservice JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Create-Mapservice-JSON)
+* [Import Mapservice to JSON From Current Portal](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Import-Mapservice-to-JSON)
+* [Add Database Configuration to JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Add-Database-Configuration)
+* [Add Security Configuration to JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Add-Security-Configuration)

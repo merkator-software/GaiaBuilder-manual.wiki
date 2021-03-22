@@ -1,4 +1,3 @@
-# Export To JSON
 [[images/AddInToolbar.png]]
 
 The Export To JSON function saves the current mapview to JSON and removes the database connections. 
