@@ -22,6 +22,7 @@ The Content deploy configuration is stored in a JSON file. The structure of this
 ### ArcGIS Pro Python Toolbox
 * [Add Environment](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/add-environment)
 * [Remove Item From ItemRegistry](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/remove-item-from-item-registry)
+* Publish Content. Do not use this tool from the Toolbox, use the [Upload Content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddInUploadProject) function from the Add-In instead
 
 ## GaiaBuilder Advanced
 What's included in GaiaBuilder Advanced:
