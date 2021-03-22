@@ -6,7 +6,9 @@ Upload Content deploys the content to the DTAP Environment of your choice. In th
 
 [[images/update_content.png]]
 
-[[images/update_content.png]]
+[[images/upload_content.png]]
+
+[[images/upload_finished.png]]
 
 
 
