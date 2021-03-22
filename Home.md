@@ -20,8 +20,8 @@ See [Content Add-In Installation and configuration](https://github.com/merkator-
 The Content deploy configuration is stored in a JSON file. The structure of this file can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/content-JSON-configuration).
 
 ### ArcGIS Pro Python Toolbox
-* [CreateMapserviceJSONTool](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/CreateMapserviceJSONTool)
-* [UpdateMapserviceJSONTool](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/UpdateMapserviceJSONTool)
+* [Add Environment](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/add-environment)
+* [Remove Item From ItemRegistry](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/remove-item-from-item-registry)
 
 ## GaiaBuilder Advanced
 What's included in GaiaBuilder Advanced:
@@ -59,17 +59,7 @@ The Geoprocessing Service configuration  can be found [here](https://github.com/
 
 ### ArcGIS Pro Python Toolbox
 The GaiaBuilder python toolbox consist of several tools for authoring the deploy configurations:
-* [CreateMapserviceJSONTool](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/CreateMapserviceJSONTool)
-* [ImportMapserviceJSONTool](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/ImportMapserviceJSONTool)
-* [AddDatabaseInfo](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddDatabaseInfo)
-* [AddSecurityInfo](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddSecurityInfo)
-
-
-
-
-
-
-
-
-
-
+* [Create Mapservice JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/CreateMapserviceJSONTool)
+* [Import Mapservice to JSON From Current Portal](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/ImportMapserviceJSONTool)
+* [Add Database Configuration to JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddDatabaseInfo)
+* [Add Security Configuration to JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddSecurityInfo)
