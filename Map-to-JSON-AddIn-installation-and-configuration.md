@@ -7,7 +7,6 @@
 # Installation
 ## ArcGIS Pro
 1. Download the GaiaBuilder Pro Add-In MapxJSON for ArcGIS Pro
-2. Doubleclick the GaiaBuilder.ProAddIn.MapxJSON.esriAddinX to install the Add-In
+2. Doubleclick the GaiaBuilder.ProAddIn.MapxJSON.esriAddinX to install the Add-In, click Install Add-In to confirm
 [[images/MapJSONAddnin.png]]
-Click install Add-In to confirm
 3. Open ArcGIS Pro and verify the Add-in is installed
