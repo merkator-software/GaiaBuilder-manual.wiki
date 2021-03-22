@@ -1,4 +1,3 @@
-## Remove Item From ItemRegistry
 This tools removes items from the item registry. Run this tool to clean the item registry when an item or service is no longer available in the environment.
 This tool will not remove the actual Portal Item itself!
 

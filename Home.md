@@ -8,7 +8,7 @@ What's included in GaiaBuilder Content:
     2. Rewrite, update and publish JSON Content to ArcGIS Enterprise
 
 ### Installation and configuration
-See [Content Add-In Installation and configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Installation-and-configuration) for instructions on installing and configuring the ArcGIS Pro GaiaBuilder Content Add-In
+See [Content Add-In Installation and configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Content-AddIn-installation-and-configuration) for instructions on installing and configuring the ArcGIS Pro GaiaBuilder Content Add-In
 
 ### Using the GaiaBuilder Content Add-In
 * [Requirements](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/ContentAddInRequirements)

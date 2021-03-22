@@ -1,4 +1,3 @@
-## Add Environment
 This tools adds an environment configuration to the current logged in Portal
 
 1. Select the ArcGIS Enterprise or ArcGIS Online Portal and Sign in to this Portal with Administative Privilege
