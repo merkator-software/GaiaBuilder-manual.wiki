@@ -33,3 +33,9 @@ ArcGIS Pro has different licensing options
 * License Server: If your organization is entitled to floating users licenses for ArcMap, you can convert Pro named user licenses to licenses which you then can configure in your license manager. This works very good with publishing automation.
 * Single license: If your organization is entitled to single licenses for ArcMap, you can convert Pro named user licenses to licenses which you then can configure in ArcGIS Pro. This works very good with publishing automation.
 
+# Configuration
+## GaiaBuilder
+Unzip the GaiaBuilder Python Toolboxes to the local harddrive (C:\GaiaBuilder)
+
+Open GaiaBuilder.ini.template and [configure the ini file](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/GaiaBuilder.ini) . Save the file as GaiaBuilder.ini
+

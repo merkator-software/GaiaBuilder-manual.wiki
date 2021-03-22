@@ -1,24 +1,75 @@
-# Installation and configuration
-See [Installation and configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Installation-and-configuration) for instructions on installing and configuring ArcGIS Pro and Jenkins
+# Introduction
+GaiaBuilder is available as GaiaBuilder Content and GaiaBuilder Advanced.
 
-# Using the tools
-The GaiaBuilder python toolbox consist of several tools for authoring the deploy configurations and the deploy tool itself:
+## GaiaBuilder Content
+What's included in GaiaBuilder Content:
+* GaiaBuilder Content Add-In for ArcGIS Pro
+    1. Download JSON Content from ArcGIS Enterprise
+    2. Rewrite, update and publish JSON Content to ArcGIS Enterprise
+
+### Installation and configuration
+See [Content Add-In Installation and configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Installation-and-configuration) for instructions on installing and configuring the ArcGIS Pro GaiaBuilder Content Add-In
+
+### Using the GaiaBuilder Content Add-In
+* [Requirements](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/ContentAddInRequirements)
+* [Create New Content Project](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddInCreateNewContentProject)
+* [Update Content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddInUpdateContentProject)
+* [Upload Content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddInUploadProject)
+
+### JSON project file
+The Content deploy configuration is stored in a JSON file. The structure of this file can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/content-JSON-configuration).
+
+### ArcGIS Pro Python Toolbox
 * [CreateMapserviceJSONTool](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/CreateMapserviceJSONTool)
 * [UpdateMapserviceJSONTool](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/UpdateMapserviceJSONTool)
-* [ImportMapserviceJSONTool](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/ImportMapserviceJSONTool)
-* [AddDatabaseInfo](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddDatabaseInfo)
-* [AddSecurityInfo](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddSecurityInfo)
-* [InstallMapserviceTool](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/InstallMapserviceTool)
-* [InstallGeoProcessorTool](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/InstallGeoProcessorTool)
 
-# Using the GaiaBuilder ArcGIS Pro Add-in
+## GaiaBuilder Advanced
+What's included in GaiaBuilder Advanced:
+* GaiaBuilder Content Add-In for ArcGIS Pro
+    1. Download JSON Content from ArcGIS Enterprise
+    2. Rewrite, update and publish JSON Content to ArcGIS Enterprise
+* GaiaBuilder Map to JSON Add-in for ArcGIS Pro
+    1. Export maps to JSON
+    2. Import maps from JSON
+    3. Secure credential management with ArcGIS Enterprise
+* GaiaBuilder Python Toolbox for Build Automation
+    1. Rewrite, update and publish JSON Content to ArcGIS Enterprise
+    2. Deploy mapservices and featureservices with Enterprise Geodatabase
+    3. Register layers and services to ArcGIS Enterprise
+    4. Deploy geoprocessing services to ArcGIS Enterprise
+
+### Installation and configuration
+See [Map to JSON Add-In and configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Map-to-JSON-AddIn-installation-and-configuration) for instructions on installing the ArcGIS Pro GaiaBuilder Map to JSON Add-In
+
+See [Build Server Installation and configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Installation-and-configuration-jenkins) for instructions on installing and configuring GaiaBuilder on your build server
+
+See [Azure Devops or TFS Installation and configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Installation-and-configuration-azure-devops) 
+for instructions on configuring GaiaBuilder with Azure Devops or Team Foundation Server
+
+The tools use global configuration file GaiaBuilder.ini to describe the server configurations which the tools use GaiaBuilder.ini. The structure of this file can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/GaiaBuilder.ini)
+
+### Using the GaiaBuilder Map to JSON Add-In
 * [Requirements](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddInRequirements)
 * [Export To JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddInExportToJSON)
 * [Import From JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddInImportFromJSON)
 
+### Service Configuration
 The Mapservice configuration is stored in a JSON file. The structure of this file can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/JSON-configuration).
 The Geoprocessing Service configuration  can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/GP-JSON-configuration).
 
-The tools use global configuration file PublishTools.ini to describe the server configurations which the tools use PublishTools.ini. The structure of this file can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/PublishTools.ini)
+### ArcGIS Pro Python Toolbox
+The GaiaBuilder python toolbox consist of several tools for authoring the deploy configurations:
+* [CreateMapserviceJSONTool](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/CreateMapserviceJSONTool)
+* [ImportMapserviceJSONTool](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/ImportMapserviceJSONTool)
+* [AddDatabaseInfo](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddDatabaseInfo)
+* [AddSecurityInfo](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/AddSecurityInfo)
+
+
+
+
+
+
+
+
 
 

@@ -1,0 +1,160 @@
+# Content deploy configuration
+The Content deploy configuration file contains the instructions for GaiaBuilder on how to deploy the items to your Portal DTAP Environments.
+You can modify this file to change how your items are deployed
+
+The example below has been generated with a Webmap, Web Mapping Application and Dashboard
+* The first section up to "content_status" contains the global settings applied to all items and environments.
+* The second section "items" contains the input items 
+* The third section "servers" contains the servers or DTAP environment specific settings. A full DTAP is configured in this example and 
+
+```yaml 
+{
+  "action": "deployContent",
+  "sourcePortal": "https://dev.yourportal.com/portal/",
+  "sourceGroup": "",
+  "portalLogo": null,
+  "portalFolder": "",
+  "protected": "false",
+  "content_status": "",
+  "items": [
+    {
+      "itemId": "175fdaff23334223a1f4b00c2e04073a",
+      "descriptionjson": "175fdaff23334223a1f4b00c2e04073a.json",
+      "datajson": "175fdaff23334223a1f4b00c2e04073a.data.json",
+      "portalLogo": "175fdaff23334223a1f4b00c2e04073a.ago_downloaded.png",
+      "rewrites": {
+        "server": "https://dev.yourportal.com/server/rest/services/"
+      },
+      "sourceUrl": "https://dev.yourportal.com/portal/sharing/rest/content/items/175fdaff23334223a1f4b00c2e04073a"
+    },
+    {
+      "itemId": "dd5da5f3b4e04412b35ac0a83ff94a9b",
+      "descriptionjson": "dd5da5f3b4e04412b35ac0a83ff94a9b.json",
+      "datajson": "dd5da5f3b4e04412b35ac0a83ff94a9b.data.json",
+      "portalLogo": "dd5da5f3b4e04412b35ac0a83ff94a9b.ago_downloaded.png",
+      "rewrites": {
+        "server": "https://dev.yourportal.com/server/rest/services/"
+      },
+      "sourceUrl": "https://dev.yourportal.com/portal/sharing/rest/content/items/dd5da5f3b4e04412b35ac0a83ff94a9b"
+    },
+    {
+      "itemId": "990c3dba96884f6aac3c989e7ec9b25f",
+      "descriptionjson": "990c3dba96884f6aac3c989e7ec9b25f.json",
+      "datajson": "990c3dba96884f6aac3c989e7ec9b25f.data.json",
+      "portalLogo": "990c3dba96884f6aac3c989e7ec9b25f.ago_downloaded.png",
+      "rewrites": {
+        "server": "https://dev.yourportal.com/server/rest/services/"
+      },
+      "sourceUrl": "https://dev.yourportal.com/portal/apps/View/index.html?appid=990c3dba96884f6aac3c989e7ec9b25f"
+    }
+  ],
+  "servers": {
+    "EDN_D": {
+      "protected": "false",
+      "rewrites": {
+        "server": "https://dev.yourportal.com/server/rest/services/"
+      },
+      "portalLogo": null,
+      "portalFolder": "Windmills",
+      "content_status": null,
+      "sharing": {
+        "esriEveryone": "false",
+        "organization": "false",
+        "groups": [
+          "Windmills users"
+        ]
+      }
+    },
+    "EDN_T": {
+      "protected": "true",
+      "rewrites": {
+        "server": "https://tst.yourportal.com/server/rest/services/"
+      },
+      "portalLogo": null,
+      "portalFolder": "Windmills",
+      "content_status": null,
+      "sharing": {
+        "esriEveryone": "false",
+        "organization": "false",
+        "groups": [
+          "Windmills users"
+        ]
+      }
+    },
+    "EDN_A": {
+      "protected": "true",
+      "rewrites": {
+        "service": "https://acc.yourportal.com/server/rest/services/"
+      },
+      "portalLogo": null,
+      "portalFolder": "Windmills",
+      "content_status": null,
+      "sharing": {
+        "esriEveryone": "false",
+        "organization": "false",
+        "groups": [
+          "Windmills users"
+        ]
+      }
+    },
+    "EDN_P": {
+      "protected": "true",
+      "rewrites": {
+        "server": "https://prd.yourportal.com/server/rest/services/"
+      },
+      "portalLogo": null,
+      "portalFolder": "Windmills",
+      "content_status": "authoritative",
+      "sharing": {
+        "esriEveryone": "false",
+        "organization": "false",
+        "groups": [
+          "Windmills users"
+        ]
+      }
+    }
+  },
+  "sharing": null
+}
+```
+
+
+## Global settings
+The global settings apply to all servers or DTAP Environments. A DTAP Environment setting overrules a global setting.
+
+Key | Type| Values | Description
+--- | --- | --- | --- 
+action | string | "deployContent" | Required, must be deployContent
+content_status| string | "authoritative" / "deprecated" / "" | Optional, label the content in portal as authoritative or deprecated
+contentUser | string |  | Optional, the user account the published content must be assigned to
+portalFolder | string | | Optional, the Portal folder the Mapservice is published to
+portalLogo| string | | Optional, configures the item logo in portal with specified file. This file should be in the same directory
+protected | bool | true / false | Optional, protect the items in portal from accidental removal
+sourcePortal | string |  | The URL of the Portal where the content originated from
+sharing | | | Deprecated
+sourceGroup | | | reserved for future use
+
+
+## Items
+The "items" section contains a list of all the items. This list is used by GaiaBuilder when updating or deploying content. Be careful with the order in which the items are listed. This order defines which items is deployed first to the target environment. Low level items such as webmaps should be deployed first in order to register the unique ItemID for the webmap. Dashboards and Web Mapping Applications can be deployed thereafter and will get the reference to the webmap updated to the new ItemID, thereby maintaining the link between Webmap and Dashboard or Web Mapping Application.
+
+Key | Type | Values | Description
+--- | --- | --- | ---
+itemId | string | | The ItemID of the item in your Portal 
+descriptionjson | string | | Filename of the item metadata. Defaults to itemid.json. Changing the file name on disk is possible and should be changed here as well
+datajson | string | | Filename of the item data. Defaults to itemid.data.json. Changing the file name on disk is possible and should be changed here as well
+portalLogo | string | | Filename of the item logo file. Defaults to itemid.ago_downloaded.png". Changing the file name on disk is possible and should be changed here as well
+rewrites  | json dictionary {string:string} | {"key: "value", "secondkey": "secondvalue} | Rewrite inputs. The Deploy script will search and replace the input values with the environment values using key mapping. All keys listed in this object should be present in the Environment keys
+sourceUrl | string | | The full URL to the item in the source portal
+
+## Servers
+The "servers" section contains a dictionary with all DTAP Environments. These environments can be physically separate servers, but can also (partly) be a virtual DTAP on the same Portal. The DTAP Environment is mapped to the physical server using the Key and the GaiaBuilderEnvRegistry hosted table. The settings are applied to all the items in the item section. When differentiation between items is needed, consider splitting this file into multiple files for each unique configuration.
+
+Key | Type | Values | Description
+--- | --- | --- | ---
+protected | bool | "true" / "false" / null | Takes presedence over the global protected setting when "true" or "false" is specified
+rewrites  | json dictionary {string:string} | {"key: "value", "secondkey": "secondvalue} | Rewrite inputs. The Deploy script will search and replace the input values with the environment values using key mapping. All keys listed in this object should be present in the Environment keys
+portalLogo| string | | Optional, configures the item logo in portal with specified file. This file should be in the same directory
+portalFolder | string | | Optional, the Portal folder the Mapservice is published to
+content_status| string | "authoritative" / "deprecated" / "" | Optional, label the content in portal as authoritative or deprecated
+sharing :json dictionary {string:string / list} | {"esriEveryone": "true / false","organization": "true / false","groups": ["Windmills users" ]}
