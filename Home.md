@@ -42,6 +42,8 @@ What's included in GaiaBuilder Advanced:
 ### Installation and configuration
 See [Map to JSON Add-In and configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Map-to-JSON-AddIn-installation-and-configuration) for instructions on installing the ArcGIS Pro GaiaBuilder Map to JSON Add-In
 
+See [Deploy Patterns](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Deploy-Patterns) for the different deploy patterns for GaiaBuilder Build server configurations
+
 See [Build Server Installation and configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Installation-and-configuration-jenkins) for instructions on installing and configuring GaiaBuilder on your build server
 
 See [Azure Devops or TFS Installation and configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Installation-and-configuration-azure-devops) 
