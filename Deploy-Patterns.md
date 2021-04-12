@@ -43,7 +43,7 @@ This image shows only Test, Acceptance and Production from the DTAP to make the 
 
 ## Virtual DTAP with Jenkins agent
 The Virtual DTAP uses one ArcGIS Enterprise Base deployment. It is adviced to use multiple Enterprise geodatabases (on the same database server) and to use Folders on ArcGIS Server and Portal for ArcGIS to differentiate between the environments. Install ArcGIS Pro with a Single Use license or Floating license together with the GaiaBuilder Python Toolboxes on the Jenkins server. Configure the jobs to use the Python installation that comes with ArcGIS Pro
-[[images/deployment_jenkins_virtual.png]]
+[[images/deployment_jenkins_agent_virtual.png]]
 
 This image shows only Test, Acceptance and Production from the DTAP to make the schema less complicated
 
