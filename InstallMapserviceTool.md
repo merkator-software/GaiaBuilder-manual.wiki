@@ -19,7 +19,5 @@ The following parameters are used as input to the script:
 * -j / buildnumber= Optional default empty, the build number from the buildserver
 * -g / revision= Optional default empty, the git revision number if a git repository is used
 
-Running the tool from ArcGIS Pro:
 
-[[images/InstallMapserviceToolUI.png]]
 
