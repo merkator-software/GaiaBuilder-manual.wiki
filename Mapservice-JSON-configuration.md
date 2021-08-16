@@ -9,10 +9,11 @@ contentUser | string |  | Optional, the user account the published content must 
 credits | string | | Optional, the Copyright credits of the mapservice
 dateFieldsRespectsDaylightSavingTime | bool | true / false | Optional, use daylight savings time when using  dateFieldsTimezoneID
 dateFieldsTimezoneID | string | "None", "W. Europe Standard Time", etc |  Optional, set the UTC time field to follow a specific time zone
-description | string | | Optional, description text of the mapservice
+description | string | | Optional, description text of the mapservice, no (decode) HTML allowed
 disableIdentifyRelates | bool | true / false | Optional, enable or disable the display of related information in identify results
 enableDynamicLayers | bool | true / false | Optional, enable or disable dynamic layers
 extensions | array | extensionobjects | Required, but can be an empty array, enable and configure Mapservice extensions
+FeatureService | object | | Optional, can contain overrides for mapservice or featureservice specific portal configurations, allowed keywords: description, portaldescription, portalTitle, summary, tags
 keepAliveInterval | integer | -1 - 3600 | Optional, sets the interval in seconds to check and repair instances. -1 disables the check
 mapx | string | | Required, the filename of the ArcGIS Pro Mapx. This file should be in the same directory when publishing from Mapx and combined with the -m option
 mapxjson | string | | Required, the filename of the ArcGIS Pro Mapx JSON. This file should be in the same directory when publishing from Mapxjson and combined with the -q and -m option
@@ -26,10 +27,13 @@ maxSampleSize | integer |  1 - 1000000 | Optional, sets the maximum sample size
 maxStartupTime | integer |  1 - 2400 | Optional, sets the maximum startup time in seconds
 maxUsageTime | integer |  1 - 2400 | Optional, sets the maximum time in seconds an instance can use to process a request before a timeout is returned
 maxWaitTime | integer |  1 - 2400 | Optional, sets the maximum time in seconds an client can wait for a request to be processed before a timeout is returned
+MapService | object | | Optional, can contain overrides for mapservice or feature specific portal configurations, allowed keywords: description, portaldescription, portalTitle, summary, tags
 minInstancesPerNode | integer | 0 - 25 | Optional, sets the minimum number of instances of a Mapservice per server
 name | string | | Required, the service name
+portaldescription | string | | Optional, description text for the portal item, this discription can contain json-encoded HTML
 portalFolder | string | | Optional, the Portal folder the Mapservice is published to
 portalLogo| string | | Optional, configures the item logo in portal with specified file. This file should be in the same directory
+portalTitle | string | | Optional, sets a different title for the portal item. 
 protected | bool | true / false | Optional, protect the items in portal from accidental removal
 recycleInterval | integer |  1 - 48 | Optional, sets the recycle interval of the service in hours
 recycleStartTime | string | "00:00" - "23:59" | Optional, sets the recycle start time, must be a formatted time string HH:mm

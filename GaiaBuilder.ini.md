@@ -25,3 +25,4 @@ The first ArcGIS Section is \[TEMPLATE\]. Copy the \[TEMPLATE\] section to \[DEV
 - offline: true / false ,  choose true when your Portal Webadapter is secured with Web-tier authentication and the Python Toolbox has trouble authenticating on Portal
 - publicurl: the hostname and webadaptor with trailing slash to your ArcGIS Server.
 - agsconnectionfile: the ArcGIS Server connection file (.ags) to this server. Create this file with ArcGIS Pro and save it to the connections subdirectory of the GaiaBuilder toolbox
+- usegeoprocessingservice: true / false , choose true when using the GaiaBuilderToolbox Geoprocessing service on ArcGIS Server. The GaiaBuilderToolbox Geoprocessing must be deployed from ArcGIS Pro
