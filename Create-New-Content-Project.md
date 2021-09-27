@@ -32,7 +32,8 @@ Open ArcGIS Pro, open a project and navigate to the Add-In Section of the Ribbon
     5. Enter the group names when the items should be shared with one or more groups (optional)
     6. Enter the portal folder (optional)
 5. Select the source environment from the dropdown menu
-6. Click Import
+6. Optionally, configure the Rewrite Item ID's. These items will not be downloaded locally, but they will be updated using the GaiaBuilder Item Registry.  
+7. Click Import
 
 [[images/createcontentproject.png]]
 
