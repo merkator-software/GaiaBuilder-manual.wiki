@@ -140,7 +140,8 @@ The "items" section contains a list of all the items. This list is used by GaiaB
 
 Key | Type | Values | Description
 --- | --- | --- | ---
-itemId | string | | The ItemID of the item in your Portal 
+itemId | string | | The ItemID of the item in your Portal
+itemIdRewrites | list string |  | List of ItemDS's. The Deploy script will search and replace the ItemID's in this list using the GaiaBuilder Item Registry.
 descriptionjson | string | | Filename of the item metadata. Defaults to itemid.json. Changing the file name on disk is possible and should be changed here as well
 datajson | string | | Filename of the item data. Defaults to itemid.data.json. Changing the file name on disk is possible and should be changed here as well
 portalLogo | string | | Filename of the item logo file. Defaults to itemid.ago_downloaded.png". Changing the file name on disk is possible and should be changed here as well
@@ -158,3 +159,7 @@ portalLogo| string | | Optional, configures the item logo in portal with specifi
 portalFolder | string | | Optional, the Portal folder the content is published to
 content_status| string | "authoritative" / "deprecated" / "" | Optional, label the content in portal as authoritative or deprecated
 sharing :json dictionary {string:string / list} | | {"esriEveryone": "true / false","organization": "true / false","groups": ["Group1","Group2" ]} | Setting esriEveryone to "true" makes the content available to anonymous users. Setting organization to "true" makes the content available to logged in users. groups contains a list of group names, separated by comma.
+
+
+# More informtion 
+More information on how URL's, ItemID's and other texts are updated during the deploy process can be found under [JSON rewrite](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/JSON-rewrite)
