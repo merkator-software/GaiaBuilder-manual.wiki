@@ -23,13 +23,14 @@ minInstancesPerNode | integer | 0 - 25 | Optional, sets the minimum number of in
 name | string | | Required, the service name
 portalFolder | string | | Optional, the Portal folder the Mapservice is published to
 portalLogo| string | | Optional, configures the item logo in portal with specified file. This file should be in the same directory
+printTemplateFolder| string | Required when publishing a Print Geoprocessing service, References the subdirectory where the print template files are (*.pagx)
 protected | bool | true / false | Optional, protect the items in portal from accidental removal
 recycleInterval | integer |  1 - 48 | Optional, sets the recycle interval of the service in hours
 recycleStartTime | string | "00:00" - "23:59" | Optional, sets the recycle start time, must be a formatted time string HH:mm
 serverFolder | string | | Optional, the ArcGIS Server folder the Mapservice is published to
 servers | array | ServerObject | Required, One or more server or environment configurations
 serviceType | string | "GPServer" | Required, must be GPServer
-stageScript | string | | Required,The Python script to import and execute for running the job Tool and publishing the result
+stageScript | string | | Required when publishing a Python Toolbox, The Python script to import and execute for running the job Tool and publishing the result
 summary | string |  | Required, the summary of the Mapservice
 tags | string |  | Required, comma separated list of tags for the service
 toolbox | string | | Required, The fileame of the toolbox to import in the stage script
