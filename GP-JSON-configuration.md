@@ -9,6 +9,7 @@ credits | string | | Optional, the Copyright credits of the mapservice
 description | string | | Optional, description text of the mapservice
 executionType | string | "Asynchronous" / "Synchronous" | Optional, Synchronous for quick tasks and Asynchronous for longer tasks
 extensions | array | extensionobjects | Required, but can be an empty array, enable and configure Mapservice extensions
+jobdir | string| |  | Optional, the jobs directory a geoprocessing service deployed to this ArcGIS Server should use, overrides the default from GaiaBuilder.ini
 keepAliveInterval | integer | -1 - 3600 | Optional, sets the interval in seconds to check and repair instances. -1 disables the check
 maxIdleTime | integer |  1 - 86400| Optional, sets the time in seconds an idle Mapservice can be kept running
 maxImageHeight | integer |  256 - 8192 | Optional, sets the maximum image height
@@ -21,6 +22,7 @@ maxUsageTime | integer |  1 - 2400 | Optional, sets the maximum time in seconds 
 maxWaitTime | integer |  1 - 2400 | Optional, sets the maximum time in seconds an client can wait for a request to be processed before a timeout is returned
 minInstancesPerNode | integer | 0 - 25 | Optional, sets the minimum number of instances of a Mapservice per server
 name | string | | Required, the service name
+outputdir| string | | Optional, the output directory a geoprocessing service deployed to this ArcGIS Server should use, overrides the default from GaiaBuilder.ini
 portalFolder | string | | Optional, the Portal folder the Mapservice is published to
 portalLogo| string | | Optional, configures the item logo in portal with specified file. This file should be in the same directory
 printTemplateFolder| string | Required when publishing a Print Geoprocessing service, References the subdirectory where the print template files are (*.pagx)

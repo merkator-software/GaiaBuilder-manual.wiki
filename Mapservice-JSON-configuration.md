@@ -30,6 +30,7 @@ maxWaitTime | integer |  1 - 2400 | Optional, sets the maximum time in seconds a
 MapService | object | | Optional, can contain overrides for mapservice or feature specific portal configurations, allowed keywords: description, portaldescription, portalTitle, summary, tags
 minInstancesPerNode | integer | 0 - 25 | Optional, sets the minimum number of instances of a Mapservice per server
 name | string | | Required, the service name
+outputdir| string | | Optional, the output directory a geoprocessing service deployed to this ArcGIS Server should use, overrides the default from GaiaBuilder.ini
 portaldescription | string | | Optional, description text for the portal item, this discription can contain json-encoded HTML
 portalFolder | string | | Optional, the Portal folder the Mapservice is published to
 portalLogo| string | | Optional, configures the item logo in portal with specified file. This file should be in the same directory
