@@ -3,7 +3,9 @@ Key| Type| Values | Description
 action | string | "publishSD" | Required, must be publishSD
 antialiasingMode | string | "FASTEST", "FAST", "NORMAL", "BEST", "NONE" | Optional, sets the geometry antialiasing mode
 aprx | string | | Required, the filename of the ArcGIS Pro document. This file should be in the same directory when publishing from Aprx
+cachedirectory | string | | Optional, the ArcGIS Server directory to use to store the map service cache
 capabilities | string | "Map,Query,Data" | Optional, the map service operations which the service should support, should contain a combination of "Map,Query,Data"
+categories | array | string | categories is specified with an array that lists all content categories to update on the item, each with full hierarchical path prefixed with /. 
 content_status| string | "authoritative" / "deprecated" | Optional, label the content in portal as authoritative or deprecated
 contentUser | string |  | Optional, the user account the published content must be assigned to
 cpuMin | string | | Optional, sets the minimum CPU resource allocation for the microservice (ArcGIS Enterprise on Kubernetes only)
@@ -16,6 +18,9 @@ disableIdentifyRelates | bool | true / false | Optional, enable or disable the d
 enableDynamicLayers | bool | true / false | Optional, enable or disable dynamic layers
 extensions | array | extensionobjects | Required, but can be an empty array, enable and configure Mapservice extensions
 FeatureService | object | | Optional, can contain overrides for mapservice or featureservice specific portal configurations, allowed keywords: description, portaldescription, portalTitle, summary, tags
+forcedeletetiles | bool | true / false | Optional, deletes the existing tiles on a tiled mapservice cache
+forcedeletecache | bool | true / false | Optional, deletes the tiled mapservice cache
+forcecreatetiles | bool | true / false | Optional, recreates all tiles on a new or existing tiled mapservice cache
 keepAliveInterval | integer | -1 - 3600 | Optional, sets the interval in seconds to check and repair instances. -1 disables the check
 mapx | string | | Required, the filename of the ArcGIS Pro Mapx. This file should be in the same directory when publishing from Mapx and combined with the -m option
 mapxjson | string | | Required, the filename of the ArcGIS Pro Mapx JSON. This file should be in the same directory when publishing from Mapxjson and combined with the -q and -m option
@@ -32,6 +37,7 @@ maxWaitTime | integer |  1 - 2400 | Optional, sets the maximum time in seconds a
 MapService | object | | Optional, can contain overrides for mapservice or feature specific portal configurations, allowed keywords: description, portaldescription, portalTitle, summary, tags
 memoryMin | string | | Optional, sets the minimum memory resource allocation for the microservice (ArcGIS Enterprise on Kubernetes only)
 memoryMax | string | | Optional, sets the maximum memory resource allocation for the microservice (ArcGIS Enterprise on Kubernetes only)
+metadatafromlayer | bool | true / false | Optional, reads the metadata from the layer in the Enterprise Geodatabase. Setting summary, portalTitle, portaldescription, tags,credits or uselimitations in this configuration overrules the metadata from the database. 
 minInstancesPerNode | integer | 0 - 25 | Optional, sets the minimum number of instances of a Mapservice per server
 name | string | | Required, the service name
 outputdir| string | | Optional, the output directory a geoprocessing service deployed to this ArcGIS Server should use, overrides the default from GaiaBuilder.ini
@@ -46,12 +52,14 @@ replicaMin | integer | | Optional, 	sets the minimum number of replicas for the 
 replicaMax | integer | | Optional, 	sets the maximum number of replicas for the microservice (ArcGIS Enterprise on Kubernetes only)
 schemaLockingEnabled | bool | true / false | Optional, enable or disable schema locking by the service
 serverFolder | string | | Optional, the ArcGIS Server folder the Mapservice is published to
-servers | array | ServerObject | Required, One or more server or environment configurations
+servers | object | ServerObject | Required, One or more server or environment configurations
 serviceType | string | "MapServer" | Required, must be MapServer
 sharedSoc | bool | true / false |  Optional, true will publish the service to a Shared Instance SOC on ArcGIS Enterprise 10.7 or higher
-summary | string |  | Required, the summary of the Mapservice
-tags | string |  | Required, comma separated list of tags for the service
+summary | string |  | Required (optional with metadatafromlayer set to true), the summary of the Mapservice
+tags | string |  | Required (optional with metadatafromlayer set to true), comma separated list of tags for the service
 textAntialiasingMode | string | "NORMAL", "FORCE", "NONE" | Optional, sets the label text antialiasing mode
+tilingscheme | TilingSchemeObject | | Optional, the settings for a tiles mapservice cache. 
+uselimitations | string | | Optional, use limitations text of the mapservice
 layerDescriptionTemplate | string |  | Optional, template text for individual layer description, placeholders {layerName}, {dataset}, {definitionExpression}. Requires version 1.3
 tableDescriptionTemplate | string |  | Optional, defaults to layerDescriptionTemplate when not present, template text for individual table description, placeholders {layerName}, {dataset}, {definitionExpression}. Requires version 1.3
 layerTitleTemplate | string |  | Optional, template text for individual layer or table title, placeholders {layerName}. Requires version 1.3
@@ -60,4 +68,30 @@ registerMapserviceLayers | bool | true / false | Optional, register the individu
 registerMapserviceTables | bool | true / false | Optional, register the individual tables in the mapservice as Portal items. Requires version 1.3
 registerFeatureserviceLayers | bool | true / false | Optional, register the individual layers in the featureservice as Portal items. Requires version 1.3
 registerFeatureserviceTables | bool | true / false | Optional,  register the individual tables in the featureservice as Portal items. Requires version 1.3
- 
+
+
+### ServerObject
+Any of the properties above can be re-used in the serverobject and this overwrites the global setting
+
+Serverobject use the environment name as the Key Value
+
+Key| Type| Values | Description
+--- | --- | --- | --- 
+datasources array | | Optional, instructions on how to update the datasources in the Layer of the Map
+sharing | object | {"public": "true"\"false","organization":"true"\"false","groups":[]} | Required, Sharing configuration, the group names 
+
+
+### TilingSchemeObject
+Key| Type| Values | Description
+--- | --- | --- | --- 
+numOfScales | integer |  1 - 20 | Required, the number of scale levels in the tile cache
+scales | array |  double | Required, the scales in the mapservice cache
+dots_per_inch | integer |  75 - 300 | Required, the dpi of the tiles, most often 96 dpi is used
+tileOrigin_x | double |  1 - 20 | Required, the tiling scheme X origin 
+tileOrigin_y | double |  1 - 20 | Required, the tiling scheme Y origin 
+tile_size | string |  "128 x 128", "256 x 256","512 x 512","1024 x 1024"  | Required, the size in pixels of the tile images
+cache_tile_format | string |  "PNG", "PNG8", "PNG24", "PNG32", "JPEG" and "MIXED" | Required, the image format
+tileCompressionQuality | integer |  1 - 100 | Required,  the image compression for JPEG , possible values are 1-100, when one of the PNG formats is used, this value is ignored
+storage_format | string |  "COMPACT", "EXPLODED"  | Required, "COMPACT" (Tiles will be grouped into large files called bundles. This storage format is efficient in terms of storage and mobility.)  or "EXPLODED" 
+update_extent | string |  "MAXOF","MINOF",string with space delimited string of coordinates | Required, "MAXOF" (The maximum extent of all inputs will be used.), "MINOF" (The minimum area common to all inputs will be used.) or a string with space delimited string of coordinates—The extent of the specified string will be used. Coordinates are expressed in the order of x-min, y-min, x-max, y-max.
+num_of_caching_service_instances | integer |  1 - 3 | Required, the number of caching instances used for generating or deleting cache tiles
