@@ -8,6 +8,7 @@ capabilities | string | "Map,Query,Data" | Optional, the map service operations 
 categories | array | string | categories is specified with an array that lists all content categories to update on the item, each with full hierarchical path prefixed with /. 
 content_status| string | "authoritative" / "deprecated" | Optional, label the content in portal as authoritative or deprecated
 contentUser | string |  | Optional, the user account the published content must be assigned to
+copydata | bool | true / false | Optional, True allows data to be copied to ArcGIS Server when the data is not available using the server datastores. False will fail the deploy when the data is not available using the server datastores. 
 cpuMin | string | | Optional, sets the minimum CPU resource allocation for the microservice (ArcGIS Enterprise on Kubernetes only)
 cpuMax | string | | Optional, sets the maximum CPU resource allocation for the microservice (ArcGIS Enterprise on Kubernetes only)
 credits | string | | Optional, the Copyright credits of the mapservice
@@ -78,7 +79,7 @@ Serverobject use the environment name as the Key Value
 Key| Type| Values | Description
 --- | --- | --- | --- 
 datasources array | | Optional, instructions on how to update the datasources in the Layer of the Map
-sharing | object | {"public": "true"\"false","organization":"true"\"false","groups":[]} | Required, Sharing configuration, the group names 
+sharing :json dictionary {string:string / list} | | {"esriEveryone": "true / false","organization": "true / false","groups": ["Group1","Group2" ]} ,"managementgroups" :[ "Shared update group"]| Setting esriEveryone to "true" makes the content available to anonymous users. Setting organization to "true" makes the content available to logged in users. groups contains a list of group names, separated by comma, managementgroups contains a list of group names with the Shared Update capability set
 
 
 ### TilingSchemeObject

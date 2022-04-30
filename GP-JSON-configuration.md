@@ -37,4 +37,12 @@ summary | string |  | Required, the summary of the Mapservice
 tags | string |  | Required, comma separated list of tags for the service
 toolbox | string | | Required, The fileame of the toolbox to import in the stage script
 uselimitations | string |  | Optional, use limitation description of the service
- 
+
+### ServerObject
+Any of the properties above can be re-used in the serverobject and this overwrites the global setting
+
+Serverobject use the environment name as the Key Value
+
+Key| Type| Values | Description
+--- | --- | --- | --- 
+sharing :json dictionary {string:string / list} | | {"esriEveryone": "true / false","organization": "true / false","groups": ["Group1","Group2" ]} ,"managementgroups" :[ "Shared update group"]| Setting esriEveryone to "true" makes the content available to anonymous users. Setting organization to "true" makes the content available to logged in users. groups contains a list of group names, separated by comma, managementgroups contains a list of group names with the Shared Update capability set
