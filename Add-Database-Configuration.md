@@ -1,1 +1,1 @@
-[images/AddDatabaseInfoUI.png](images/AddDatabaseInfoUI.png)
+![images/AddDatabaseInfoUI.png](images/AddDatabaseInfoUI.png)
