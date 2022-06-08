@@ -28,7 +28,7 @@ Click install Add-In to confirm
     - The Environment alias is will be displayed in ArcGIS Pro, this can contain spaces
     - Enter the default rewrites. For more information see rewrites
     - Enter a number to sort the Environments on. 
-[[images/AddEnvironment.png]]
+[[images/AddEnvironmentTool.png]]
 5. Click Run to Configure the Environment
 6. Repeat step 4 and 5 for each (upstream) ArcGIS Enterprise Environment
 7. When your Environments are separate installations on different servers,  go to step 1 and Sign in to your next Environment and repeat steps 1 - 6 there
