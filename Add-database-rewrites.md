@@ -5,7 +5,8 @@ This tool can only be run after you've run  [Add Environment Tool](https://githu
 1. Select the ArcGIS Enterprise or ArcGIS Online Portal and Sign in to this Portal with Administative Privilege
 2. Open the Geoprocessing Pane
 3. Open the GaiaBuilder Map Publishing Toolbox
-![images/PublishServertoolbox.png.png](images/PublishServertoolbox.png.png)
+
+![images/PublishServertoolbox.png](images/PublishServertoolbox.png)
 4. Open the Add Database rewrites for SQLServer to the GaiaBuilder Environmentregistry
     - Enter (part of) the hostname of the SQL server instance under Source Server
     - Enter (part of) the database name under Source Database
@@ -13,6 +14,7 @@ This tool can only be run after you've run  [Add Environment Tool](https://githu
     - Enter (part of) the hostname of the SQL server instance under Server
     - Enter (part of) the database name under Database
     - Click Add another if when you want to add rewrites to another environment. 
+
 ![images/AddDatabaseRewrites.png](images/AddDatabaseRewrites.png)
 5. Click Run to Configure the Environment
 6. Repeat step 4 and 5 for each (upstream) ArcGIS Enterprise Environment

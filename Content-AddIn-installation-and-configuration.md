@@ -7,6 +7,7 @@
 ## ArcGIS Pro
 1. Download the GaiaBuilder Content Add-In for ArcGIS Pro
 2. Doubleclick the GaiaBuilder.ProAddIn.Content.esriAddinX to install the Add-In
+
 ![images/InstallContentAddIn.png](images/InstallContentAddIn.png)
 
 Click install Add-In to confirm
@@ -17,6 +18,7 @@ Click install Add-In to confirm
 1. Select the ArcGIS Enterprise or ArcGIS Online Portal and Sign in to this Portal with Administative Privilege
 2. Open the Geoprocessing Pane
 3. Open the GaiaBuilder Content Publishing Toolbox
+
 ![images/ContentToolbox.png](images/ContentToolbox.png)
 4. Open the Add Environment Tool
     - The Portal Url will be populated with the current Portal
@@ -28,6 +30,7 @@ Click install Add-In to confirm
     - The Environment alias is will be displayed in ArcGIS Pro, this can contain spaces
     - Enter the default rewrites. For more information see rewrites
     - Enter a number to sort the Environments on. 
+
 ![images/AddEnvironmentTool.png](images/AddEnvironmentTool.png)
 5. Click Run to Configure the Environment
 6. Repeat step 4 and 5 for each (upstream) ArcGIS Enterprise Environment
