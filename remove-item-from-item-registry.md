@@ -6,6 +6,7 @@ This tool will not remove the actual Portal Item itself!
 3. Open the GaiaBuilder Content Publishing Toolbox
 
 ![images/ContentToolbox.png](images/ContentToolbox.png)
+
 4. Remove Item From ItemRegistry Tool
     - Enter the identifier, this can be a name, ItemID or URL of the Item
     - Select the identifier type:
@@ -17,4 +18,5 @@ This tool will not remove the actual Portal Item itself!
     - Dryrun: A Dryrun will only report the records which match with the specified identifier. Review the report carefully and proceed with Dryrun unchecked to delete the found items
 
 ![images/RemoveItem.png](images/RemoveItem.png)
+
 5. Click Run to Remove the Items from the ItemRegistry. 

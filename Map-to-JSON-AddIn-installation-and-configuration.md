@@ -10,4 +10,5 @@
 2. Doubleclick the GaiaBuilder.ProAddIn.MapxJSON.esriAddinX to install the Add-In, click Install Add-In to confirm
 
 ![images/MapJSONAddnin.png](images/MapJSONAddnin.png)
+
 3. Open ArcGIS Pro and verify the Add-in is installed
