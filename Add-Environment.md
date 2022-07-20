@@ -5,6 +5,7 @@ This tools adds an environment configuration to the current logged in Portal
 3. Open the GaiaBuilder Content Publishing Toolbox]
 
 ![images/ContentToolbox.png](images/ContentToolbox.png)
+
 4. Open the Add Environment Tool
     - The Portal Url will be populated with the current Portal
     - The ArcGIS Server URL is optional, enter the public URL of a federated ArcGIS Server when using GaiaBuilder Map Publishing
@@ -17,5 +18,6 @@ This tools adds an environment configuration to the current logged in Portal
     - Enter a number to sort the Environments on. 
 
 ![images/AddEnvironmentTool.png](images/AddEnvironmentTool.png)
+
 5. Click Run to Configure the Environment
 6. Repeat step 4 and 5 for each (upstream) ArcGIS Enterprise Environment

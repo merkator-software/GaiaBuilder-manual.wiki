@@ -41,10 +41,12 @@ This tool can only be run after you've run  [Add Environment Tool](https://githu
 3. Open the GaiaBuilder Map Publishing Toolbox
 
 ![images/PublishServertoolbox.png](images/PublishServertoolbox.png)
+
 4. Open the Create GaiaBuilder.ini from Environmentregistry Tool
 5. Select the location where you want to save the file 
 
 ![images/CreateIniFile.png](images/CreateIniFile.png)
+
 6. Click Run
 7. Not all advanced settings are available via the Environment Registry. Review and adjust the ini file before applying it. 
 
