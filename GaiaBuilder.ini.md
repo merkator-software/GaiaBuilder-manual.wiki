@@ -28,3 +28,22 @@ The first ArcGIS Section is \[TEMPLATE\]. Copy the \[TEMPLATE\] section to \[DEV
 - usegeoprocessingservice: true / false , choose true when using the GaiaBuilderToolbox Geoprocessing service on ArcGIS Server. The GaiaBuilderToolbox Geoprocessing must be deployed from ArcGIS Pro
 - jobdir: the jobs directory a geoprocessing service deployed to this ArcGIS Server should use by default
 - outputdir: the output directory a geoprocessing service deployed to this ArcGIS Server should use by default
+- disable_code_import: true / false, prevents the build server and ArcGIS Enterprise from running custom code. This will block publishing Geoprocessing Services
+- toolboxname : the name of the toolbox in ArcGIS Enterprise, default is GaiaBuilderToolbox. This setting can be used to deploy the GaiaBuilder Geoprocessing service to different federated servers in the same ArcGIS Enterprise and is used to resolve the service on a specific server. Rename the GaiaBuilderToolbox in ArcGIS Enterprise accordingly.
+
+## Geoprocessing tool  
+It is possible to create the ini file from the settings in the GaiaBuilder Environment Registry. 
+
+This tool can only be run after you've run  [Add Environment Tool](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Add-Environment) from GaiaBuilder Content Publishing Toolbox 
+
+1. Select the ArcGIS Enterprise or ArcGIS Online Portal and Sign in to this Portal with Administative Privilege
+2. Open the Geoprocessing Pane
+3. Open the GaiaBuilder Map Publishing Toolbox
+![images/PublishServertoolbox.png.png](images/PublishServertoolbox.png.png)
+4. Open the Create GaiaBuilder.ini from Environmentregistry Tool
+5. Select the location where you want to save the file 
+6. Click Run
+7. Not all advanced settings are available via the Environment Registry. Review and adjust the ini file before applying it. 
+
+
+

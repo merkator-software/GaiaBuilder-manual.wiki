@@ -1,6 +1,6 @@
 This tools adds the Security Info to an existing JSON configuration file.
 
-[[images/AddSecurityInfoUI.png]]
+![images/AddSecurityInfoUI.png](images/AddSecurityInfoUI.png)
 * Select json configuration file: navigate to the JSON file where the security settings will be added
 * Everyone: makes the Mapservice available to everyone without logging in
 * Organization: makes the Mapservice available to users of ArcGIS Enterprise or logged in users

@@ -4,11 +4,11 @@ Upload Content deploys the content to the DTAP Environment of your choice. In th
 3. Select the target environment to upload the content to and click Upload
 4. Wait until the deploy process is complete. You can review the Geoprocessing Task log from ArcGIS Pro or from the LOG folder in you project folder
 
-[[images/update_content.png]]
+![images/update_content.png](images/update_content.png)
 
-[[images/upload_content.png]]
+![images/upload_content.png](images/upload_content.png)
 
-[[images/upload_finished.png]]
+![images/upload_finished.png](images/upload_finished.png)
 
 
 

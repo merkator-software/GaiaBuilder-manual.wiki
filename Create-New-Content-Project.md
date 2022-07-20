@@ -35,7 +35,7 @@ Open ArcGIS Pro, open a project and navigate to the Add-In Section of the Ribbon
 6. Optionally, configure the Rewrite Item ID's. These items will not be downloaded locally, but they will be updated using the GaiaBuilder Item Registry.  
 7. Click Import
 
-[[images/createcontentproject.png]]
+![images/createcontentproject.png](images/createcontentproject.png)
 
 The deploy configuration file and JSON are stored on disk. Next steps:
 1. [Finetune the deploy configuration JSON to optimize your deployment](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Content-JSON-configuration)

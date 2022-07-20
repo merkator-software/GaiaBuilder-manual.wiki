@@ -1,4 +1,4 @@
-[[images/AddInContentToolbar.png]]
+![images/AddInContentToolbar.png](images/AddInContentToolbar.png)
 * ArcGIS Pro 2.5 or later
 * Unrestricted Add-ins in ArcGIS Pro
 * ArcGIS Enterprise base deployment 
