@@ -26,6 +26,8 @@ The first ArcGIS Section is \[TEMPLATE\]. Copy the \[TEMPLATE\] section to \[DEV
 - publicurl: the hostname and webadaptor with trailing slash to your ArcGIS Server.
 - agsconnectionfile: the ArcGIS Server connection file (.ags) to this server. Create this file with ArcGIS Pro and save it to the connections subdirectory of the GaiaBuilder toolbox
 - usegeoprocessingservice: true / false , choose true when using the GaiaBuilderToolbox Geoprocessing service on ArcGIS Server. The GaiaBuilderToolbox Geoprocessing must be deployed from ArcGIS Pro
+- publishonserver: true / false  , default is true, choose to publish the service definition file using the GaiaBuilderToolbox Geoprocessing service, choose false to publish the service definition file from the build server. The latter requires administrative access to be enabled on the webadaptor and can be used when publishing from the GP Service isn't working
+- force_server: true / false  , default is false, this option will initialize the ArcGIS Server object for publishing the mapservice using the serverurl of this Environment and will ignore the ArcGIS Server objects from the GIS. Set this to true when using the GIS server object gives warnings on initializing.
 - jobdir: the jobs directory a geoprocessing service deployed to this ArcGIS Server should use by default
 - outputdir: the output directory a geoprocessing service deployed to this ArcGIS Server should use by default
 - disable_code_import: true / false, prevents the build server and ArcGIS Enterprise from running custom code. This will block publishing Geoprocessing Services

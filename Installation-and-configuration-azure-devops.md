@@ -5,6 +5,7 @@
 
 # Prerequisites
 * ArcGIS Server 10.5 or higher is installed and configured on the Windows Server. The ArcGIS Server Site can be standalone or federated with ArcGIS Server. 
+* OR Conda is installed with the ArcGIS API for Python with version 2.0.1 and GaiaBuilder 2.5.1 or higher is used.
 * Azure Devops Subscription or Team Foundation Server
 
 # Installation
