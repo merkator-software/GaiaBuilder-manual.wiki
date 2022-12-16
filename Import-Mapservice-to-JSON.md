@@ -8,7 +8,8 @@ The ImportMapserviceJSONTool imports the settings from an existing Mapservice an
 * Administrative user: username with Administrative or Publisher role
 * Password: the password of this user
 * Service: the full url to the Mapservice. Avoid double slashes in the path
-
+* Import Layer configurations from Portal: Selecting this option will download the configurations from Portal for ArcGIS on the Mapservice and extensions. This enables you to author custom popups, labels or symbology in your Portal on the Mapservice or Featureservice, store these configurations in your repository and to deploy these configurations in your DTAP. Run this tool again to download a changed configuration from your portal
+* Apply layer metadata from database to portal: this will set metadatafromlayer property to "true" and when deploying the Mapservice, GaiaBuilder will read the Title, Description, Summary, Tags and Use constraints configured on the first Layer in the Map and apply those to the Portal Item(s).
 
 
 

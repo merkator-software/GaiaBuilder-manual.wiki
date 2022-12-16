@@ -6,13 +6,13 @@ The following item types are officially supported:
 * Dashboards
 
 The following item types are not fully supported and deploying these items might fail in some cases:
-* Experienes
+* Experiences
 * Story maps
 
 Binary files are not supported and cannot be included in a content project:
 * Zip files
 * Service Definition Files
-* Microoft Office files
+* Micrsoft Office files
 * Images
 
 ## Create a content project
@@ -32,8 +32,9 @@ Open ArcGIS Pro, open a project and navigate to the Add-In Section of the Ribbon
     5. Enter the group names when the items should be shared with one or more groups (optional)
     6. Enter the portal folder (optional)
 5. Select the source environment from the dropdown menu
-6. Optionally, configure the Rewrite Item ID's. These items will not be downloaded locally, but they will be updated using the GaiaBuilder Item Registry.  
-7. Click Import
+6. Select 'Overwrite existing unregistered items with the same ItemID' when you want to overwrite the existing content in one or more target portals where the content already has been deployed in another way to these portals. When unchecked and content with the same ID exists on a portal, GaiaBuilder will deploy the content with a different ItemID and leave the existing content as is. 
+7. Optionally, configure the Rewrite Item ID's. These items will not be downloaded locally, but they will be updated using the GaiaBuilder Item Registry.  
+8. Click Import
 
 ![images/createcontentproject.png](images/createcontentproject.png)
 

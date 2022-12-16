@@ -15,12 +15,15 @@ See [Content Add-In Installation and configuration](https://github.com/merkator-
 * [Create New Content Project](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Create-New-Content-Project)
 * [Update Content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Update-Content-Project)
 * [Upload Content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Upload-Content-Project)
+* [Restore Content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Restore-Content-Project)
+* [Copy Content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Copy-Content)
 
 ### JSON project file
 The Content deploy configuration is stored in a JSON file. The structure of this file can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Content-JSON-configuration).
 
 ### ArcGIS Pro Python Toolbox
 * [Add Environment](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Add-environment)
+* [Delete Environment](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Delete-environment)
 * [Remove Item From ItemRegistry](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Remove-item-from-item-registry)
 * Publish Content. Do not use this tool from the Toolbox, use the [Upload Content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Upload-Content-Project) function from the Add-In instead
 
@@ -66,3 +69,10 @@ The GaiaBuilder python toolbox consist of several tools for authoring the deploy
 * [Import Mapservice to JSON From Current Portal](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Import-Mapservice-to-JSON)
 * [Add Database Configuration to JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Add-Database-Configuration)
 * [Add Security Configuration to JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Add-Security-Configuration)
+* [Add Database Hints to GaiaBuilder Environment Registry](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Add-database-hint-env.md)
+* [Add Database Hints to JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Add-database-hint.md)
+
+
+### Removing Content and Services
+GaiaBuilder can remove content and services which have been published by GaiaBuilder earlier. The GaiaBuilder delete functions automates the delete process and will also remove references to these items from the GaiaBuilder Item Registry.
+[More information on removing content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Deleting-Content-Services)

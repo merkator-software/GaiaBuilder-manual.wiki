@@ -16,6 +16,7 @@ The example below has been generated with a Webmap, Web Mapping Application and 
   "portalFolder": "",
   "protected": "false",
   "content_status": "",
+  "overwrite_existing" , "true",
   "items": [
     {
       "itemId": "175fdaff23334223a1f4b00c2e04073a",
@@ -63,6 +64,9 @@ The example below has been generated with a Webmap, Web Mapping Application and 
         "groups": [
           "Windmills users"
         ]
+      },
+      "990c3dba96884f6aac3c989e7ec9b25f" {
+        "portalFolder": "Apps",
       }
     },
     "EDN_T": {
@@ -79,6 +83,9 @@ The example below has been generated with a Webmap, Web Mapping Application and 
         "groups": [
           "Windmills users"
         ]
+      },
+      "990c3dba96884f6aac3c989e7ec9b25f" {
+        "portalFolder": "Apps",
       }
     },
     "EDN_A": {
@@ -95,6 +102,9 @@ The example below has been generated with a Webmap, Web Mapping Application and 
         "groups": [
           "Windmills users"
         ]
+      },
+      "990c3dba96884f6aac3c989e7ec9b25f" {
+        "portalFolder": "Apps",
       }
     },
     "EDN_P": {
@@ -111,6 +121,9 @@ The example below has been generated with a Webmap, Web Mapping Application and 
         "groups": [
           "Windmills users"
         ]
+      },
+      "990c3dba96884f6aac3c989e7ec9b25f" {
+        "portalFolder": "Apps",
       }
     }
   },
@@ -124,13 +137,14 @@ The global settings apply to all servers or DTAP Environments. A DTAP Environmen
 
 Key | Type| Values | Description
 --- | --- | --- | --- 
-action | string | "deployContent" | Required, must be deployContent
+action | string | "deployContent" /  "deleteContent" | Required, must be deployContent when publishing the content. change it to "deleteContent" to delete the content on Portal for ArcGIS. 
 content_status| string | "authoritative" / "deprecated" / "" | Optional, label the content in portal as authoritative or deprecated
 contentUser | string |  | Optional, the user account the published content must be assigned to
 portalFolder | string | | Optional, the Portal folder the content is published to
 portalLogo| string | | Optional, configures the item logo in portal with specified file. This file should be in the same directory
 protected | bool | true / false | Optional, protect the items in portal from accidental removal
 sourcePortal | string |  | The URL of the Portal where the content originated from
+overwrite_existing | bool | true / false | Optional, overwrite existing items when a item with the same ItemID is found in the target portal, but the item is not registered in the GaiaBuilder Itemregistry. This will overwrite the existing item and register the item to the GaiaBuilder Itemregistry. When set to false, the existing item will be untouched and a new item with a new ItemID will be created in your Portal
 sharing | | | Deprecated
 sourceGroup | | | reserved for future use
 
@@ -159,6 +173,7 @@ portalLogo| string | | Optional, configures the item logo in portal with specifi
 portalFolder | string | | Optional, the Portal folder the content is published to
 content_status| string | "authoritative" / "deprecated" / "" | Optional, label the content in portal as authoritative or deprecated
 sharing :json dictionary {string:string / list} | | {"esriEveryone": "true / false","organization": "true / false","groups": ["Group1","Group2" ]} ,"managementgroups" :[ "Shared update group"]| Setting esriEveryone to "true" makes the content available to anonymous users. Setting organization to "true" makes the content available to logged in users. groups contains a list of group names, separated by comma, managementgroups contains a list of group names with the Shared Update capability set
+itemid as property | object | Optional, a object containing specific overrides for a specific item. The itemid is the keyword and must be one of the items from the itemsection. See "990c3dba96884f6aac3c989e7ec9b25f" in the example configuration where this specific item is placed in the Apps folder instead of Windmills folder which is the default for the servers in the example
 
 
 # More informtion 

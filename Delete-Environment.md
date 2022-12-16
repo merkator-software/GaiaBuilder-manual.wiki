@@ -1,4 +1,4 @@
-This tools adds deletes environment configuration to the current logged in Portal
+This tools deletes an environment configuration from the current logged in Portal
 
 1. Select the ArcGIS Enterprise or ArcGIS Online Portal and Sign in to this Portal with Administative Privilege
 2. Open the Geoprocessing Pane

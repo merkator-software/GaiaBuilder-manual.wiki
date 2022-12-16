@@ -1,6 +1,6 @@
 Key| Type| Values | Description
 --- | --- | --- | --- 
-action | string | "publishSD" | Required, must be publishSD
+action | string | "publishSD" or  "deleteService" | Required, must be publishSD when publishing the service. change it to "deleteService" to delete the service and related content on ArcGIS Server and Portal for ArcGIS. 
 antialiasingMode | string | "FASTEST", "FAST", "NORMAL", "BEST", "NONE" | Optional, sets the geometry antialiasing mode
 aprx | string | | Required, the filename of the ArcGIS Pro document. This file should be in the same directory when publishing from Aprx
 cachedirectory | string | | Optional, the ArcGIS Server directory to use to store the map service cache
@@ -18,11 +18,13 @@ description | string | | Optional, description text of the mapservice, no (decod
 disableIdentifyRelates | bool | true / false | Optional, enable or disable the display of related information in identify results
 enableDynamicLayers | bool | true / false | Optional, enable or disable dynamic layers
 extensions | array | extensionobjects | Required, but can be an empty array, enable and configure Mapservice extensions
-FeatureService | object | | Optional, can contain overrides for mapservice or featureservice specific portal configurations, allowed keywords: description, portaldescription, portalTitle, summary, tags
+FeatureService | object | | Optional, can contain overrides for mapservice or featureservice specific portal configurations, allowed keywords: description, layerDataJson, portaldescription, portalTitle, sourceitemid, summary, tags
 forcedeletetiles | bool | true / false | Optional, deletes the existing tiles on a tiled mapservice cache
 forcedeletecache | bool | true / false | Optional, deletes the tiled mapservice cache
-forcecreatetiles | bool | true / false | Optional, recreates all tiles on a new or existing tiled mapservice cache
+forcecreatetiles | bool | true / false | Optional, recreates all tiles on a new or existing tiled mapservice cache\
+frameworkProperties | object | {} | Optional, SOI and SOE configuration properties, default {} when no SOI or SOE is configured. The configuration depends on your SOI or SOE, use the Import Mapservice To JSON From Current Portal tool from the Toolbox in ArcGIS Pro to fetch the existing configuration from your ArcGIS Server 
 keepAliveInterval | integer | -1 - 3600 | Optional, sets the interval in seconds to check and repair instances. -1 disables the check
+layerDataJson | string | | Optional, the filename of the JSON configuration for the Mapservice in Portal for ArcGIS 
 mapx | string | | Required, the filename of the ArcGIS Pro Mapx. This file should be in the same directory when publishing from Mapx and combined with the -m option
 mapxjson | string | | Required, the filename of the ArcGIS Pro Mapx JSON. This file should be in the same directory when publishing from Mapxjson and combined with the -q and -m option
 maxDomainCodeCount | integer |  1 - 1000000 | Optional, sets the maximum number of coded domains
@@ -56,19 +58,21 @@ serverFolder | string | | Optional, the ArcGIS Server folder the Mapservice is p
 servers | object | ServerObject | Required, One or more server or environment configurations
 serviceType | string | "MapServer" | Required, must be MapServer
 sharedSoc | bool | true / false |  Optional, true will publish the service to a Shared Instance SOC on ArcGIS Enterprise 10.7 or higher
+sourceitemid | string | 32 character hexidecimal string | Optional, the ItemID which the service should be registered under in Portal for ArcGIS, configuring an empty string will generate the itemid from a MD5 Hash of the URL subfolder, which will yield the same ItemIDs in your DTAP when the services are published to different servers, but webadaptor, servicename and servicefolder are the same on these servers. Omitting this property will assign a random Item ID
 summary | string |  | Required (optional with metadatafromlayer set to true), the summary of the Mapservice
 tags | string |  | Required (optional with metadatafromlayer set to true), comma separated list of tags for the service
 textAntialiasingMode | string | "NORMAL", "FORCE", "NONE" | Optional, sets the label text antialiasing mode
 tilingscheme | TilingSchemeObject | | Optional, the settings for a tiles mapservice cache. 
 uselimitations | string | | Optional, use limitations text of the mapservice
-layerDescriptionTemplate | string |  | Optional, template text for individual layer description, placeholders {layerName}, {dataset}, {definitionExpression}. Requires version 1.3
-tableDescriptionTemplate | string |  | Optional, defaults to layerDescriptionTemplate when not present, template text for individual table description, placeholders {layerName}, {dataset}, {definitionExpression}. Requires version 1.3
-layerTitleTemplate | string |  | Optional, template text for individual layer or table title, placeholders {layerName}. Requires version 1.3
-layerSnippetTemplate | string |  | Optional, template text for individual layer or table snippet, placeholders {layerName}. Requires version 1.3
-registerMapserviceLayers | bool | true / false | Optional, register the individual layers in the mapservice as Portal items. Requires version 1.3
-registerMapserviceTables | bool | true / false | Optional, register the individual tables in the mapservice as Portal items. Requires version 1.3
-registerFeatureserviceLayers | bool | true / false | Optional, register the individual layers in the featureservice as Portal items. Requires version 1.3
-registerFeatureserviceTables | bool | true / false | Optional,  register the individual tables in the featureservice as Portal items. Requires version 1.3
+layerDescriptionTemplate | string |  | Optional, template text for individual layer description, placeholders {layerName}, {dataset}, {definitionExpression}.  
+tableDescriptionTemplate | string |  | Optional, defaults to layerDescriptionTemplate when not present, template text for individual table description, placeholders {layerName}, {dataset}, {definitionExpression}.  
+layerTitleTemplate | string |  | Optional, template text for individual layer or table title, placeholders {layerName}.  
+layerSnippetTemplate | string |  | Optional, template text for individual layer or table snippet, placeholders {layerName}.  
+registerMapserviceLayers | bool | true / false | Optional, register the individual layers in the mapservice as Portal items.  
+registerMapserviceTables | bool | true / false | Optional, register the individual tables in the mapservice as Portal items.  
+registerFeatureserviceLayers | bool | true / false | Optional, register the individual layers in the featureservice as Portal items.  
+registerFeatureserviceTables | bool | true / false | Optional,  register the individual tables in the featureservice as Portal items.   
+deleteObsoleteRegisteredLayersTables | bool | true / false | Optional,  deletes obsolete registered layers or tables from your Portal when set to true. Requires version 2.6 / 3.1
 
 
 ### ServerObject
