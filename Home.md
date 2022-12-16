@@ -75,4 +75,4 @@ The GaiaBuilder python toolbox consist of several tools for authoring the deploy
 
 ### Removing Content and Services
 GaiaBuilder can remove content and services which have been published by GaiaBuilder earlier. The GaiaBuilder delete functions automates the delete process and will also remove references to these items from the GaiaBuilder Item Registry.
-[More information on removing content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Deleting-Content-Services)
+[More information on removing content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Deleting-Content-and-Services)

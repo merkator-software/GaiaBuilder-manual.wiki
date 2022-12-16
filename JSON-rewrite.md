@@ -1,4 +1,6 @@
-Transferring content between different Environments, whether these environments are on the same or a different ArcGIS Enterprise installation or ArcGIS Online organization, is a challinging process. GaiaBuilder uses the GaiaBuilder Item Registry to keep track of all ItemsID's and URLS in your DTAP. This ensures existing items are updated with the latest JSON configuration and that URL's to the Mapservices point to the right ArcGIS Server.
+Transferring content between different Environments, whether these environments are on the same or a different ArcGIS Enterprise installation or ArcGIS Online organization, is a challenging process. GaiaBuilder uses the GaiaBuilder Item Registry to keep track of all ItemID's and URLS in your DTAP. This ensures existing items are updated with the latest JSON configuration and that URL's to the Mapservices point to the right ArcGIS Server.
+
+When possible, GaiaBuilder tries to keep the ItemID of an item or service the same when deploying the Item or Service to a different server.
 
 ### Update process
 The update process consists of four steps:

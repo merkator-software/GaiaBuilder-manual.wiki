@@ -30,6 +30,6 @@ Open ArcGIS Pro, open a project and navigate to the Add-In Section of the Ribbon
 8. Click Copy content. When the source and target environments are physical different servers, this process will activate the target Portal in your ArcGIS Pro as the active Portal.
 
 
-![images/copycontent.png](images/copycontent.png)
+![images/CopyContent.png](images/CopyContent.png)
 
 
