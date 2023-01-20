@@ -1,6 +1,6 @@
  Run the InstallGeoProcessorTool from the command line using Propy.bat from the ArcGIS Pro or ArcGIS Server installation directory:
 
-`"c:\Program Files\ArcGIS\Pro\bin\Python\scripts\propy.bat" InstallMapservice.py -f <serviceDefinition> -s <server> -u <user> -p <password> -c true/false -h true/false -d  true/false -i true/false -a true/false -r true/false -t true/false -z true/false -j <BuildNumber> -g <Revision>`
+`"c:\Program Files\ArcGIS\Pro\bin\Python\scripts\propy.bat" InstallGeoProcessor.py -f <serviceDefinition> -s <server> -u <user> -p <password> -c true/false -h true/false -d  true/false -i true/false -a true/false -r true/false -t true/false -z true/false -j <BuildNumber> -g <Revision>`
 
 The following parameters are used as input to the script:
 * -f / serviceDefinition= Required, json file containing the Geoprocessing Service configuration
