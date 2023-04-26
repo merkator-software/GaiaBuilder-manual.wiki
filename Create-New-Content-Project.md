@@ -47,3 +47,7 @@ The deploy configuration file and JSON are stored on disk. Next steps:
 # More informtion 
 More information on how URL's, ItemID's and other texts are updated during the deploy process can be found under [JSON rewrite](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/JSON-rewrite)
 
+# Vertigis Server workflows
+Vertigis Server workflows have limited support. By default the server workflows are stored on the Vertigis Workflow Server and not in the Portal. Saving the workflow temporarily as a client workflow makes it possible to apply version control and deploy the workflow to ArcGIS Enterprise. After deploying, creating the content project and updating the content, the workflow must be switched to a Server Workflow manually. 
+- Don't store credentials in the Server Workflow when deploying them with GaiaBuilder, because the credentials might be exposed to third parties via GIT, log files etc.
+- Make a separate content project for each Server Workflow. This makes it possible to deploy the other content parts of the application without the manual switch to server workflow step
