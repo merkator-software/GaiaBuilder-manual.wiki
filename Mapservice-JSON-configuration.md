@@ -15,6 +15,7 @@ credits | string | | Optional, the Copyright credits of the mapservice
 dateFieldsRespectsDaylightSavingTime | bool | true / false | Optional, use daylight savings time when using  dateFieldsTimezoneID
 dateFieldsTimezoneID | string | "None", "W. Europe Standard Time", etc |  Optional, set the UTC time field to follow a specific time zone
 description | string | | Optional, description text of the mapservice, no (decode) HTML allowed
+deprecateService | bool | true / false | Optional, marks the service as deprecated and this makes the service invisible on the ArcGIS REST HTML. Set the content_status to "deprecated" to mark the service deprecated on Portal
 disableIdentifyRelates | bool | true / false | Optional, enable or disable the display of related information in identify results
 enableDynamicLayers | bool | true / false | Optional, enable or disable dynamic layers
 extensions | array | extensionobjects | Required, but can be an empty array, enable and configure Mapservice extensions
@@ -33,6 +34,7 @@ maxImageHeight | integer |  256 - 8192 | Optional, sets the maximum image height
 maxImageWidth | integer |  256 - 8192 | Optional, sets the maximum image width
 maxInstancesPerNode | integer |  1 - 25 | Optional, sets the maximum number of  instances of a Mapservice per server
 maxRecordCount | integer |  1 - 100000 | Optional, sets the maximum number of records returned by a query operation
+maxRecordCountFactor | integer | > 1 | Optional, sets the maxRecordCountFactor on a service
 maxSampleSize | integer |  1 - 1000000 | Optional, sets the maximum sample size
 maxStartupTime | integer |  1 - 2400 | Optional, sets the maximum startup time in seconds
 maxUsageTime | integer |  1 - 2400 | Optional, sets the maximum time in seconds an instance can use to process a request before a timeout is returned
@@ -46,11 +48,12 @@ name | string | | Required, the service name
 outputdir| string | | Optional, the output directory a geoprocessing service deployed to this ArcGIS Server should use, overrides the default from GaiaBuilder.ini
 portaldescription | string | | Optional, description text for the portal item, this discription can contain json-encoded HTML
 portalFolder | string | | Optional, the Portal folder the Mapservice is published to
-portalLogo| string | | Optional, configures the item logo in portal with specified file. This file should be in the same directory
+portalLogo | string | | Optional, configures the item logo in portal with specified file. This file should be in the same directory
 portalTitle | string | | Optional, sets a different title for the portal item. 
 protected | bool | true / false | Optional, protect the items in portal from accidental removal
 recycleInterval | integer |  1 - 48 | Optional, sets the recycle interval of the service in hours
 recycleStartTime | string | "00:00" - "23:59" | Optional, sets the recycle start time, must be a formatted time string HH:mm
+remove_extensions | string | | Optional, comma separated list of extensions. The listed extensions will be removed from the service configuration before the service is published. Use this when a SOE or SOI is blocking the publication process
 replicaMin | integer | | Optional, 	sets the minimum number of replicas for the microservice (ArcGIS Enterprise on Kubernetes only)
 replicaMax | integer | | Optional, 	sets the maximum number of replicas for the microservice (ArcGIS Enterprise on Kubernetes only)
 schemaLockingEnabled | bool | true / false | Optional, enable or disable schema locking by the service

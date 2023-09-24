@@ -33,6 +33,7 @@ The first ArcGIS Section is \[TEMPLATE\]. Copy the \[TEMPLATE\] section to \[DEV
 - disable_code_import: true / false, prevents the build server and ArcGIS Enterprise from running custom code. This will block publishing Geoprocessing Services
 - toolboxname : the name of the toolbox in ArcGIS Enterprise, default is GaiaBuilderToolbox. This setting can be used to deploy the GaiaBuilder Geoprocessing service to different federated servers in the same ArcGIS Enterprise and is used to resolve the service on a specific server. Rename the GaiaBuilderToolbox in ArcGIS Enterprise accordingly.
 - proxy : http / https proxy server. E.g.: http://10.343.10.22:111 
+- arcgis_rest_proxy : http / https proxy server used for requests outside of the ArcGIS API for Python. Only use this setting when a signin succeeds 
 - bypassproxy :  true / false , default is false. Force ArcGIS API for Python to bypass the system configured web proxy
 - usegentoken : true / false , default is false. Uses generateToken login over OAuth2 login.
 
