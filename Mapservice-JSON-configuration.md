@@ -1,7 +1,7 @@
 Key| Type| Values | Description
 --- | --- | --- | --- 
 action | string | "publishSD" or  "deleteService" | Required, must be publishSD when publishing the service. change it to "deleteService" to delete the service and related content on ArcGIS Server and Portal for ArcGIS. 
-antialiasingMode | string | "FASTEST", "FAST", "NORMAL", "BEST", "NONE" | Optional, sets the geometry antialiasing mode
+antialiasingMode | string | "None","Fastest", "Fast", "Normal", "Best" | Optional, sets the geometry antialiasing mode
 aprx | string | | Required, the filename of the ArcGIS Pro document. This file should be in the same directory when publishing from Aprx
 cachedirectory | string | | Optional, the ArcGIS Server directory to use to store the map service cache
 capabilities | string | "Map,Query,Data" | Optional, the map service operations which the service should support, should contain a combination of "Map,Query,Data"
@@ -11,6 +11,7 @@ contentUser | string |  | Optional, the user account the published content must 
 copydata | bool | true / false | Optional, True allows data to be copied to ArcGIS Server when the data is not available using the server datastores. False will fail the deploy when the data is not available using the server datastores. 
 cpuMin | string | | Optional, sets the minimum CPU resource allocation for the microservice (ArcGIS Enterprise on Kubernetes only)
 cpuMax | string | | Optional, sets the maximum CPU resource allocation for the microservice (ArcGIS Enterprise on Kubernetes only)
+createCache | bool | true / false | Optional, when set to true the Mapservice cache will be created or updated as the final step of publishing
 credits | string | | Optional, the Copyright credits of the mapservice
 dateFieldsRespectsDaylightSavingTime | bool | true / false | Optional, use daylight savings time when using  dateFieldsTimezoneID
 dateFieldsTimezoneID | string | "None", "W. Europe Standard Time", etc |  Optional, set the UTC time field to follow a specific time zone
@@ -64,7 +65,7 @@ sharedSoc | bool | true / false |  Optional, true will publish the service to a 
 sourceitemid | string | 32 character hexidecimal string | Optional, the ItemID which the service should be registered under in Portal for ArcGIS, configuring an empty string will generate the itemid from a MD5 Hash of the URL subfolder, which will yield the same ItemIDs in your DTAP when the services are published to different servers, but webadaptor, servicename and servicefolder are the same on these servers. Omitting this property will assign a random Item ID
 summary | string |  | Required (optional with metadatafromlayer set to true), the summary of the Mapservice
 tags | string |  | Required (optional with metadatafromlayer set to true), comma separated list of tags for the service
-textAntialiasingMode | string | "NORMAL", "FORCE", "NONE" | Optional, sets the label text antialiasing mode
+textAntialiasingMode | string | "None", "Normal", "Force" | Optional, sets the label text antialiasing mode
 tilingscheme | TilingSchemeObject | | Optional, the settings for a tiles mapservice cache. 
 uselimitations | string | | Optional, use limitations text of the mapservice
 layerDescriptionTemplate | string |  | Optional, template text for individual layer description, placeholders {layerName}, {dataset}, {definitionExpression}.  
