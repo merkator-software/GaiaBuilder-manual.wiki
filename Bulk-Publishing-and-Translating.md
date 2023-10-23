@@ -31,7 +31,7 @@ Open ArcGIS Pro and open the GaiaBuilder Content Processing GP Toolbox. The nece
     ![images/CreateSubenvregistry.png](images/CreateSubenvregistry.png)
 2. Run the tool. Then open ArcGIS Enterprise and locate the published SubEnvironmentRegistry item:
     ![images/SubEnvRegistryStep1.png](images/SubEnvRegistryStep1.png)
-3. Open the tool ![images/AddSubEnvironment.png](images/AddSubEnvironment.png)
+3. Open the tool Add Sub Environment ![images/AddSubEnvironment.png](images/AddSubEnvironment.png) 
     1. Identifier : the unique identifier for this Subenvironment
     2. Inifile Base Environment : the main environment which is configured in GaiaBuilder.ini . This setting maps Portal for ArcGIS and low level configuration settings onto the SubEnvironment
     3. GIS Server : The URL of the ArcGIS Server to publish the Mapservices to 
@@ -59,6 +59,7 @@ Run InstallContent_lite.py with the parameter "-e *" to publish all subenvironme
 For example:
 - python.exe GaiaBuilder\Installcontent_lite.py  -f content.json -s MYSERVER -e * -t C:\Translations
 - python.exe GaiaBuilder\Installcontent_lite.py  -f content.json -s MYSERVER -e EN -t C:\Translations
+
 The CSV files itself are configured in the SubEnvironmentRegistry
 
 ### CSV file format
@@ -68,11 +69,13 @@ The CSV file format has three columns, separated by the semicolon character ;
 3. Translation, the value that will replace the input
 
 For example, translation from English to Dutch the JSON properties 'name' and 'title' :
+
 name,title;CUSTOMERS;Klanten
 
 The example above will translate all JSON properties where the text value is 'CUSTOMERS' and replace this text value with 'Klanten'
 
 For example, translation from English to Dutch the JSON properties 'label' and 'alias' :
+
 label,alias;CUSTOMER_NAME;Klantnaam
 
 The example above will translate all JSON properties where the text value is 'CUSTOMER_NAME' and replace this text value with 'Klantnaam', or when the JSON Object is a Field configuration on a layer, the CUSTOMER_NAME column name will be compared as well and in that case, the 'label' value will be set to 'Klantnaam'
