@@ -47,3 +47,32 @@ Open ArcGIS Pro and open the GaiaBuilder Content Processing GP Toolbox. The nece
 4. Run the tool. Then verify the result on the published SubEnvironmentRegistry item
 
 ## Publishing using the Subenvironment
+Run InstallContent_lite.py with the parameter "-e *" to publish all subenvironments. Replace * with the Identifier to publish the specified Identifier only
+For example:
+- python.exe GaiaBuilder\Installcontent_lite.py  -f content.json -s MYSERVER -e *
+- python.exe GaiaBuilder\Installcontent_lite.py  -f content.json -s MYSERVER -e MYFIRSTSUBENV
+
+## Translating content
+Using a language file, content can be translated. The translation works using a exact search and replace on specified properties. This is slightly different from the text search&replace with the rewrites, which works using text search and replace. The input text as JSON property has to be an exact match on order to replace this match with the translation, furthermore, the JSON property key has to be matched as well.
+
+Run InstallContent_lite.py with the parameter "-e *" to publish all subenvironments. Replace * with the Identifier to publish the specified Identifier only. Supply the directory where the translation CSV files are stored with the -t parameter
+For example:
+- python.exe GaiaBuilder\Installcontent_lite.py  -f content.json -s MYSERVER -e * -t C:\Translations
+- python.exe GaiaBuilder\Installcontent_lite.py  -f content.json -s MYSERVER -e EN -t C:\Translations
+The CSV files itself are configured in the SubEnvironmentRegistry
+
+### CSV file format
+The CSV file format has three columns, separated by the semicolon character ;
+1. JSON properties, comma separated. The translation will be applied to these JSON properties only. Case sensitive!
+2. Translation input. The value of the JSON property, or the Fieldname when a Layer Field will be translated
+3. Translation, the value that will replace the input
+
+For example, translation from English to Dutch the JSON properties 'name' and 'title' :
+name,title;CUSTOMERS;Klanten
+
+The example above will translate all JSON properties where the text value is 'CUSTOMERS' and replace this text value with 'Klanten'
+
+For example, translation from English to Dutch the JSON properties 'label' and 'alias' :
+label,alias;CUSTOMER_NAME;Klantnaam
+
+The example above will translate all JSON properties where the text value is 'CUSTOMER_NAME' and replace this text value with 'Klantnaam', or when the JSON Object is a Field configuration on a layer, the CUSTOMER_NAME column name will be compared as well and in that case, the 'label' value will be set to 'Klantnaam'
