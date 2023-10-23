@@ -72,7 +72,7 @@ For example, translation from English to Dutch the JSON properties 'name' and 't
 
 name,title;CUSTOMERS;Klanten
 
-The example above will translate all JSON properties where the text value is 'CUSTOMERS' and replace this text value with 'Klanten'
+The example above will translate all JSON properties 'name' and 'title' where the text value is 'CUSTOMERS' and replace this text value with 'Klanten'
 
 For example, translation from English to Dutch the JSON properties 'label' and 'alias' :
 
