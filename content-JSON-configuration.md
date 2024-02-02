@@ -131,13 +131,48 @@ The example below has been generated with a Webmap, Web Mapping Application and 
 }
 ```
 
+Example rewriteFiles:
+```yaml
+{
+    "action": "rewriteFiles",
+    "sourcePortal": "https://www.arcgis.com/",
+    "items": [
+        {
+            "filename": "5e64d7fd28bc45f886db68d3826ee8af.json",
+            "rewrites": {
+                "key": "---Development---"
+            },
+            "itemIdRewrites": [
+                "5e64d7fd28bc45f886db68d3826ee8af"
+            ]
+        }
+    ],
+    "servers": {
+        "merkatordev_t": {
+            "rewrites": {
+                "key": "---Test---"
+            }
+        },
+        "merkatordev_a": {
+            "rewrites": {
+                "key": "---Acceptance---"
+            }
+        },
+        "merkatordev_p": {
+            "rewrites": {
+                "key": ""
+            }
+        }
+    }
+}
+```
 
 ## Global settings
 The global settings apply to all servers or DTAP Environments. A DTAP Environment setting overrules a global setting.
 
 Key | Type| Values | Description
 --- | --- | --- | --- 
-action | string | "deployContent" /  "deleteContent" | Required, must be deployContent when publishing the content. change it to "deleteContent" to delete the content on Portal for ArcGIS. 
+action | string | "deployContent" /  "deleteContent" / "rewriteFiles" | Required, must be deployContent when publishing the content. change it to "deleteContent" to delete the content on Portal for ArcGIS. rewriteFiles will change the process to file rewriting and does not publish content to the Portal
 content_status| string | "authoritative" / "deprecated" / "" | Optional, label the content in portal as authoritative or deprecated
 contentUser | string |  | Optional, the user account the published content must be assigned to
 portalFolder | string | | Optional, the Portal folder the content is published to
@@ -161,6 +196,7 @@ datajson | string | | Filename of the item data. Defaults to itemid.data.json. C
 portalLogo | string | | Filename of the item logo file. Defaults to itemid.ago_downloaded.png". Changing the file name on disk is possible and should be changed here as well
 rewrites  | json dictionary {string:string} | {"key: "value", "secondkey": "secondvalue} | Rewrite inputs. The Deploy script will search and replace the input values with the environment values using key mapping. All keys listed in this object should be present in the Environment keys
 sourceUrl | string | | The full URL to the item in the source portal
+filename | string | rewriteFiles only: The filename to update 
 
 ## Servers
 The "servers" section contains a dictionary with all DTAP Environments. These environments can be physically separate servers, but can also (partly) be a virtual DTAP on the same Portal. The DTAP Environment is mapped to the physical server using the Key and the GaiaBuilderEnvRegistry hosted table. The settings are applied to all the items in the item section. When differentiation between items is needed, consider splitting this file into multiple files for each unique configuration.
