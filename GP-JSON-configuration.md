@@ -2,6 +2,8 @@ Key| Type| Values | Description
 --- | --- | --- | --- 
 action | string | "publishSD" | Required, must be publishSD
 antialiasingMode | string | "FASTEST", "FAST", "NORMAL", "BEST", "NONE" | Optional, sets the geometry antialiasing mode
+choice_lists | json | | Optional, sets the choice list for a Print service. example to limit to only PDF: `{"ExportWebMap.Format":["Portable Document Format (PDF)", "32-bit Portable Network Graphics (PNG32)"]}'
+constant_values | list |  | Optional, sets the default values for a Print service. 
 content_status| string | "authoritative" / "deprecated" | Optional, label the content in portal as authoritative or deprecated
 contentUser | string |  | Optional, the user account the published content must be assigned to
 copyData | bool | true / false | Optional, protect the items in portal from accidental removal
@@ -37,6 +39,16 @@ summary | string |  | Required, the summary of the Mapservice
 tags | string |  | Required, comma separated list of tags for the service
 toolbox | string | | Required, The fileame of the toolbox to import in the stage script
 uselimitations | string |  | Optional, use limitation description of the service
+
+
+### Steps
+The properties below can be included to force the configured step to be executed regardless the setting from the commandline
+- configureService | bool | true / false | Optional, will override the configureService parameter from the commandline
+- createSDFile | bool | true / false | Optional, will override the createSDFile parameter from the commandline
+- deleteService | bool | true / false | Optional, will override the deleteService parameter from the commandline
+- installService | bool | true / false | Optional, will override the installService parameter from the commandline
+- startService | bool | true / false | Optional, will override the startService parameter from the commandline
+- stopService | bool | true / false | Optional, will override the stopService parameter from the commandline
 
 ### ServerObject
 Any of the properties above can be re-used in the serverobject and this overwrites the global setting

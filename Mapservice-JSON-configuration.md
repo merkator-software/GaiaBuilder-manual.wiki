@@ -6,6 +6,7 @@ aprx | string | | Required, the filename of the ArcGIS Pro document. This file s
 cachedirectory | string | | Optional, the ArcGIS Server directory to use to store the map service cache
 capabilities | string | "Map,Query,Data" | Optional, the map service operations which the service should support, should contain a combination of "Map,Query,Data"
 categories | array | string | categories is specified with an array that lists all content categories to update on the item, each with full hierarchical path prefixed with /. 
+cim_to_layer | bool | true / false | Optional, True allows ArcGIS Pro 3 / ArcGIS Enterprise 11 advanced CIM symbology on the Featureservice, False downgrades the symbology on the featurelayer to ArcGIS Javascript API 3 compatibility.
 content_status| string | "authoritative" / "deprecated" | Optional, label the content in portal as authoritative or deprecated
 contentUser | string |  | Optional, the user account the published content must be assigned to
 copydata | bool | true / false | Optional, True allows data to be copied to ArcGIS Server when the data is not available using the server datastores. False will fail the deploy when the data is not available using the server datastores. 
@@ -60,6 +61,8 @@ replicaMax | integer | | Optional, 	sets the maximum number of replicas for the 
 schemaLockingEnabled | bool | true / false | Optional, enable or disable schema locking by the service
 serverFolder | string | | Optional, the ArcGIS Server folder the Mapservice is published to
 servers | object | ServerObject | Required, One or more server or environment configurations
+serverconfiguration | string | | Optional, can replace the servers object with a separate servers JSON file configuration, can be used to configure the same servers configuration for different services and updating a service configuration won't update the settings in this file.
+stepconfiguration | string | |  Optional, the steps configured in this file will overrule the default steps from the commandline
 serviceType | string | "MapServer" | Required, must be MapServer
 sharedSoc | bool | true / false |  Optional, true will publish the service to a Shared Instance SOC on ArcGIS Enterprise 10.7 or higher
 sourceitemid | string | 32 character hexidecimal string | Optional, the ItemID which the service should be registered under in Portal for ArcGIS, configuring an empty string will generate the itemid from a MD5 Hash of the URL subfolder, which will yield the same ItemIDs in your DTAP when the services are published to different servers, but webadaptor, servicename and servicefolder are the same on these servers. Omitting this property will assign a random Item ID
@@ -78,6 +81,21 @@ registerFeatureserviceLayers | bool | true / false | Optional, register the indi
 registerFeatureserviceTables | bool | true / false | Optional,  register the individual tables in the featureservice as Portal items.   
 deleteObsoleteRegisteredLayersTables | bool | true / false | Optional,  deletes obsolete registered layers or tables from your Portal when set to true. Requires version 2.6 / 3.1
 
+
+### Steps
+The properties below can be included to force the configured step to be executed regardless the setting from the commandline
+- configureService | bool | true / false | Optional, will override the configureService parameter from the commandline
+- createSDFile | bool | true / false | Optional, will override the createSDFile parameter from the commandline
+- createCache | bool | true / false | Optional, will override the createCache parameter from the commandline
+- deleteService | bool | true / false | Optional, will override the deleteService parameter from the commandline
+- installService | bool | true / false | Optional, will override the installService parameter from the commandline
+- lyrxrestore | bool | true / false | Optional, will override the lyrxrestore parameter from the commandline
+- lyrximport | bool | true / false | Optional, will override the lyrximport parameter from the commandline
+- mapxrestore | bool | true / false | Optional, will override the mapxrestore parameter from the commandline
+- mapximport | bool | true / false | Optional, will override the mapximport parameter from the commandline
+- replaceDatasources | bool | true / false | Optional, will override the replaceDatasources parameter from the commandline
+- startService | bool | true / false | Optional, will override the startService parameter from the commandline
+- stopService | bool | true / false | Optional, will override the stopService parameter from the commandline
 
 ### ServerObject
 Any of the properties above can be re-used in the serverobject and this overwrites the global setting

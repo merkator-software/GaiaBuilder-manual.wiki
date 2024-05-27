@@ -36,6 +36,10 @@ The first ArcGIS Section is \[TEMPLATE\]. Copy the \[TEMPLATE\] section to \[DEV
 - arcgis_rest_proxy : http / https proxy server used for requests outside of the ArcGIS API for Python. Only use this setting when a signin succeeds 
 - bypassproxy :  true / false , default is false. Force ArcGIS API for Python to bypass the system configured web proxy
 - usegentoken : true / false , default is false. Uses generateToken login over OAuth2 login.
+- useitemregistrycache:  true / false , default is false. Setting this to true will cache the GaiaBuilder Itemregistry to a pandas dataframe. Use this cache when live querying the Hosted Featureservice has degraded performance
+- acceptcachemiss:  true / false , default is false. When set to false, a cache miss will query the GaiaBuilder Itemregistry to check for updates, setting this to true will assume there is no record for the query in both the cache and the hosted featureservice
+- invalidatecache:  true / false , default is false. When set to true, an update to the GaiaBuilder Itemregistry will invalidate the cache and reload the cache with the updated data the next time a query is performed on the cache
+
 
 ## Geoprocessing tool  
 It is possible to create the ini file from the settings in the GaiaBuilder Environment Registry. 
