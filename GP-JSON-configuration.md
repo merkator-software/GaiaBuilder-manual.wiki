@@ -2,6 +2,7 @@ Key| Type| Values | Description
 --- | --- | --- | --- 
 action | string | "publishSD" | Required, must be publishSD
 antialiasingMode | string | "FASTEST", "FAST", "NORMAL", "BEST", "NONE" | Optional, sets the geometry antialiasing mode
+capabilities | string | "Uploads" or "" | Optional, configures the allowed operations, at present GP Services only support Uploads
 choice_lists | json | | Optional, sets the choice list for a Print service. example to limit to only PDF: `{"ExportWebMap.Format":["Portable Document Format (PDF)", "32-bit Portable Network Graphics (PNG32)"]}'
 constant_values | list |  | Optional, sets the default values for a Print service. 
 content_status| string | "authoritative" / "deprecated" | Optional, label the content in portal as authoritative or deprecated
