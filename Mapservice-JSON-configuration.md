@@ -69,6 +69,7 @@ sourceitemid | string | 32 character hexidecimal string | Optional, the ItemID w
 summary | string |  | Required (optional with metadatafromlayer set to true), the summary of the Mapservice
 tags | string |  | Required (optional with metadatafromlayer set to true), comma separated list of tags for the service
 textAntialiasingMode | string | "None", "Normal", "Force" | Optional, sets the label text antialiasing mode
+templateaprx  | string |  | Optional, template aprx file in the repository to use for importing mapx files
 tilingscheme | TilingSchemeObject | | Optional, the settings for a tiles mapservice cache. 
 uselimitations | string | | Optional, use limitations text of the mapservice
 layerDescriptionTemplate | string |  | Optional, template text for individual layer description, placeholders {layerName}, {dataset}, {definitionExpression}.  

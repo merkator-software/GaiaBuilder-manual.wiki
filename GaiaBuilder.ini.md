@@ -41,6 +41,7 @@ The first ArcGIS Section is \[TEMPLATE\]. Copy the \[TEMPLATE\] section to \[DEV
 - invalidatecache:  true / false , default is false. When set to true, an update to the GaiaBuilder Itemregistry will invalidate the cache and reload the cache with the updated data the next time a query is performed on the cache
 - drop_auth: true / false, default is false. When set to true, the requests to ArcGIS Server using the ArcGIS API for Python won't include the session authentication from ArcGIS API for Python. Should be used when requests to ArcGIS Server REST API are performed twice.
 - alt_server_publish: true / false, default is false. When set to true, the Publishing Geoprocessing service is called using a pure REST API implementation instead of ArcGIS API for Python or Arcpy. Use this when latter two don't work.
+- preventremovelayeritemids: true  / false, default is false. When set to true, GaiaBuilder will not remove unknow layerids from webmaps
 
 
 ## Geoprocessing tool  
