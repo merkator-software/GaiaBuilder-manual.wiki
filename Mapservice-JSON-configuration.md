@@ -1,12 +1,14 @@
 Key| Type| Values | Description
 --- | --- | --- | --- 
-action | string | "publishSD" or  "deleteService" | Required, must be publishSD when publishing the service. change it to "deleteService" to delete the service and related content on ArcGIS Server and Portal for ArcGIS. 
+action | string | "publishSD", "publishImageSD", "publishScene", "publishVectortile", "publishTemplate", "deleteService" | Required, must be publishSD when publishing a Mapserrvice. Must be publishImageSD when publishing a ImageService. Must be publishScene when publishing a SceneService. Must be publishVectortile when publishing a VectortileService. Must be publishTemplate when Publishing a APTX template.
+change it to "deleteService" to delete the service and related content on ArcGIS Server and Portal for ArcGIS. 
 antialiasingMode | string | "None","Fastest", "Fast", "Normal", "Best" | Optional, sets the geometry antialiasing mode
 aprx | string | | Required, the filename of the ArcGIS Pro document. This file should be in the same directory when publishing from Aprx
 cachedirectory | string | | Optional, the ArcGIS Server directory to use to store the map service cache
 capabilities | string | "Map,Query,Data" | Optional, the map service operations which the service should support, should contain a combination of "Map,Query,Data"
 categories | array | string | categories is specified with an array that lists all content categories to update on the item, each with full hierarchical path prefixed with /. 
 cim_to_layer | bool | true / false | Optional, True allows ArcGIS Pro 3 / ArcGIS Enterprise 11 advanced CIM symbology on the Featureservice, False downgrades the symbology on the featurelayer to ArcGIS Javascript API 3 compatibility.
+clientCachingAllowed | bool | true / false | Optional, true allows clients to cache vectortiles locally
 content_status| string | "authoritative" / "deprecated" | Optional, label the content in portal as authoritative or deprecated
 contentUser | string |  | Optional, the user account the published content must be assigned to
 copydata | bool | true / false | Optional, True allows data to be copied to ArcGIS Server when the data is not available using the server datastores. False will fail the deploy when the data is not available using the server datastores. 
@@ -21,6 +23,8 @@ deprecateService | bool | true / false | Optional, marks the service as deprecat
 disableIdentifyRelates | bool | true / false | Optional, enable or disable the display of related information in identify results
 enableDynamicLayers | bool | true / false | Optional, enable or disable dynamic layers
 extensions | array | extensionobjects | Required, but can be an empty array, enable and configure Mapservice extensions
+extent | extentarray | | Optional, the extent as an array with two items: the lowerleft coordinates as an array and the upperright coordinates as an array
+exportTilesAllowed | bool | true / false | Optional, true allows Vectortile exports
 FeatureService | object | | Optional, can contain overrides for mapservice or featureservice specific portal configurations, allowed keywords: description, layerDataJson, portaldescription, portalTitle, sourceitemid, summary, tags
 forcedeletetiles | bool | true / false | Optional, deletes the existing tiles on a tiled mapservice cache
 forcedeletecache | bool | true / false | Optional, deletes the tiled mapservice cache
@@ -30,11 +34,15 @@ keepAliveInterval | integer | -1 - 3600 | Optional, sets the interval in seconds
 layerDataJson | string | | Optional, the filename of the JSON configuration for the Mapservice in Portal for ArcGIS 
 mapx | string | | Required, the filename of the ArcGIS Pro Mapx. This file should be in the same directory when publishing from Mapx and combined with the -m option
 mapxjson | string | | Required, the filename of the ArcGIS Pro Mapx JSON. This file should be in the same directory when publishing from Mapxjson and combined with the -q and -m option
+max_cached_scale |  double | | Optional, required when creating a Vectortile Service. The maximum (largest) scale at which tiles will be generated.
+maxBufferCount | string | | Optional, sets the maxBufferCount of a Vectortile service, the number must be within double quotes as a string 
 maxDomainCodeCount | integer |  1 - 1000000 | Optional, sets the maximum number of coded domains
+maxExportTilesCount | string | | Optional, sets the maximum amount of tiles which can be exported on a Vectortile service, the number must be within double quotes as a string
 maxIdleTime | integer |  1 - 86400| Optional, sets the time in seconds an idle Mapservice can be kept running
 maxImageHeight | integer |  256 - 8192 | Optional, sets the maximum image height
 maxImageWidth | integer |  256 - 8192 | Optional, sets the maximum image width
 maxInstancesPerNode | integer |  1 - 25 | Optional, sets the maximum number of  instances of a Mapservice per server
+maxLOD | string | | Optional, sets the maximum LOD of a Vectortile service, the number must be within double quotes as a string 
 maxRecordCount | integer |  1 - 100000 | Optional, sets the maximum number of records returned by a query operation
 maxRecordCountFactor | integer | > 1 | Optional, sets the maxRecordCountFactor on a service
 maxSampleSize | integer |  1 - 1000000 | Optional, sets the maximum sample size
@@ -46,6 +54,8 @@ memoryMin | string | | Optional, sets the minimum memory resource allocation for
 memoryMax | string | | Optional, sets the maximum memory resource allocation for the microservice (ArcGIS Enterprise on Kubernetes only)
 metadatafromlayer | bool | true / false | Optional, reads the metadata from the layer in the Enterprise Geodatabase. Setting summary, portalTitle, portaldescription, tags,credits or uselimitations in this configuration overrules the metadata from the database. 
 minInstancesPerNode | integer | 0 - 25 | Optional, sets the minimum number of instances of a Mapservice per server
+min_cached_scale |  double | | Optional, required when creating a Vectortile Service. The minimum (smallest) scale at which tiles will be generated.
+minLOD | string | | Optional, sets the minimum LOD of a Vectortile service, the number must be within double quotes as a string 
 name | string | | Required, the service name
 outputdir| string | | Optional, the output directory a geoprocessing service deployed to this ArcGIS Server should use, overrides the default from GaiaBuilder.ini
 portaldescription | string | | Optional, description text for the portal item, this discription can contain json-encoded HTML
@@ -56,14 +66,15 @@ protected | bool | true / false | Optional, protect the items in portal from acc
 recycleInterval | integer |  1 - 48 | Optional, sets the recycle interval of the service in hours
 recycleStartTime | string | "00:00" - "23:59" | Optional, sets the recycle start time, must be a formatted time string HH:mm
 remove_extensions | string | | Optional, comma separated list of extensions. The listed extensions will be removed from the service configuration before the service is published. Use this when a SOE or SOI is blocking the publication process
-replicaMin | integer | | Optional, 	sets the minimum number of replicas for the microservice (ArcGIS Enterprise on Kubernetes only)
-replicaMax | integer | | Optional, 	sets the maximum number of replicas for the microservice (ArcGIS Enterprise on Kubernetes only)
+replicaMin | integer | | Optional, sets the minimum number of replicas for the microservice (ArcGIS Enterprise on Kubernetes only)
+replicaMax | integer | | Optional, sets the maximum number of replicas for the microservice (ArcGIS Enterprise on Kubernetes only)
 schemaLockingEnabled | bool | true / false | Optional, enable or disable schema locking by the service
 serverFolder | string | | Optional, the ArcGIS Server folder the Mapservice is published to
 servers | object | ServerObject | Required, One or more server or environment configurations
 serverconfiguration | string | | Optional, can replace the servers object with a separate servers JSON file configuration, can be used to configure the same servers configuration for different services and updating a service configuration won't update the settings in this file.
 stepconfiguration | string | |  Optional, the steps configured in this file will overrule the default steps from the commandline
 serviceType | string | "MapServer" | Required, must be MapServer
+service_type | string | 'ONLINE', 'EXISTING' | Optional, required when creating a Vectortile Service. When ONLINE is configured the Tile scheme will be for ArcGIS Online. When EXISTING is configured a tiling_scheme configuration file should be configured in this file
 sharedSoc | bool | true / false |  Optional, true will publish the service to a Shared Instance SOC on ArcGIS Enterprise 10.7 or higher
 sourceitemid | string | 32 character hexidecimal string | Optional, the ItemID which the service should be registered under in Portal for ArcGIS, configuring an empty string will generate the itemid from a MD5 Hash of the URL subfolder, which will yield the same ItemIDs in your DTAP when the services are published to different servers, but webadaptor, servicename and servicefolder are the same on these servers. Omitting this property will assign a random Item ID
 summary | string |  | Required (optional with metadatafromlayer set to true), the summary of the Mapservice
@@ -71,7 +82,10 @@ tags | string |  | Required (optional with metadatafromlayer set to true), comma
 textAntialiasingMode | string | "None", "Normal", "Force" | Optional, sets the label text antialiasing mode
 templateaprx  | string |  | Optional, template aprx file in the repository to use for importing mapx files
 tilingscheme | TilingSchemeObject | | Optional, the settings for a tiles mapservice cache. 
+tiling_scheme | string | | Optional, required file name of a tiling_scheme XML file when publishing a vectortile service with service_type = EXISTING, the XML file is expected in the same directory
+tile_structure | string | 'INDEXED', 'FLAT' | Optional, required when creating a Vectortile Service. Defines the tile_structure of the package
 uselimitations | string | | Optional, use limitations text of the mapservice
+vtpk | string | | Optional, required when creating a Vectortileservice, the name of the VTPK file to generate. 
 layerDescriptionTemplate | string |  | Optional, template text for individual layer description, placeholders {layerName}, {dataset}, {definitionExpression}.  
 tableDescriptionTemplate | string |  | Optional, defaults to layerDescriptionTemplate when not present, template text for individual table description, placeholders {layerName}, {dataset}, {definitionExpression}.  
 layerTitleTemplate | string |  | Optional, template text for individual layer or table title, placeholders {layerName}.  
@@ -106,8 +120,8 @@ Serverobject use the environment name as the Key Value
 Key| Type| Values | Description
 --- | --- | --- | --- 
 datasources array | | Optional, instructions on how to update the datasources in the Layer of the Map, see Datasources below for more instructions
-sharing | json dictionary {string:string / list} | | {"esriEveryone": "true / false","organization": "true / false","groups": ["Group1","Group2" ]} ,"managementgroups" :[ "Shared update group"]| Setting esriEveryone to "true" makes the content available to anonymous users. Setting organization to "true" makes the content available to logged in users. groups contains a list of group names, separated by comma, managementgroups contains a list of group names with the Shared Update capability set
-sharingMapService, sharingFeatureService, sharingXXX | json dictionary {string:string / list} | | {"esriEveryone": "true / false","organization": "true / false","groups": ["Group1","Group2" ]} ,"managementgroups" :[ "Shared update group"]| the same settings as above for sharing, but applied to the service type specified as the postfix after sharing. This makes it possible to differentiate the sharing settings of extensions, for example, you can use sharingFeatureService to share only the FeatureService extension with some additional groups. Be aware that this is only for better discoverability of content and cannot be used for advanced security on services or extensions. For example, when you share the MapService with the organization, the FeatureService is also available to the organization, not matter the configuration under sharingFeatureService.
+sharing | json dictionary {string:string / list} | | {"unshare" : "true / false", "esriEveryone": "true / false","organization": "true / false","groups": ["Group1","Group2" ]} ,"managementgroups" :[ "Shared update group"]| Setting esriEveryone to "true" makes the content available to anonymous users. Setting organization to "true" makes the content available to logged in users. groups contains a list of group names, separated by comma, managementgroups contains a list of group names with the Shared Update capability set, unshare ="true" will unshare the item completely on the portal before sharing it with the configured groups 
+sharingMapService, sharingFeatureService, sharingXXX | json dictionary {string:string / list} | | {"unshare" : "true / false", "esriEveryone": "true / false","organization": "true / false","groups": ["Group1","Group2" ]} ,"managementgroups" :[ "Shared update group"]| the same settings as above for sharing, but applied to the service type specified as the postfix after sharing. This makes it possible to differentiate the sharing settings of extensions, for example, you can use sharingFeatureService to share only the FeatureService extension with some additional groups. Be aware that this is only for better discoverability of content and cannot be used for advanced security on services or extensions. For example, when you share the MapService with the organization, the FeatureService is also available to the organization, not matter the configuration under sharingFeatureService.
 
 ### datasources
 Datasources contains an array of objects, depending on desired behavior when restoring the mapx

@@ -17,6 +17,7 @@ keepAliveInterval | integer | -1 - 3600 | Optional, sets the interval in seconds
 maxIdleTime | integer |  1 - 86400| Optional, sets the time in seconds an idle Mapservice can be kept running
 maxImageHeight | integer |  256 - 8192 | Optional, sets the maximum image height
 maxImageWidth | integer |  256 - 8192 | Optional, sets the maximum image width
+maximumRecords | integer | | Optional, the maximum records returned by the GP Service
 maxInstancesPerNode | integer |  1 - 25 | Optional, sets the maximum number of  instances of a Mapservice per server
 maxRecordCount | integer |  1 - 100000 | Optional, sets the maximum number of records returned by a query operation
 maxSampleSize | integer |  1 - 1000000 | Optional, sets the maximum sample size

@@ -172,7 +172,7 @@ The global settings apply to all servers or DTAP Environments. A DTAP Environmen
 
 Key | Type| Values | Description
 --- | --- | --- | --- 
-action | string | "deployContent" /  "deleteContent" / "rewriteFiles" | Required, must be deployContent when publishing the content. change it to "deleteContent" to delete the content on Portal for ArcGIS. rewriteFiles will change the process to file rewriting and does not publish content to the Portal
+action | string | "deployContent" /  "deleteContent" / "rewriteFiles" / "deployProxy" | Required, must be deployContent when publishing the content. change it to "deleteContent" to delete the content on Portal for ArcGIS. rewriteFiles will change the process to file rewriting and does not publish content to the Portal, deployProxy will create a proxy service item with stored credentials to an external service on the portal
 content_status| string | "authoritative" / "deprecated" / "" | Optional, label the content in portal as authoritative or deprecated
 contentUser | string |  | Optional, the user account the published content must be assigned to
 portalFolder | string | | Optional, the Portal folder the content is published to
@@ -208,7 +208,7 @@ rewrites  | json dictionary {string:string} | {"key: "value", "secondkey": "seco
 portalLogo| string | | Optional, configures the item logo in portal with specified file. This file should be in the same directory
 portalFolder | string | | Optional, the Portal folder the content is published to
 content_status| string | "authoritative" / "deprecated" / "" | Optional, label the content in portal as authoritative or deprecated
-sharing :json dictionary {string:string / list} | | {"esriEveryone": "true / false","organization": "true / false","groups": ["Group1","Group2" ]} ,"managementgroups" :[ "Shared update group"]| Setting esriEveryone to "true" makes the content available to anonymous users. Setting organization to "true" makes the content available to logged in users. groups contains a list of group names, separated by comma, managementgroups contains a list of group names with the Shared Update capability set
+sharing :json dictionary {string:string / list} | | {"unshare" : "true / false","esriEveryone": "true / false","organization": "true / false","groups": ["Group1","Group2" ]} ,"managementgroups" :[ "Shared update group"]| Setting esriEveryone to "true" makes the content available to anonymous users. Setting organization to "true" makes the content available to logged in users. groups contains a list of group names, separated by comma, managementgroups contains a list of group names with the Shared Update capability set, unshare ="true" will unshare the item completely on the portal before sharing it with the configured groups
 itemid as property | object | Optional, a object containing specific overrides for a specific item. The itemid is the keyword and must be one of the items from the itemsection. See "990c3dba96884f6aac3c989e7ec9b25f" in the example configuration where this specific item is placed in the Apps folder instead of Windmills folder which is the default for the servers in the example
 
 
