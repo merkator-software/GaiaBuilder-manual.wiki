@@ -16,6 +16,7 @@ The following parameters are used as input to the script:
 * -i / installService= Optional default true, true/false, should the .SD service definition be published to the server, requires -c option or existing .SD file in the PUB directory
 * -a / configureService= Optional default true, true/false, should mapservice be configured with the settings from the json file
 * -z / startService= Optional default true, true/false, should the service be started
+* -t Optional default false,  true/false, create or update the tile cache 
 * -j / buildnumber= Optional default empty, the build number from the buildserver
 * -g / revision= Optional default empty, the git revision number if a git repository is used
 

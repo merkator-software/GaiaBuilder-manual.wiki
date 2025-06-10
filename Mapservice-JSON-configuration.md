@@ -85,6 +85,7 @@ tilingscheme | TilingSchemeObject | | Optional, the settings for a tiles mapserv
 tiling_scheme | string | | Optional, required file name of a tiling_scheme XML file when publishing a vectortile service with service_type = EXISTING, the XML file is expected in the same directory
 tile_structure | string | 'INDEXED', 'FLAT' | Optional, required when creating a Vectortile Service. Defines the tile_structure of the package
 uselimitations | string | | Optional, use limitations text of the mapservice
+validateDatasources | bool | true / false | Optional, Default true, fails the build when the datasources are not valid
 vtpk | string | | Optional, required when creating a Vectortileservice, the name of the VTPK file to generate. 
 layerDescriptionTemplate | string |  | Optional, template text for individual layer description, placeholders {layerName}, {dataset}, {definitionExpression}.  
 tableDescriptionTemplate | string |  | Optional, defaults to layerDescriptionTemplate when not present, template text for individual table description, placeholders {layerName}, {dataset}, {definitionExpression}.  

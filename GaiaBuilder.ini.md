@@ -42,6 +42,7 @@ The first ArcGIS Section is \[TEMPLATE\]. Copy the \[TEMPLATE\] section to \[DEV
 - drop_auth: true / false, default is false. When set to true, the requests to ArcGIS Server using the ArcGIS API for Python won't include the session authentication from ArcGIS API for Python. Should be used when requests to ArcGIS Server REST API are performed twice.
 - alt_server_publish: true / false, default is false. When set to true, the Publishing Geoprocessing service is called using a pure REST API implementation instead of ArcGIS API for Python or Arcpy. Use this when latter two don't work.
 - preventremovelayeritemids: true  / false, default is false. When set to true, GaiaBuilder will not remove unknow layerids from webmaps
+- asyncserviceedit: true  / false, default is false. When set to true GaiaBuilder will submit a async job to edit services, use this setting when editing services takes >60 seconds on your ArcGIS Server
 
 
 ## Geoprocessing tool  
