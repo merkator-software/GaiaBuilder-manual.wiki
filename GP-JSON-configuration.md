@@ -7,7 +7,7 @@ choice_lists | json | | Optional, sets the choice list for a Print service. exam
 constant_values | list |  | Optional, sets the default values for a Print service. 
 content_status| string | "authoritative" / "deprecated" | Optional, label the content in portal as authoritative or deprecated
 contentUser | string |  | Optional, the user account the published content must be assigned to
-copyData | bool | true / false | Optional, protect the items in portal from accidental removal
+copydata | bool | true / false | Optional, True allows data to be copied to ArcGIS Server when the data is not available using the server datastores. 
 credits | string | | Optional, the Copyright credits of the mapservice
 description | string | | Optional, description text of the mapservice
 executionType | string | "Asynchronous" / "Synchronous" | Optional, Synchronous for quick tasks and Asynchronous for longer tasks
