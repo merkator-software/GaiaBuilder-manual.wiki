@@ -1,12 +1,13 @@
  Run the InstallGeoProcessorTool from the command line using Propy.bat from the ArcGIS Pro or ArcGIS Server installation directory:
 
-`"c:\Program Files\ArcGIS\Pro\bin\Python\scripts\propy.bat" InstallGeoProcessor.py -f <serviceDefinition> -s <server> -u <user> -p <password> -c true/false -h true/false -d  true/false -i true/false -a true/false -r true/false -t true/false -z true/false -j <BuildNumber> -g <Revision>`
+`"C:\miniconda3\envs\gaiabuilder\python.exe" InstallGeoProcessor_lite.py -f <serviceDefinition> -s <server> -c true/false -h true/false -d  true/false -i true/false -a true/false -r true/false -t true/false -z true/false -j <BuildNumber> -g <Revision>`
 
+### Command line parameters
 The following parameters are used as input to the script:
 * -f / serviceDefinition= Required, json file containing the Geoprocessing Service configuration
 * -s / server= Required, server configuration to use from json and global ini file
-* -u / user= Required, Portal build in username with publisher rights
-* -p / password= Required, Portal build in user password
+* -u / user= Optional, Portal build in username with publisher rights
+* -p / password= Optional, Portal build in user password
 * -c / createSDFile= Optional default true, true/false, should a .SD service definition file be created
 * -h / stopService= Optional default true, true/false, should the service be stopped
 * -d / deleteService= Optional default false, true/false, should the service be deleted
@@ -16,5 +17,8 @@ The following parameters are used as input to the script:
 * -j / buildnumber= Optional default empty, the build number from the buildserver
 * -g / revision= Optional default empty, the git revision number if a git repository is used
 
-
+### Environment variables
+* USER : the Portal Build-in User username
+* PASSWORD : the Portal Build-in User password
+* API_KEY : API Key on ArcGIS Enterprise 11.5 or ArcGIS Online. This is an alternative to user/password sign in and no build-in user credentials have to be used
 

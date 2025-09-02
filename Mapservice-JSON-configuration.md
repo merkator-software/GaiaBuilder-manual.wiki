@@ -87,6 +87,7 @@ tile_structure | string | 'INDEXED', 'FLAT' | Optional, required when creating a
 uselimitations | string | | Optional, use limitations text of the mapservice
 validateDatasources | bool | true / false | Optional, Default true, fails the build when the datasources are not valid
 vtpk | string | | Optional, required when creating a Vectortileservice, the name of the VTPK file to generate. 
+webhooks | json | | Optional, a webhook JSON configuration on the service, the JSON is the webhook configuration from the ArcGIS REST Admin API, details on the JSON format can be found here: https://developers.arcgis.com/rest/enterprise-administration/server/webhooks/ 
 layerDescriptionTemplate | string |  | Optional, template text for individual layer description, placeholders {layerName}, {dataset}, {definitionExpression}.  
 tableDescriptionTemplate | string |  | Optional, defaults to layerDescriptionTemplate when not present, template text for individual table description, placeholders {layerName}, {dataset}, {definitionExpression}.  
 layerTitleTemplate | string |  | Optional, template text for individual layer or table title, placeholders {layerName}.  
@@ -123,6 +124,7 @@ Key| Type| Values | Description
 datasources array | | Optional, instructions on how to update the datasources in the Layer of the Map, see Datasources below for more instructions
 sharing | json dictionary {string:string / list} | | {"unshare" : "true / false", "esriEveryone": "true / false","organization": "true / false","groups": ["Group1","Group2" ]} ,"managementgroups" :[ "Shared update group"]| Setting esriEveryone to "true" makes the content available to anonymous users. Setting organization to "true" makes the content available to logged in users. groups contains a list of group names, separated by comma, managementgroups contains a list of group names with the Shared Update capability set, unshare ="true" will unshare the item completely on the portal before sharing it with the configured groups 
 sharingMapService, sharingFeatureService, sharingXXX | json dictionary {string:string / list} | | {"unshare" : "true / false", "esriEveryone": "true / false","organization": "true / false","groups": ["Group1","Group2" ]} ,"managementgroups" :[ "Shared update group"]| the same settings as above for sharing, but applied to the service type specified as the postfix after sharing. This makes it possible to differentiate the sharing settings of extensions, for example, you can use sharingFeatureService to share only the FeatureService extension with some additional groups. Be aware that this is only for better discoverability of content and cannot be used for advanced security on services or extensions. For example, when you share the MapService with the organization, the FeatureService is also available to the organization, not matter the configuration under sharingFeatureService.
+sharingjson | | Optional, file reference where the sharing configuration can be stored, which includes an inheriting mechanism. Details of this format can be found below
 
 ### datasources
 Datasources contains an array of objects, depending on desired behavior when restoring the mapx
@@ -138,13 +140,26 @@ Datasources contains an array of objects, depending on desired behavior when res
 ```yaml 
 {
     "datasources" : [
-        {"rewrites" : {
-            "develop_db_server" : "test_db_server",
-            "develop_db_name" : "test_db_name"
+        {
+            "rewrites" : {
+                "develop_db_server" : "test_db_server",
+                "develop_db_name" : "test_db_name"
+            }
         }
     ]
 }
 ```
+- Load the datasources from an external file, this file can contain a datasource configuration for each individual layer and table. See Datasource JSON below for a specification of the JSON format
+```yaml 
+{
+    "datasources": [
+        {
+            "datajson": "ds.json"
+        }
+    ]
+}
+```
+
 
 
 ### TilingSchemeObject
@@ -161,3 +176,28 @@ tileCompressionQuality | integer |  1 - 100 | Required,  the image compression f
 storage_format | string |  "COMPACT", "EXPLODED"  | Required, "COMPACT" (Tiles will be grouped into large files called bundles. This storage format is efficient in terms of storage and mobility.)  or "EXPLODED" 
 update_extent | string |  "MAXOF","MINOF",string with space delimited string of coordinates | Required, "MAXOF" (The maximum extent of all inputs will be used.), "MINOF" (The minimum area common to all inputs will be used.) or a string with space delimited string of coordinates—The extent of the specified string will be used. Coordinates are expressed in the order of x-min, y-min, x-max, y-max.
 num_of_caching_service_instances | integer |  1 - 3 | Required, the number of caching instances used for generating or deleting cache tiles
+
+### Sharing JSON
+Key| Type| Values | Description
+--- | --- | --- | --- 
+groups | list | | List of group names to share with
+organization | bool | true / false | Setting organization to "true" makes the content available to logged in users.
+parent | string |  | relative file pathInherit sharing settings from a parent. The organization and public settings from current file will supersede the settings from this parent file. The groups will be merged with the groups from this parent file. The unsharegroups from current file will remove any groups from the parent file
+public | bool | true / false | Setting public to "true" makes the content available to anonymous users. 
+unshare | bool | true / false | Setting this to true will unshare with the item before applying the new sharing configuration, must be set to true when configuring a list of unsharegroups
+unsharegroups | list | | List of group names to ignore from the parent configuration and not to share the item with
+
+```yaml 
+{
+    "groups": [
+        "Colleagues"
+    ],
+    "organization": "true",
+    "parent": "..\\parent.sharing.json",
+    "public": "true",
+    "unshare": "true",
+    "unsharegroups": [
+        "Parent group"
+    ]
+}
+```

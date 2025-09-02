@@ -193,6 +193,8 @@ itemId | string | | The ItemID of the item in your Portal
 itemIdRewrites | list string |  | List of ItemDS's. The Deploy script will search and replace the ItemID's in this list using the GaiaBuilder Item Registry.
 descriptionjson | string | | Filename of the item metadata. Defaults to itemid.json. Changing the file name on disk is possible and should be changed here as well
 datajson | string | | Filename of the item data. Defaults to itemid.data.json. Changing the file name on disk is possible and should be changed here as well
+servicejson | string | | Filename of the hosted service configuration. Defaults to itemid.service.json. Changing the file name on disk is possible and should be changed here as well
+servicewebhooks | string | | Filename of the hosted service webhook configuration. Defaults to itemid.webhooks.json. Changing the file name on disk is possible and should be changed here as well
 portalLogo | string | | Filename of the item logo file. Defaults to itemid.ago_downloaded.png". Changing the file name on disk is possible and should be changed here as well
 rewrites  | json dictionary {string:string} | {"key: "value", "secondkey": "secondvalue} | Rewrite inputs. The Deploy script will search and replace the input values with the environment values using key mapping. All keys listed in this object should be present in the Environment keys
 sourceUrl | string | | The full URL to the item in the source portal

@@ -41,6 +41,7 @@ summary | string |  | Required, the summary of the Mapservice
 tags | string |  | Required, comma separated list of tags for the service
 toolbox | string | | Required, The fileame of the toolbox to import in the stage script
 uselimitations | string |  | Optional, use limitation description of the service
+webhooks | json | | Optional, a webhook JSON configuration on the service, the JSON is the webhook configuration from the ArcGIS REST Admin API, details on the JSON format can be found here: https://developers.arcgis.com/rest/enterprise-administration/server/webhooks/ 
 
 
 ### Steps
@@ -60,3 +61,29 @@ Serverobject use the environment name as the Key Value
 Key| Type| Values | Description
 --- | --- | --- | --- 
 sharing :json dictionary {string:string / list} | | {"esriEveryone": "true / false","organization": "true / false","groups": ["Group1","Group2" ]} ,"managementgroups" :[ "Shared update group"]| Setting esriEveryone to "true" makes the content available to anonymous users. Setting organization to "true" makes the content available to logged in users. groups contains a list of group names, separated by comma, managementgroups contains a list of group names with the Shared Update capability set
+sharingjson | | Optional, file reference where the sharing configuration can be stored, which includes an inheriting mechanism. Details of this format can be found below
+
+### Sharing JSON
+Key| Type| Values | Description
+--- | --- | --- | --- 
+groups | list | | List of group names to share with
+organization | bool | true / false | Setting organization to "true" makes the content available to logged in users.
+parent | string |  | relative file pathInherit sharing settings from a parent. The organization and public settings from current file will supersede the settings from this parent file. The groups will be merged with the groups from this parent file. The unsharegroups from current file will remove any groups from the parent file
+public | bool | true / false | Setting public to "true" makes the content available to anonymous users. 
+unshare | bool | true / false | Setting this to true will unshare with the item before applying the new sharing configuration, must be set to true when configuring a list of unsharegroups
+unsharegroups | list | | List of group names to ignore from the parent configuration and not to share the item with
+
+```yaml 
+{
+    "groups": [
+        "Colleagues"
+    ],
+    "organization": "true",
+    "parent": "..\\parent.sharing.json",
+    "public": "true",
+    "unshare": "true",
+    "unsharegroups": [
+        "Parent group"
+    ]
+}
+```
