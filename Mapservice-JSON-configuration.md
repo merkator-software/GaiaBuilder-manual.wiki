@@ -16,6 +16,7 @@ cpuMin | string | | Optional, sets the minimum CPU resource allocation for the m
 cpuMax | string | | Optional, sets the maximum CPU resource allocation for the microservice (ArcGIS Enterprise on Kubernetes only)
 createCache | bool | true / false | Optional, when set to true the Mapservice cache will be created or updated as the final step of publishing
 credits | string | | Optional, the Copyright credits of the mapservice
+definitionQueries | object | | Optional, JSON dict with the layer names as string key and a string value with the definition query that should be applied to this layer. When "*" is used as key the definition query is applied to all layers
 dateFieldsRespectsDaylightSavingTime | bool | true / false | Optional, use daylight savings time when using  dateFieldsTimezoneID
 dateFieldsTimezoneID | string | "None", "W. Europe Standard Time", etc |  Optional, set the UTC time field to follow a specific time zone
 description | string | | Optional, description text of the mapservice, no (decode) HTML allowed
@@ -26,6 +27,7 @@ extensions | array | extensionobjects | Required, but can be an empty array, ena
 extent | extentarray | | Optional, the extent as an array with two items: the lowerleft coordinates as an array and the upperright coordinates as an array
 exportTilesAllowed | bool | true / false | Optional, true allows Vectortile exports
 FeatureService | object | | Optional, can contain overrides for mapservice or featureservice specific portal configurations, allowed keywords: description, layerDataJson, portaldescription, portalTitle, sourceitemid, summary, tags
+VectorTileService | object | | Optional, can contain overrides for vectortile service specific portal configurations, allowed keywords: description, layerDataJson, portaldescription, portalTitle, sourceitemid, summary, tags
 forcedeletetiles | bool | true / false | Optional, deletes the existing tiles on a tiled mapservice cache
 forcedeletecache | bool | true / false | Optional, deletes the tiled mapservice cache
 forcecreatetiles | bool | true / false | Optional, recreates all tiles on a new or existing tiled mapservice cache\
@@ -46,6 +48,7 @@ maxLOD | string | | Optional, sets the maximum LOD of a Vectortile service, the 
 maxRecordCount | integer |  1 - 100000 | Optional, sets the maximum number of records returned by a query operation
 maxRecordCountFactor | integer | > 1 | Optional, sets the maxRecordCountFactor on a service
 maxSampleSize | integer |  1 - 1000000 | Optional, sets the maximum sample size
+maxScale | integer | > 1 | Optional, sets the maxScale on a cached service
 maxStartupTime | integer |  1 - 2400 | Optional, sets the maximum startup time in seconds
 maxUsageTime | integer |  1 - 2400 | Optional, sets the maximum time in seconds an instance can use to process a request before a timeout is returned
 maxWaitTime | integer |  1 - 2400 | Optional, sets the maximum time in seconds an client can wait for a request to be processed before a timeout is returned
@@ -56,7 +59,9 @@ metadatafromlayer | bool | true / false | Optional, reads the metadata from the 
 minInstancesPerNode | integer | 0 - 25 | Optional, sets the minimum number of instances of a Mapservice per server
 min_cached_scale |  double | | Optional, required when creating a Vectortile Service. The minimum (smallest) scale at which tiles will be generated.
 minLOD | string | | Optional, sets the minimum LOD of a Vectortile service, the number must be within double quotes as a string 
+minScale | integer | > 1 | Optional, sets the minScale on a cached service
 name | string | | Required, the service name
+offline | bool | true / false | Optional, overrides the offline propery from gaiabuilder.ini for this specific configuration, setting offline to false will try to execute arcpy.SignInToPortal 
 outputdir| string | | Optional, the output directory a geoprocessing service deployed to this ArcGIS Server should use, overrides the default from GaiaBuilder.ini
 portaldescription | string | | Optional, description text for the portal item, this discription can contain json-encoded HTML
 portalFolder | string | | Optional, the Portal folder the Mapservice is published to
@@ -88,6 +93,8 @@ uselimitations | string | | Optional, use limitations text of the mapservice
 validateDatasources | bool | true / false | Optional, Default true, fails the build when the datasources are not valid
 vtpk | string | | Optional, required when creating a Vectortileservice, the name of the VTPK file to generate. 
 webhooks | json | | Optional, a webhook JSON configuration on the service, the JSON is the webhook configuration from the ArcGIS REST Admin API, details on the JSON format can be found here: https://developers.arcgis.com/rest/enterprise-administration/server/webhooks/ 
+vectorTileProperties | string | | Optional, JSON file containing the specific settings for the ArcGIS ADMIN REST service configuration of the attached Vectortileservice
+vt_settings | string | | Optional, JSON file reference for the scale, extent and vectortile cache info settings for the Vectortile service
 layerDescriptionTemplate | string |  | Optional, template text for individual layer description, placeholders {layerName}, {dataset}, {definitionExpression}.  
 tableDescriptionTemplate | string |  | Optional, defaults to layerDescriptionTemplate when not present, template text for individual table description, placeholders {layerName}, {dataset}, {definitionExpression}.  
 layerTitleTemplate | string |  | Optional, template text for individual layer or table title, placeholders {layerName}.  
