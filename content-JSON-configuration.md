@@ -199,12 +199,14 @@ portalLogo | string | | Filename of the item logo file. Defaults to itemid.ago_d
 rewrites  | json dictionary {string:string} | {"key: "value", "secondkey": "secondvalue} | Rewrite inputs. The Deploy script will search and replace the input values with the environment values using key mapping. All keys listed in this object should be present in the Environment keys
 sourceUrl | string | | The full URL to the item in the source portal
 filename | string | rewriteFiles only: The filename to update 
+workflowjson | string | | Optional, the JSON file of the Vertigis Server workflow config
 
 ## Servers
 The "servers" section contains a dictionary with all DTAP Environments. These environments can be physically separate servers, but can also (partly) be a virtual DTAP on the same Portal. The DTAP Environment is mapped to the physical server using the Key and the GaiaBuilderEnvRegistry hosted table. The settings are applied to all the items in the item section. When differentiation between items is needed, consider splitting this file into multiple files for each unique configuration.
 
 Key | Type | Values | Description
 --- | --- | --- | ---
+env_filter | string |   | Optional, query the GaiaBuilderitemregistry with a %LIKE% query
 protected | bool | "true" / "false" / null | Takes presedence over the global protected setting when "true" or "false" is specified
 rewrites  | json dictionary {string:string} | {"key: "value", "secondkey": "secondvalue} | Rewrite inputs. The Deploy script will search and replace the input values with the environment values using key mapping. All keys listed in this object should be present in the Environment keys
 portalLogo| string | | Optional, configures the item logo in portal with specified file. This file should be in the same directory

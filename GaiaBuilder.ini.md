@@ -44,6 +44,8 @@ The first ArcGIS Section is \[TEMPLATE\]. Copy the \[TEMPLATE\] section to \[DEV
 - alt_server_publish: true / false, default is false. When set to true, the Publishing Geoprocessing service is called using a pure REST API implementation instead of ArcGIS API for Python or Arcpy. Use this when latter two don't work.
 - preventremovelayeritemids: true  / false, default is false. When set to true, GaiaBuilder will not remove unknow layerids from webmaps
 - asyncserviceedit: true  / false, default is false. When set to true GaiaBuilder will submit a async job to edit services, use this setting when editing services takes >60 seconds on your ArcGIS Server
+- legacy_source_itemid : true / false, default is false. When set to true the sourceitemid will also be used as the targetitemid. When set to false and the targetitemid is None or not specified the ArcGIS assigned random itemid will be used
+- md5_include_env :  true / false, default is false.  When set to true the itemid md5 hash calculation will include the Environment name to make sure the md5 hash is unique. Use this when there a multiple ArcGIS Servers federated to your Portal with the same webadaptor path and a different hostname
 
 
 ## Geoprocessing tool  
