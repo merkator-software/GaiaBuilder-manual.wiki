@@ -172,7 +172,7 @@ The global settings apply to all servers or DTAP Environments. A DTAP Environmen
 
 Key | Type| Values | Description
 --- | --- | --- | --- 
-action | string | "deployContent" /  "deleteContent" / "rewriteFiles" / "deployProxy" | Required, must be deployContent when publishing the content. change it to "deleteContent" to delete the content on Portal for ArcGIS. rewriteFiles will change the process to file rewriting and does not publish content to the Portal, deployProxy will create a proxy service item with stored credentials to an external service on the portal
+action | string | "deployContent" /  "deleteContent" / "rewriteFiles" / "deployProxy" / "deployWorkflowManagerConfig" / "deployVertigis" | Required, must be deployContent when publishing the content. change it to "deleteContent" to delete the content on Portal for ArcGIS. rewriteFiles will change the process to file rewriting and does not publish content to the Portal, deployProxy will create a proxy service item with stored credentials to an external service on the portal
 content_status| string | "authoritative" / "deprecated" / "" | Optional, label the content in portal as authoritative or deprecated
 contentUser | string |  | Optional, the user account the published content must be assigned to
 portalFolder | string | | Optional, the Portal folder the content is published to
