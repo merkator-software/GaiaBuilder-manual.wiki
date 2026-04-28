@@ -10,11 +10,11 @@ When your current version is 3.14.0 or higher and you are already using the unif
 ## Upgrade steps
 1. Open ArcGIS Pro
 2. Deinstall the old GaiaBuilder Content Add-in and GaiaBuilder Advanced Add-in
-    a. Navigate to the Add-In Manager (typically under Project > Add-Ins)
-    b. Locate and remove the following:
+    1. Navigate to the Add-In Manager (typically under Project > Add-Ins)
+    2. Locate and remove the following:
     GaiaBuilder Content Add-In
     GaiaBuilder Advanced Add-In
-    c. Confirm removal and close ArcGIS Pro again
+    3. Confirm removal and close ArcGIS Pro again
 3. Install GaiaBuilder 3.14.0 or higher using GaiaBuilder3.ProAddIn.esriAddinX
 4. Open ArcGIS Pro and verify there is one unified ArcGIS Pro Add-In for GaiaBuilder
 
