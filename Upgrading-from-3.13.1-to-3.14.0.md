@@ -14,9 +14,8 @@ When your current version is 3.14.0 or higher and you are already using the unif
     2. Locate and remove the following:
     GaiaBuilder Content Add-In
     GaiaBuilder Advanced Add-In
-<img width="1055" height="244" alt="afbeelding" src="https://github.com/user-attachments/assets/352fa563-2a46-4f0a-84aa-d16c48b989bd" />
-
     3. Confirm removal and close ArcGIS Pro again
+<img width="1055"  alt="afbeelding" src="https://github.com/user-attachments/assets/352fa563-2a46-4f0a-84aa-d16c48b989bd" />
 3. Install GaiaBuilder 3.14.0 or higher using GaiaBuilder3.ProAddIn.esriAddinX
 4. Open ArcGIS Pro and verify there is one unified ArcGIS Pro Add-In for GaiaBuilder
 <img width="1055" alt="afbeelding" src="https://github.com/user-attachments/assets/78b74b80-1399-449b-b8f8-3bf38f4d024b" />
