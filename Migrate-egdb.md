@@ -16,7 +16,8 @@ The documentation below has been created with PostgreSQL. This procedure is know
 
 3. In the Create Table Wizard, specify the name and alias
 
-![images/MigrateItemCreateTable1.png](images/MigrateItemCreateTable1.png)
+    <img src="images/MigrateItemCreateTable1.png" alt="Create Table wizard - name and alias" width="500">
+
 4. Specify the fields:
     - name : text(255)
     - sourceitemid : text(32)
@@ -26,15 +27,15 @@ The documentation below has been created with PostgreSQL. This procedure is know
     - url : text(1000)
     - sourceurl : text(1000)
 
-![images/MigrateItemCreateTable2.png](images/MigrateItemCreateTable2.png)
+    <img src="images/MigrateItemCreateTable2.png" alt="Create Table wizard - fields" width="500">
 
 5. Accept the default settings for Storage
 
-![images/MigrateItemCreateTable3.png](images/MigrateItemCreateTable3.png)
+    <img src="images/MigrateItemCreateTable3.png" alt="Create Table wizard - storage settings" width="500">
 
 6. Once done, the table should look like this
 
-![images/MigrateItemCreateTable_res.png](images/MigrateItemCreateTable_res.png)
+    <img src="images/MigrateItemCreateTable_res.png" alt="Resulting Item Registry table" width="600">
 
 7. Load the new table into a new map
 
@@ -42,23 +43,23 @@ The documentation below has been created with PostgreSQL. This procedure is know
 
 9. Publish the Table as a mapservice with featureservice enabled. You are free to choose the Portal Folder and Server and Folder. Share the service with the GaiaBuilder User group
 
-![images/Migrate_publish_itemregistry.png](images/Migrate_publish_itemregistry.png)
+    <img src="images/Migrate_publish_itemregistry.png" alt="Publish the Item Registry table as a service" width="500">
 
 10. Using Add Data from the Ribbon, load the old hosted featureservice in ArcGIS Pro
 
-![images/Migrate_Add_data.png](images/Migrate_Add_data.png)
+    <img src="images/Migrate_Add_data.png" alt="Add the old hosted Item Registry featureservice" width="800">
 
 11. Using the Append tool, copy the data from the input old hosted featureservice into the EGDB Table
 
-![images/Migrate_Append_data.png](images/Migrate_Append_data.png)
+    <img src="images/Migrate_Append_data.png" alt="Append old Item Registry data into the EGDB table" width="500">
 
 12. Review the Append result
 
-![images/Migrate_Append_review_data.png](images/Migrate_Append_review_data.png)
+    <img src="images/Migrate_Append_review_data.png" alt="Item Registry append result" width="700">
 
 13. Go to the Portal and rename the Portal Title of the old Hosted Table service. GaiaBuilder retrieves the item based on the Portal Title, make sure GaiaBuilder cannot find the old service anymore
 
-![images/Migrate_Append_rename_item.png](images/Migrate_Append_rename_item.png)
+    <img src="images/Migrate_Append_rename_item.png" alt="Rename the old Item Registry service title in Portal" width="800">
 
 ## Migrate the GaiaBuilder Environment Registry
 1. Open ArcGIS Pro and navigate to the SDE connection where the GaiaBuilder Environment Registry will be stored
@@ -67,7 +68,7 @@ The documentation below has been created with PostgreSQL. This procedure is know
 
 3. In the Create Table Wizard, specify the name and alias
 
-![images/MigrateEnvCreateTable1.png](images/MigrateEnvCreateTable1.png)
+    <img src="images/MigrateEnvCreateTable1.png" alt="Create Table wizard - name and alias" width="500">
 
 4. Specify the fields:
     - name : text(255)
@@ -75,15 +76,17 @@ The documentation below has been created with PostgreSQL. This procedure is know
     - envorder : short
     - json : text(1000)
 
-![images/MigrateEnvCreateTable2.png](images/MigrateEnvCreateTable2.png)
+    <img src="images/MigrateEnvCreateTable2.png" alt="Create Table wizard - fields" width="500">
 
 5. Accept the default settings for Storage
 
-![images/MigrateItemCreateTable3.png](images/MigrateEnvCreateTable3.png)
+    <img src="images/MigrateItemCreateTable3.png" alt="Create Table wizard - storage settings" width="500">
+
+    <!-- Note: images/MigrateEnvCreateTable3.png is missing from the images folder; reusing the equivalent screenshot from the Item Registry steps above since this is the same dialog. Replace with the real screenshot if you have it. -->
 
 6. Once done, the table should look like this
 
-![images/MigrateEnvCreateTable_res.png](images/MigrateEnvCreateTable_res.png)
+    <img src="images/MigrateEnvCreateTable_res.png" alt="Resulting Environment Registry table" width="600">
 
 7. Load the new table into a new map
 
@@ -91,21 +94,21 @@ The documentation below has been created with PostgreSQL. This procedure is know
 
 9. Publish the Table as a mapservice with featureservice enabled. You are free to choose the Portal Folder and Server and Folder. Share the service with the GaiaBuilder User group
 
-![images/Migrate_publish_itemregistry.png](images/Migrate_publish_envregistry.png)
+    <img src="images/Migrate_publish_envregistry.png" alt="Publish the Environment Registry table as a service" width="500">
 
 10. Using Add Data from the Ribbon, load the old hosted featureservice in ArcGIS Pro
 
-![images/Migrate_Add_data.png](images/Migrate_Add_data_env.png)
+    <img src="images/Migrate_Add_data_env.png" alt="Add the old hosted Environment Registry featureservice" width="800">
 
 11. Using the Append tool, copy the data from the input old hosted featureservice into the EGDB Table
 
-![images/Migrate_Append_data.png](images/Migrate_Append_data_env.png)
+    <img src="images/Migrate_Append_data_env.png" alt="Append old Environment Registry data into the EGDB table" width="500">
 
 12. Review the Append result
 
-![images/Migrate_Append_review_data.png](images/Migrate_Append_review_data_env.png)
+    <img src="images/Migrate_Append_review_data_env.png" alt="Environment Registry append result" width="700">
 
 13. Go to the Portal and rename the Portal Title of the old Hosted Table service. GaiaBuilder retrieves the item based on the Portal Title, make sure GaiaBuilder cannot find the old service anymore
 
-![images/Migrate_Append_rename_env.png](images/Migrate_Append_rename_env.png)
+    <img src="images/Migrate_Append_rename_env.png" alt="Rename the old Environment Registry service title in Portal" width="800">
 
