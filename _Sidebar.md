@@ -19,6 +19,7 @@
 - [Delete Environment](Delete-Environment)
 - [Add Database Hints to Environment Registry](Add-database-hint-env)
 - [Add Database Rewrites to Environment Registry](Add-database-rewrites)
+- [Migration to the Enterprise Geodatabase](Migrate-egdb)
 
 **Content Publishing**
 - [Create New Content Project](Create-New-Content-Project)
