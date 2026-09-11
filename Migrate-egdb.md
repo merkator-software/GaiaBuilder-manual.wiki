@@ -82,8 +82,6 @@ The documentation below has been created with PostgreSQL. This procedure is know
 
     <img src="images/MigrateItemCreateTable3.png" alt="Create Table wizard - storage settings" width="500">
 
-    <!-- Note: images/MigrateEnvCreateTable3.png is missing from the images folder; reusing the equivalent screenshot from the Item Registry steps above since this is the same dialog. Replace with the real screenshot if you have it. -->
-
 6. Once done, the table should look like this
 
     <img src="images/MigrateEnvCreateTable_res.png" alt="Resulting Environment Registry table" width="600">
