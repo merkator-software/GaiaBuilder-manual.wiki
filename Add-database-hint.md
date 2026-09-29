@@ -8,8 +8,8 @@ This tool can only be run after you've run  [Add Environment Tool](https://githu
 
 ![images/PublishServertoolbox.png](images/PublishServertoolbox.png)
 
-4. Open the Add Database Hint to the GaiaBuilder Environmentregistry
-    - Select the *.aprx.json configuration file where your would like to add the database hints
+4. Open the Add Database Hint to JSON tool
+    - Select the *.aprx.json or the *.server.json configuration file where your would like to add the database hints to the environments. The selected file must contain a "servers" property that contains the environments
     - Select an existing environment from the dropdown
     - Enter (part of) the database name or connectionstring in the hint field (this text should be unique for each databaseconnectionstring registered to your ArcGIS Enterprise)
     - Repeat these steps for each environment configuration in the JSON 
