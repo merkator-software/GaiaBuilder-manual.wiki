@@ -27,6 +27,8 @@ GaiaBuilder is a single Add-In for ArcGIS Pro, combined with a Python Toolbox fo
 
 As your DTAP grows, [Presets](Presets) let you group environments together so users don't have to pick each one by hand, and [Database Hint Options](Add-database-options-env) help GaiaBuilder tell apart multiple Enterprise Geodatabases that use the same username.
 
+See [Updating GaiaBuilder](Updating-GaiaBuilder) when a new version is released.
+
 ## Content Publishing
 Deploy Webmaps, Webapps, Dashboards and other Portal items.
 * [Create New Content Project](Create-New-Content-Project), [Modify Content Project](Modify-Content-Project), [Update Content](Update-Content-Project), [Upload Content](Upload-Content-Project), [Restore Content](Restore-Content-Project), [Copy Content](Copy-Content)

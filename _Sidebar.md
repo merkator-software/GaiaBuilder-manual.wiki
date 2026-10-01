@@ -4,6 +4,7 @@
 - [Requirements GaiaBuilder ArcGIS Pro Add-in](Requirements-GaiaBuilder-ArcGIS-Pro-MapxJSON-Add-In)
 - [Installation & Configuration](Content-AddIn-installation-and-configuration)
 - [GaiaBuilder Add-In Settings](GaiaBuilder-Settings)
+- [Updating GaiaBuilder](Updating-GaiaBuilder)
 - [Upgrading from 3.13.1 to 3.14.0](Upgrading-from-3.13.1-to-3.14.0)
 
 **Deployment Architecture**
