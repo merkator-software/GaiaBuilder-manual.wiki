@@ -61,6 +61,12 @@ The tools use global configuration file GaiaBuilder.ini to describe the server c
 * [Export To JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Export-To-JSON)
 * [Import From JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Import-From-JSON)
 
+### Using Portal Configuration
+[Portal Configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Portal-Configuration) lets you version the administrative configuration of Portal or ArcGIS Online, such as Groups and Organizational Settings, in Git and deploy it with your build pipeline instead of configuring every DTAP environment by hand.
+* [Create New Portal Configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Create-New-Portal-Configuration)
+* [Modify Portal Configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Modify-Portal-Configuration)
+* [Update Portal Configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Update-Portal-Configuration)
+
 ### Service Configuration
 The Mapservice configuration is stored in a JSON file. The structure of this file can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Mapservice-JSON-configuration).
 The Geoprocessing Service configuration  can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/GP-JSON-configuration).

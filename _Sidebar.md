@@ -41,6 +41,10 @@
 - [Content JSON Configuration Reference](content-JSON-configuration)
 
 **Portal Configuration**
+- [Portal Configuration](Portal-Configuration)
+- [Create New Portal Configuration](Create-New-Portal-Configuration)
+- [Modify Portal Configuration](Modify-Portal-Configuration)
+- [Update Portal Configuration](Update-Portal-Configuration)
 - [ConfigurePortalTool (CLI)](ConfigurePortalTool)
 - [PortalConfig JSON Configuration Reference](PortalConfig-JSON-configuration)
 
