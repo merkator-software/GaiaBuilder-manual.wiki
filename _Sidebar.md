@@ -1,10 +1,8 @@
 **[Home](Home)**
 
 **Getting Started**
-- [Requirements: Content Add-In](Requirements-GaiaBuilder-ArcGIS-Pro-Content-Add-In)
-- [Requirements: Map to JSON Add-In](Requirements-GaiaBuilder-ArcGIS-Pro-MapxJSON-Add-In)
-- [Content Add-In: Installation & Configuration](Content-AddIn-installation-and-configuration)
-- [Map to JSON Add-In: Installation & Configuration](Map-to-JSON-AddIn-installation-and-configuration)
+- [Requirements GaiaBuilder ArcGIS Pro Add-in](Requirements-GaiaBuilder-ArcGIS-Pro-MapxJSON-Add-In)
+- [Installation & Configuration](Content-AddIn-installation-and-configuration)
 - [GaiaBuilder Add-In Settings](GaiaBuilder-Settings)
 - [Upgrading from 3.13.1 to 3.14.0](Upgrading-from-3.13.1-to-3.14.0)
 
