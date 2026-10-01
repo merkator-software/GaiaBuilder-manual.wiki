@@ -16,6 +16,7 @@
 - [Add Environment](Add-Environment)
 - [Delete Environment](Delete-Environment)
 - [Add Database Hints to Environment Registry](Add-database-hint-env)
+- [Add Database Options to Environment Registry](Add-database-options-env)
 - [Add Database Rewrites to Environment Registry](Add-database-rewrites)
 - [Migration to the Enterprise Geodatabase](Migrate-egdb)
 
