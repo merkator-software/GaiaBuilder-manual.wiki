@@ -1,86 +1,53 @@
-# Introduction
-GaiaBuilder is available as GaiaBuilder Content and GaiaBuilder Advanced.
+# GaiaBuilder
+GaiaBuilder automates deploying ArcGIS Enterprise and ArcGIS Online content, mapservices and Portal/organization configuration across a Development, Test, Acceptance and Production (DTAP) street, instead of doing it by hand on every environment. The configuration GaiaBuilder generates is stored in JSON files you commit to Git and deploy with a build pipeline (Jenkins, Azure DevOps or TFS).
 
-## GaiaBuilder Content
-What's included in GaiaBuilder Content:
-* GaiaBuilder Content Add-In for ArcGIS Pro
-    1. Download JSON Content from ArcGIS Enterprise
-    2. Rewrite, update and publish JSON Content to ArcGIS Enterprise
+Doing this through Git and a pipeline instead of manual configuration gives you:
+* **Consistency**: every environment gets exactly the same configuration, there's no risk of forgetting a step that was done on one environment but not another
+* **Traceability**: Git records who changed what, when and why
+* **Review before deploy**: changes can be reviewed, for example in a pull request, before they reach Acceptance or Production
+* **Faster, parallel publishing**: let the build server publish multiple mapservices or content items in parallel while you work on something else
+* **Disaster recovery**: environments can be rebuilt from Git instead of reconstructing configuration from memory
+* **Rollback**: a change that causes problems can be reverted with Git like any other code change
 
-### Installation and configuration
-See [Content Add-In Installation and configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Content-AddIn-installation-and-configuration) for instructions on installing and configuring the ArcGIS Pro GaiaBuilder Content Add-In
+## What's included
+GaiaBuilder is a single Add-In for ArcGIS Pro, combined with a Python Toolbox for build automation:
+* Download JSON Content from ArcGIS Enterprise or ArcGIS Online, then rewrite, update and publish it
+* Export maps to JSON and import maps from JSON, with secure credential management
+* Version Portal and ArcGIS Online configuration (Groups, Organizational Settings) and deploy it with your pipeline
+* A Python Toolbox for Build Automation: publish mapservices and featureservices with an Enterprise Geodatabase, register layers and services, deploy geoprocessing services, push content to your DTAP environments, and apply Portal configurations
 
-### Using the GaiaBuilder Content Add-In
-* [Requirements](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Requirements-GaiaBuilder-ArcGIS-Pro-Content-Add-In)
-* [Create New Content Project](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Create-New-Content-Project)
-* [Modify Content Project](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Modify-Content-Project)
-* [Update Content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Update-Content-Project)
-* [Upload Content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Upload-Content-Project)
-* [Restore Content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Restore-Content-Project)
-* [Copy Content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Copy-Content)
+## Getting started
+1. Check the [Requirements](Requirements-GaiaBuilder-ArcGIS-Pro-MapxJSON-Add-In) and install the Add-In, see [Installation and configuration](Content-AddIn-installation-and-configuration)
+2. Read [Deploy Patterns (DTAP)](Deploy-Patterns) to pick a DTAP layout, then register every stage with [Add Environment](Add-Environment)
+3. Set up your build server so deployments run from your pipeline: [Jenkins](Installation-and-configuration-jenkins) or [Azure DevOps / TFS](Installation-and-configuration-azure-devops)
+4. Pick a starting point for your first deployment:
+    * Content such as Webmaps, Webapps and Dashboards: [Create New Content Project](Create-New-Content-Project)
+    * Mapservices: [Import Mapservice Wizard](Import-Mapservice-Wizard)
+    * Portal or ArcGIS Online administrative settings: [Portal Configuration](Portal-Configuration)
 
-### JSON project file
-The Content deploy configuration is stored in a JSON file. The structure of this file can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Content-JSON-configuration).
+As your DTAP grows, [Presets](Presets) let you group environments together so users don't have to pick each one by hand, and [Database Hint Options](Add-database-options-env) help GaiaBuilder tell apart multiple Enterprise Geodatabases that use the same username.
 
-### ArcGIS Pro Python Toolbox
-* [Add Environment](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Add-environment)
-* [Delete Environment](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Delete-environment)
-* [Remove Item From ItemRegistry](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Remove-item-from-item-registry)
-* Publish Content. Do not use this tool from the Toolbox, use the [Upload Content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Upload-Content-Project) function from the Add-In instead
+## Content Publishing
+Deploy Webmaps, Webapps, Dashboards and other Portal items.
+* [Create New Content Project](Create-New-Content-Project), [Modify Content Project](Modify-Content-Project), [Update Content](Update-Content-Project), [Upload Content](Upload-Content-Project), [Restore Content](Restore-Content-Project), [Copy Content](Copy-Content)
+* [Bulk Publishing and Translating](Bulk-Publishing-and-Translating), [Remove Item From Item Registry](Remove-item-from-item-registry)
+* The deploy configuration is stored in JSON, see the [Content JSON Configuration Reference](content-JSON-configuration)
+* Content published by GaiaBuilder can also be removed again, automatically cleaning up the GaiaBuilder Item Registry, see [Deleting Content and Services](Deleting-Content-and-Services)
 
-## GaiaBuilder Advanced
-What's included in GaiaBuilder Advanced:
-* GaiaBuilder Content Add-In for ArcGIS Pro
-    1. Download JSON Content from ArcGIS Enterprise
-    2. Rewrite, update and publish JSON Content to ArcGIS Enterprise
-* GaiaBuilder Map to JSON Add-in for ArcGIS Pro
-    1. Export maps to JSON
-    2. Import maps from JSON
-    3. Secure credential management with ArcGIS Enterprise
-* GaiaBuilder Python Toolbox for Build Automation
-    1. Rewrite, update and publish JSON Content to ArcGIS Enterprise
-    2. Deploy mapservices and featureservices with Enterprise Geodatabase
-    3. Register layers and services to ArcGIS Enterprise
-    4. Deploy geoprocessing services to ArcGIS Enterprise
+## Portal Configuration
+Version Groups and Organizational Settings of Portal or ArcGIS Online in Git. See [Portal Configuration](Portal-Configuration) for why this is worth doing and how it fits together.
+* [Create New Portal Configuration](Create-New-Portal-Configuration), [Modify Portal Configuration](Modify-Portal-Configuration), [Update Portal Configuration](Update-Portal-Configuration)
+* Deploy with [ConfigurePortalTool](ConfigurePortalTool), see the [PortalConfig JSON Configuration Reference](PortalConfig-JSON-configuration)
 
-### Installation and configuration
-See [Map to JSON Add-In and configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Map-to-JSON-AddIn-installation-and-configuration) for instructions on installing the ArcGIS Pro GaiaBuilder Map to JSON Add-In
+## Service Publishing
+Export maps to JSON and deploy mapservices, featureservices and geoprocessing services.
+* [Import Mapservice Wizard](Import-Mapservice-Wizard), a streamlined way to export the active map and configure the matching mapservice in a single flow
+* [Export To JSON](Export-To-JSON), [Import From JSON](Import-From-JSON), [Export Mapx](Export-Mapx), [Import Mapx](Import-Mapx)
+* [Create Mapservice JSON](Create-Mapservice-JSON), [Import Mapservice to JSON](Import-Mapservice-to-JSON), [Add Database Configuration to JSON](Add-Database-Configuration), [Add Security Configuration to JSON](Add-Security-Configuration), [Add Database Hints to JSON](Add-database-hint)
+* Reference: [Mapservice JSON](Mapservice-JSON-configuration), [Sceneservice JSON](Sceneservice-JSON-configuration), [GP JSON](GP-JSON-configuration)
+* Services published by GaiaBuilder can also be removed again, automatically cleaning up the GaiaBuilder Item Registry, see [Deleting Content and Services](Deleting-Content-and-Services)
 
-See [Deploy Patterns](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Deploy-Patterns) for the different deploy patterns for GaiaBuilder Build server configurations
-
-See [Build Server Installation and configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Installation-and-configuration-jenkins) for instructions on installing and configuring GaiaBuilder on your build server
-
-See [Azure Devops or TFS Installation and configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Installation-and-configuration-azure-devops) 
-for instructions on configuring GaiaBuilder with Azure Devops or Team Foundation Server
-
-The tools use global configuration file GaiaBuilder.ini to describe the server configurations which the tools use GaiaBuilder.ini. The structure of this file can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/GaiaBuilder.ini)
-
-### Using the GaiaBuilder Map to JSON Add-In
-* [Requirements](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Requirements-GaiaBuilder-ArcGIS-Pro-MapxJSON-Add-In)
-* [Import Mapservice Wizard](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Import-Mapservice-Wizard), a streamlined way to export the active map and configure the matching mapservice in a single flow
-* [Export To JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Export-To-JSON)
-* [Import From JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Import-From-JSON)
-
-### Using Portal Configuration
-[Portal Configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Portal-Configuration) lets you version the administrative configuration of Portal or ArcGIS Online, such as Groups and Organizational Settings, in Git and deploy it with your build pipeline instead of configuring every DTAP environment by hand.
-* [Create New Portal Configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Create-New-Portal-Configuration)
-* [Modify Portal Configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Modify-Portal-Configuration)
-* [Update Portal Configuration](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Update-Portal-Configuration)
-
-### Service Configuration
-The Mapservice configuration is stored in a JSON file. The structure of this file can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Mapservice-JSON-configuration).
-The Geoprocessing Service configuration  can be found [here](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/GP-JSON-configuration).
-
-### ArcGIS Pro Python Toolbox
-The GaiaBuilder python toolbox consist of several tools for authoring the deploy configurations:
-* [Create Mapservice JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Create-Mapservice-JSON)
-* [Import Mapservice to JSON From Current Portal](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Import-Mapservice-to-JSON)
-* [Add Database Configuration to JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Add-Database-Configuration)
-* [Add Security Configuration to JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Add-Security-Configuration)
-* [Add Database Hints to GaiaBuilder Environment Registry](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Add-database-hint-env.md)
-* [Add Database Hints to JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Add-database-hint.md)
-
-
-### Removing Content and Services
-GaiaBuilder can remove content and services which have been published by GaiaBuilder earlier. The GaiaBuilder delete functions automates the delete process and will also remove references to these items from the GaiaBuilder Item Registry.
-[More information on removing content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Deleting-Content-and-Services)
+## Environments and Build Automation
+* [Add Environment](Add-Environment), [Delete Environment](Delete-Environment), [Presets](Presets), [Add Database Hints to Environment Registry](Add-database-hint-env), [Add Database Options to Environment Registry](Add-database-options-env), [Add Database Rewrites to Environment Registry](Add-database-rewrites)
+* Command-line build tools: [InstallContentTool](InstallContentTool), [InstallMapserviceTool](InstallMapserviceTool), [InstallGeoProcessorTool](InstallGeoProcessorTool)
+* Global configuration reference: [GaiaBuilder.ini](GaiaBuilder.ini), [GaiaBuilder Add-In Settings](GaiaBuilder-Settings)
