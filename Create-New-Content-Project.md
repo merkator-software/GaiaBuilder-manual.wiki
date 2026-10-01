@@ -78,5 +78,7 @@ The deploy configuration file and JSON are stored on disk. Next steps:
 3. [Update the content from your Development Environment](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Update-Content-Project)
 4. [Deploy the content to Test, Acceptance or Production](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Upload-Content-Project)
 
+Use [Modify Content Project](Modify-Content-Project) afterwards to change the configuration of an existing content project, for example to add items or change the environment, sharing or delete protection settings.
+
 # More informtion 
 More information on how URL's, ItemID's and other texts are updated during the deploy process can be found under [JSON rewrite](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/JSON-rewrite)

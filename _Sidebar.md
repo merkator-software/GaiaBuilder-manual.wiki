@@ -28,6 +28,7 @@
 
 **Content Publishing**
 - [Create New Content Project](Create-New-Content-Project)
+- [Modify Content Project](Modify-Content-Project)
 - [Update Content Project](Update-Content-Project)
 - [Upload Content Project](Upload-Content-Project)
 - [Restore Content Project](Restore-Content-Project)

@@ -13,6 +13,7 @@ See [Content Add-In Installation and configuration](https://github.com/merkator-
 ### Using the GaiaBuilder Content Add-In
 * [Requirements](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Requirements-GaiaBuilder-ArcGIS-Pro-Content-Add-In)
 * [Create New Content Project](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Create-New-Content-Project)
+* [Modify Content Project](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Modify-Content-Project)
 * [Update Content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Update-Content-Project)
 * [Upload Content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Upload-Content-Project)
 * [Restore Content](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Restore-Content-Project)
