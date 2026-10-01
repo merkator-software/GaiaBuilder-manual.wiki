@@ -3,7 +3,16 @@ The GaiaBuilder Add-In contains a settings menu where you can configure your Gai
 
 In ArcGIS Pro, go to Settings -> Options -> GaiaBuilder
 
-<img width="795" height="566" alt="afbeelding" src="https://github.com/user-attachments/assets/cfd08d86-ca60-4af9-9806-e1ca853f44c7" />
+![images/GaiaBuilder-settings.png](images/GaiaBuilder-settings.png)
+
+## General Settings
+* Enable database check on Export map to JSON: when enabled, [Export To JSON](Export-To-JSON) checks the map's database connections against ArcGIS Enterprise before exporting
+
+## Mapservice Import Defaults
+These defaults are used by the [Import Mapservice Wizard](Import-Mapservice-Wizard) and by [Import Mapservice to JSON](Import-Mapservice-to-JSON) when no [Preset](Presets) overrides them.
+* Item ID Behavior: how the `sourceitemid` of a new Mapservice is determined, for example "MD5 Hash from URL Path" generates the ItemID as a hash of the URL subfolder, so the same service gets the same ItemID across every environment it's published to
+* Import layer configuration: when enabled, layer configurations (such as popups, labels and symbology authored in Portal) are downloaded from Portal along with the Mapservice
+* Apply layer metadata from database to portal: when enabled, layer metadata from the Enterprise Geodatabase is applied to the Portal item
 
 ## GIT Settings
 
@@ -21,9 +30,10 @@ This function is an alternative to:
 * GIT External Tool Path: the file location of your favorite GIT tool (VS Code, Source Tree, Github), when configured you can start your tool and open the GIT repo there
 
 ## GIT command settings
+These settings build on each other: Pull requires Fetch to be enabled, Commit requires Pull, and Push requires Commit.
 * GIT Fetch from remote: when enabled, GaiaBuilder will execute a GIT fetch on the repository
-* GIT Pull (Autopill) from Remote: when enabled, GaiaBuilder will execute a GIT Pull
-* Ask before GIT Pull: when enabled you'll get a popup first to confirm the GIT pull
-* GIT Commit local: when enabled, GaiaBuilder will show a GIT Commit window to commit any modified files
-* GIT Push to remote: when enabled, GaiaBuilder will push the new commit to the remote
+* GIT Pull (AutoPull) from remote: when enabled, GaiaBuilder will execute a GIT Pull, requires GIT Fetch from remote
+    * Ask before GIT Pull: when enabled you'll get a popup first to confirm the GIT pull, AutoPull by default when disabled
+* GIT Commit local: when enabled, GaiaBuilder will show a GIT Commit window to commit any modified files, requires GIT Pull
+* GIT Push to remote: when enabled, GaiaBuilder will push the new commit to the remote, requires GIT Commit local
 
