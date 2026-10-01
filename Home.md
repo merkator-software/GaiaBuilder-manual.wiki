@@ -56,6 +56,7 @@ The tools use global configuration file GaiaBuilder.ini to describe the server c
 
 ### Using the GaiaBuilder Map to JSON Add-In
 * [Requirements](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Requirements-GaiaBuilder-ArcGIS-Pro-MapxJSON-Add-In)
+* [Import Mapservice Wizard](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Import-Mapservice-Wizard), a streamlined way to export the active map and configure the matching mapservice in a single flow
 * [Export To JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Export-To-JSON)
 * [Import From JSON](https://github.com/merkator-software/gispro-python-deploy-manual/wiki/Import-From-JSON)
 

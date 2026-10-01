@@ -44,6 +44,7 @@
 - [PortalConfig JSON Configuration Reference](PortalConfig-JSON-configuration)
 
 **Map & Service Publishing**
+- [Import Mapservice Wizard](Import-Mapservice-Wizard)
 - [Export Map to JSON](Export-To-JSON)
 - [Import JSON to Map](Import-From-JSON)
 - [Export Mapx](Export-Mapx)
