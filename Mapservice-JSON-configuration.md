@@ -22,6 +22,7 @@ dateFieldsTimezoneID | string | "None", "W. Europe Standard Time", etc |  Option
 description | string | | Optional, description text of the mapservice, no (decode) HTML allowed
 deprecateService | bool | true / false | Optional, marks the service as deprecated and this makes the service invisible on the ArcGIS REST HTML. Set the content_status to "deprecated" to mark the service deprecated on Portal
 disableIdentifyRelates | bool | true / false | Optional, enable or disable the display of related information in identify results
+disableCaching | bool | true / false | Optional, enable or disable caching when combined with a SOE or SOI
 enableDynamicLayers | bool | true / false | Optional, enable or disable dynamic layers
 extensions | array | extensionobjects | Required, but can be an empty array, enable and configure Mapservice extensions
 extent | extentarray | | Optional, the extent as an array with two items: the lowerleft coordinates as an array and the upperright coordinates as an array
