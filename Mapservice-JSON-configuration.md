@@ -82,9 +82,10 @@ stepconfiguration | string | |  Optional, the steps configured in this file will
 serviceType | string | "MapServer" | Required, must be MapServer
 service_type | string | 'ONLINE', 'EXISTING' | Optional, required when creating a Vectortile Service. When ONLINE is configured the Tile scheme will be for ArcGIS Online. When EXISTING is configured a tiling_scheme configuration file should be configured in this file
 sharedSoc | bool | true / false |  Optional, true will publish the service to a Shared Instance SOC on ArcGIS Enterprise 10.7 or higher
-sourceitemid | string | 32 character hexidecimal string | Optional, the ItemID which the service should be registered under in Portal for ArcGIS, configuring an empty string will generate the itemid from a MD5 Hash of the URL subfolder, which will yield the same ItemIDs in your DTAP when the services are published to different servers, but webadaptor, servicename and servicefolder are the same on these servers. Omitting this property will assign a random Item ID
+sourceitemid | string | 32 character hexidecimal string | Optional, informational only, holds the ItemID the service currently has on the source Portal. Use `targetitemid` to control the ItemID the service is registered under
 summary | string |  | Required (optional with metadatafromlayer set to true), the summary of the Mapservice
 tags | string |  | Required (optional with metadatafromlayer set to true), comma separated list of tags for the service
+targetitemid | string | 32 character hexidecimal string | Optional, a hardcoded ItemID which will be applied the same across every environment the service is published to. Configuring an empty string will generate the ItemID from a MD5 Hash of the URL subfolder instead, the same behavior as an empty `sourceitemid`
 textAntialiasingMode | string | "None", "Normal", "Force" | Optional, sets the label text antialiasing mode
 templateaprx  | string |  | Optional, template aprx file in the repository to use for importing mapx files
 tilingscheme | TilingSchemeObject | | Optional, the settings for a tiles mapservice cache. 

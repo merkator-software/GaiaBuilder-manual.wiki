@@ -39,6 +39,7 @@ serviceType | string | "GPServer" | Required, must be GPServer
 stageScript | string | | Required when publishing a Python Toolbox, The Python script to import and execute for running the job Tool and publishing the result
 summary | string |  | Required, the summary of the Mapservice
 tags | string |  | Required, comma separated list of tags for the service
+targetitemid | string | 32 character hexidecimal string | Optional, a hardcoded ItemID which will be applied the same across every environment the service is published to. Configuring an empty string will generate the ItemID from a MD5 Hash of the URL subfolder instead, which will yield the same ItemIDs in your DTAP when the services are published to different servers, but webadaptor, servicename and servicefolder are the same on these servers. Omitting this property will assign a random Item ID
 toolbox | string | | Required, The fileame of the toolbox to import in the stage script
 uselimitations | string |  | Optional, use limitation description of the service
 webhooks | json | | Optional, a webhook JSON configuration on the service, the JSON is the webhook configuration from the ArcGIS REST Admin API, details on the JSON format can be found here: https://developers.arcgis.com/rest/enterprise-administration/server/webhooks/ 
