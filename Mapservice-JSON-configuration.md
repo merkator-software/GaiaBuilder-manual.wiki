@@ -27,8 +27,8 @@ enableDynamicLayers | bool | true / false | Optional, enable or disable dynamic 
 extensions | array | extensionobjects | Required, but can be an empty array, enable and configure Mapservice extensions
 extent | extentarray | | Optional, the extent as an array with two items: the lowerleft coordinates as an array and the upperright coordinates as an array
 exportTilesAllowed | bool | true / false | Optional, true allows Vectortile exports
-FeatureService | object | | Optional, can contain overrides for mapservice or featureservice specific portal configurations, allowed keywords: description, layerDataJson, portaldescription, portalTitle, sourceitemid, summary, tags
-VectorTileService | object | | Optional, can contain overrides for vectortile service specific portal configurations, allowed keywords: description, layerDataJson, portaldescription, portalTitle, sourceitemid, summary, tags
+FeatureService | object | | Optional, can contain overrides for mapservice or featureservice specific portal configurations, allowed keywords: description, layerDataJson, portaldescription, portalTitle, sourceitemid, targetitemid, summary, tags
+VectorTileService | object | | Optional, can contain overrides for vectortile service specific portal configurations, allowed keywords: description, layerDataJson, portaldescription, portalTitle, sourceitemid, targetitemid, summary, tags
 forcedeletetiles | bool | true / false | Optional, deletes the existing tiles on a tiled mapservice cache
 forcedeletecache | bool | true / false | Optional, deletes the tiled mapservice cache
 forcecreatetiles | bool | true / false | Optional, recreates all tiles on a new or existing tiled mapservice cache\
@@ -85,7 +85,7 @@ sharedSoc | bool | true / false |  Optional, true will publish the service to a 
 sourceitemid | string | 32 character hexidecimal string | Optional, informational only, holds the ItemID the service currently has on the source Portal. Use `targetitemid` to control the ItemID the service is registered under
 summary | string |  | Required (optional with metadatafromlayer set to true), the summary of the Mapservice
 tags | string |  | Required (optional with metadatafromlayer set to true), comma separated list of tags for the service
-targetitemid | string | 32 character hexidecimal string | Optional, a hardcoded ItemID which will be applied the same across every environment the service is published to. Configuring an empty string will generate the ItemID from a MD5 Hash of the URL subfolder instead, the same behavior as an empty `sourceitemid`
+targetitemid | string | 32 character hexidecimal string | Optional, a hardcoded ItemID which will be applied the same across every environment the service is published to. Configuring an empty string will generate the ItemID from a MD5 Hash of the URL subfolder instead
 textAntialiasingMode | string | "None", "Normal", "Force" | Optional, sets the label text antialiasing mode
 templateaprx  | string |  | Optional, template aprx file in the repository to use for importing mapx files
 tilingscheme | TilingSchemeObject | | Optional, the settings for a tiles mapservice cache. 

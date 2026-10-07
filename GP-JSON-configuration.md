@@ -36,6 +36,7 @@ recycleStartTime | string | "00:00" - "23:59" | Optional, sets the recycle start
 serverFolder | string | | Optional, the ArcGIS Server folder the Mapservice is published to
 servers | array | ServerObject | Required, One or more server or environment configurations
 serviceType | string | "GPServer" | Required, must be GPServer
+sourceitemid | string | 32 character hexidecimal string | Optional, informational only, holds the ItemID the service currently has on the source Portal. Use `targetitemid` to control the ItemID the service is registered under
 stageScript | string | | Required when publishing a Python Toolbox, The Python script to import and execute for running the job Tool and publishing the result
 summary | string |  | Required, the summary of the Mapservice
 tags | string |  | Required, comma separated list of tags for the service
