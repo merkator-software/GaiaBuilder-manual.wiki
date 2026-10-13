@@ -30,6 +30,7 @@ Oct 13, 2026
   - [The pipeline still calls arcpy after moving to an ArcGIS API for Python-only setup](#pipelines-11)
   - [Publishing fails with "ERROR 001369: Failed to rename service"](#pipelines-12)
   - [Deleting a service with "action": "deleteService" fails](#pipelines-13)
+  - [Polling GP jobs on a standalone ArcGIS Server gives token errors](#pipelines-14)
 - [Map services and aprx.json](#map-services)
   - [Since Enterprise 11.5 / Pro 3.5, publishing map services from existing configs fails](#map-services-1)
   - [Can GaiaBuilder keep advanced service properties such as javaHeapSize?](#map-services-2)
@@ -43,11 +44,11 @@ Oct 13, 2026
   - [Pop-up changes don't show after overwriting a map image layer](#map-services-10)
   - [Are query layers supported?](#map-services-11)
   - [A SOI policy uses portal group IDs that differ per environment](#map-services-12)
+  - [Environment-specific URLs in Arcade pop-ups aren't rewritten](#map-services-13)
 - [Geoprocessing services and toolboxes](#gp)
   - [The pipeline doesn't pick up my latest Python code for a GP service](#gp-1)
   - [The same GP service gets a different item ID in each portal](#gp-2)
   - [How do I deploy a Python toolbox with the ArcGIS Pro project template?](#gp-3)
-  - [Polling GP jobs on a standalone ArcGIS Server gives token errors](#gp-4)
 - [Data sources and rewrites](#data-sources)
   - [The deployed service points to the right table in the wrong database instance](#data-sources-1)
   - [A file geodatabase has a different path in TEST and PROD](#data-sources-2)
@@ -71,10 +72,9 @@ Oct 13, 2026
   - [A hosted feature service loses its relationship class when deployed](#portal-9)
   - [How do I migrate an item that references an Esri basemap VectorTileServer?](#portal-10)
   - [An Experience with a custom widget breaks after deployment](#portal-11)
-  - [Environment-specific URLs in Arcade pop-ups aren't rewritten](#portal-12)
-  - [Can GaiaBuilder manage a VertiGIS report or Printing Engine templates?](#portal-13)
-  - [How should a VertiGIS workflow read environment-specific settings?](#portal-14)
-  - [Special characters break when a VertiGIS Server workflow is updated](#portal-15)
+  - [Can GaiaBuilder manage a VertiGIS report or Printing Engine templates?](#portal-12)
+  - [How should a VertiGIS workflow read environment-specific settings?](#portal-13)
+  - [Special characters break when a VertiGIS Server workflow is updated](#portal-14)
 - [Other questions](#other)
   - [WMS layer pop-ups are empty in Map Viewer. Can GaiaBuilder fix this?](#other-1)
 
@@ -209,6 +209,11 @@ Something on the server had the service's config folder open, such as an Explore
 
 If Portal can't delete the item (it also tries to delete the linked service), delete the Portal item by hand. Then remove the service from the old ArcGIS Server and run the step again. A `KeyError 'deleteResults'` after moving the item registry to Oracle was fixed with a patch for 3.14.1.
 
+<a id="pipelines-14"></a>
+### Polling GP jobs on a standalone ArcGIS Server gives token errors.
+
+This is fixed in newer releases. When polling job status, GaiaBuilder now uses the normal GP token for non-admin URLs, and the log shows `Polling with gptoken`. Upgrade GaiaBuilder.
+
 [Back to top](#top)
 
 <a id="map-services"></a>
@@ -280,6 +285,11 @@ Yes, without extra configuration; a connection warning can be ignored if ArcGIS 
 
 The item registry can't remap these yet; it is on the roadmap. For now, copy the SOI configuration from the root `extensions` into an `extensions` property inside each environment, with that environment's group ID. The overrides appear in the log.
 
+<a id="map-services-13"></a>
+### Environment-specific URLs in Arcade pop-ups aren't rewritten.
+
+Use `rewrite_inputs` in `aprx.json` and `rewrite_outputs` in the server/environment configuration (the `serverconfiguration` file, named `<name>.server.json` by default when created through the wizard), with matching keys. Every input is searched in the whole `.mapx` and replaced by its output, and the pipeline log shows the replacements. Recent versions also apply these rewrites to pop-ups stored in `<itemid>.data.json`. See [Mapservice JSON configuration](https://github.com/merkator-software/GaiaBuilder-manual/wiki/Mapservice-JSON-configuration).
+
 [Back to top](#top)
 
 <a id="gp"></a>
@@ -302,11 +312,6 @@ Set `"include_toolbox": "TOOLBOXES"` in `aprx.json`. `package_type` defaults to 
 
 - **`ERROR 002700 "CalculateValue (mb)" not available`:** a ModelBuilder model in a `.atbx` in the project. Remove it; GaiaBuilder on ArcGIS Server can't handle it.
 - **"Create Zipfile" fails:** ArcGIS runs the toolbox code while packaging, and any raised error fails the job. Don't call `arcpy.mp.ArcGISProject("CURRENT")` at module level. Move it into each tool's `execute()`.
-
-<a id="gp-4"></a>
-### Polling GP jobs on a standalone ArcGIS Server gives token errors.
-
-This is fixed in newer releases. When polling job status, GaiaBuilder now uses the normal GP token for non-admin URLs, and the log shows `Polling with gptoken`. Upgrade GaiaBuilder.
 
 [Back to top](#top)
 
@@ -444,24 +449,19 @@ Use a normal Content project with `content.json`; a custom vector tile style is 
 <a id="portal-11"></a>
 ### An Experience with a custom widget (e.g. Street Smart) breaks after deployment.
 
-Add the widget item to the GaiaBuilder item registry.
+Add the widget item to the GaiaBuilder item registry. Alternatively, deploy the widget configuration's portal item through GaiaBuilder too: GaiaBuilder then tries to keep its item ID the same across environments and ensures a record for it exists in the item registry.
 
 <a id="portal-12"></a>
-### Environment-specific URLs in Arcade pop-ups aren't rewritten.
-
-Use `rewrite_inputs` in `aprx.json` and `rewrite_outputs` in the server/environment configuration (the `serverconfiguration` file, named `<name>.server.json` by default when created through the wizard), with matching keys. Every input is searched in the whole `.mapx` and replaced by its output, and the pipeline log shows the replacements. Recent versions also apply these rewrites to pop-ups stored in `<itemid>.data.json`. See [Mapservice JSON configuration](https://github.com/merkator-software/GaiaBuilder-manual/wiki/Mapservice-JSON-configuration).
-
-<a id="portal-13"></a>
 ### Can GaiaBuilder manage a VertiGIS report or Printing Engine templates?
 
 Printing Engine templates (`.pagx`) are supported since 2.14.0 / 3.9.0. A VertiGIS report is stored on VertiGIS Server, and the add-in's token has no rights there. Use the [VertiGIS Server pipeline example](https://github.com/merkator-software/GaiaBuilder-manual/blob/master/Configuration_examples/Vertigis%20Server/readme.md), which generates a VertiGIS token.
 
-<a id="portal-14"></a>
+<a id="portal-13"></a>
 ### How should a VertiGIS workflow read environment-specific settings?
 
-Don't read `web.config` from web-connected workflows; it is a security risk. Use a server workflow that reads a dedicated config file on the web server, with the same path everywhere and different content per environment. GaiaBuilder manages only Portal items (client workflows). A server workflow can be versioned by switching it to a client workflow temporarily.
+Don't read `web.config` from web-connected (client) workflows; it is a security risk. Use a server workflow that reads a dedicated config file on the web server, with the same path everywhere and different content per environment. GaiaBuilder can version and deploy server workflows directly: create a Content project with the **Vertigis Server items** option to manage server workflows, reports and legacy templates, alongside client workflows. See [Create New Content Project](Create-New-Content-Project).
 
-<a id="portal-15"></a>
+<a id="portal-14"></a>
 ### Special characters break when a VertiGIS Server workflow is updated by the pipeline.
 
 This was an encoding bug: `json.dump` in `serviceDefinitionClass.py` lacked `ensure_ascii=False`. It is fixed in later releases.
