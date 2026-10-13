@@ -13,4 +13,6 @@ The following parameters are used as input to the script:
 * USER : the Portal or ArcGIS Online  Build-in User username
 * PASSWORD : the Portal or ArcGIS Online Build-in User password
 * API_KEY : API Key on ArcGIS Enterprise 11.5 or ArcGIS Online. This is an alternative to user/password sign in and no build-in user credentials have to be used
+* GIS_PROXY_USER : Required when deploying a Service Proxy Item (`"action": "deployProxy"` in [content JSON configuration](content-JSON-configuration)), the username for the external service the proxy item stores credentials for. This account is independent of USER/PASSWORD above, which sign in to Portal itself
+* GIS_PROXY_PASSWORD : the password for GIS_PROXY_USER. Proxy credentials must be passed through these environment variables; they are never stored in Git or in the JSON configuration files
 

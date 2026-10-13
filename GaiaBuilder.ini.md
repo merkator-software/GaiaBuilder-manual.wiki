@@ -18,7 +18,7 @@ Configuration of the work directories for GaiaBuilder. The directories are creat
 ## ARCGISSECTIONS
 The first ArcGIS Section is \[TEMPLATE\]. Copy the \[TEMPLATE\] section to \[DEV\] and configure the development environment
 - tokenurl: For a Federated ArcGIS Enterprise Environment: the URL token endpoint of your Portal Server, For a Standalone ArcGIS Server: the URL token endpoint of your ArcGIS Server. When the webadapter blocks administrative access or when the webadapter is secured with Web-tier authentication, then this should be on port 6443
-- referer: the admin endpoint of your ArcGIS Server. When the webadapter blocks administrative access or when the webadapter is secured with Web-tier authentication, then this should be on port 6443
+- referer: the admin endpoint of your ArcGIS Server. When the webadapter blocks administrative access or when the webadapter is secured with Web-tier authentication, then this should be on port 6443. For ArcGIS Online, use `https://www.arcgis.com` as the referer instead of a server admin endpoint
 - portalurl: the hostname and webadaptor with trailing slash to your Portal
 - serverurl: the hostname and webadaptor with trailing slash to your ArcGIS Server. When the webadapter blocks administrative access or when the webadapter is secured with Web-tier authentication, then this should be on port 6443
 - federated: true / false , choose true when the ArcGIS Server is Federated with Portal for ArcGIS. Choose false if your ArcGIS Server is a standalone server

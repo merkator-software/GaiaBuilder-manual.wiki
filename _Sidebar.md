@@ -1,5 +1,7 @@
 **[Home](Home)**
 
+**[FAQ](GaiaBuilder-FAQ)**
+
 **Getting Started**
 - [Requirements GaiaBuilder ArcGIS Pro Add-in](Requirements-GaiaBuilder-ArcGIS-Pro-MapxJSON-Add-In)
 - [Installation & Configuration](Content-AddIn-installation-and-configuration)
@@ -52,7 +54,7 @@
 **Service Publishing**
 - [Import Mapservice Wizard](Import-Mapservice-Wizard)
 - [Export Map to JSON](Export-To-JSON)
-- [Import JSON to Map](Import-From-JSON)
+- [Import Map From JSON](Import-From-JSON)
 - [Export Mapx](Export-Mapx)
 - [Import Mapx](Import-Mapx)
 - [Create Mapservice JSON](Create-Mapservice-JSON)

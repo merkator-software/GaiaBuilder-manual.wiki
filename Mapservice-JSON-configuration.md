@@ -32,7 +32,8 @@ VectorTileService | object | | Optional, can contain overrides for vectortile se
 forcedeletetiles | bool | true / false | Optional, deletes the existing tiles on a tiled mapservice cache
 forcedeletecache | bool | true / false | Optional, deletes the tiled mapservice cache
 forcecreatetiles | bool | true / false | Optional, recreates all tiles on a new or existing tiled mapservice cache\
-frameworkProperties | object | {} | Optional, SOI and SOE configuration properties, default {} when no SOI or SOE is configured. The configuration depends on your SOI or SOE, use the Import Mapservice To JSON From Current Portal tool from the Toolbox in ArcGIS Pro to fetch the existing configuration from your ArcGIS Server 
+frameworkProperties | object | {} | Optional, advanced service properties set through the ArcGIS Server Admin REST interface, such as `javaHeapSize`, as well as SOI and SOE configuration properties, default {} when none of these are configured. The configuration depends on your advanced properties, SOI or SOE; use the Import Mapservice To JSON From Current Portal tool from the Toolbox in ArcGIS Pro to fetch the existing configuration from your ArcGIS Server 
+include_toolbox | string | "TOOLBOXES" / "NO_TOOLBOXES" | Optional, default "NO_TOOLBOXES", used with `action: "publishTemplate"`, set to "TOOLBOXES" to package Python toolboxes (`.pyt`) referenced by the project along with the project template or package
 keepAliveInterval | integer | -1 - 3600 | Optional, sets the interval in seconds to check and repair instances. -1 disables the check
 layerDataJson | string | | Optional, the filename of the JSON configuration for the Mapservice in Portal for ArcGIS 
 mapx | string | | Required, the filename of the ArcGIS Pro Mapx. This file should be in the same directory when publishing from Mapx and combined with the -m option
@@ -64,6 +65,7 @@ minScale | integer | > 1 | Optional, sets the minScale on a cached service
 name | string | | Required, the service name
 offline | bool | true / false | Optional, overrides the offline propery from gaiabuilder.ini for this specific configuration, setting offline to false will try to execute arcpy.SignInToPortal 
 outputdir| string | | Optional, the output directory a geoprocessing service deployed to this ArcGIS Server should use, overrides the default from GaiaBuilder.ini
+package_type | string | "PROJECT_TEMPLATE" / "PROJECT_PACKAGE" | Optional, default "PROJECT_TEMPLATE", used with `action: "publishTemplate"`, set to "PROJECT_TEMPLATE" to create an ArcGIS Pro project template (`.aptx`), or "PROJECT_PACKAGE" to create an ArcGIS Pro project package (`.ppkx`)
 portaldescription | string | | Optional, description text for the portal item, this discription can contain json-encoded HTML
 portalFolder | string | | Optional, the Portal folder the Mapservice is published to
 portalLogo | string | | Optional, configures the item logo in portal with specified file. This file should be in the same directory
@@ -74,10 +76,11 @@ recycleStartTime | string | "00:00" - "23:59" | Optional, sets the recycle start
 remove_extensions | string | | Optional, comma separated list of extensions. The listed extensions will be removed from the service configuration before the service is published. Use this when a SOE or SOI is blocking the publication process
 replicaMin | integer | | Optional, sets the minimum number of replicas for the microservice (ArcGIS Enterprise on Kubernetes only)
 replicaMax | integer | | Optional, sets the maximum number of replicas for the microservice (ArcGIS Enterprise on Kubernetes only)
+rewrite_inputs | object | {string:string} | Optional, dictionary of placeholder keys and the literal search text to find, for example an environment-specific URL used in an Arcade expression. The whole `.mapx` is searched, and in recent versions also pop-ups stored in `<itemid>.data.json`. Pair each key with a matching key in `rewrite_outputs` on the target server or environment to supply the replacement text; the pipeline log lists every replacement made
 schemaLockingEnabled | bool | true / false | Optional, enable or disable schema locking by the service
 serverFolder | string | | Optional, the ArcGIS Server folder the Mapservice is published to
 servers | object | ServerObject | Required, One or more server or environment configurations
-serverconfiguration | string | | Optional, can replace the servers object with a separate servers JSON file configuration, can be used to configure the same servers configuration for different services and updating a service configuration won't update the settings in this file.
+serverconfiguration | string | | Optional, can replace the servers object with a separate servers JSON file configuration, can be used to configure the same servers configuration for different services and updating a service configuration won't update the settings in this file. The Create/Import Mapservice JSON wizards write this file as `<name>.server.json` by default
 stepconfiguration | string | |  Optional, the steps configured in this file will overrule the default steps from the commandline
 serviceType | string | "MapServer" | Required, must be MapServer
 service_type | string | 'ONLINE', 'EXISTING' | Optional, required when creating a Vectortile Service. When ONLINE is configured the Tile scheme will be for ArcGIS Online. When EXISTING is configured a tiling_scheme configuration file should be configured in this file
@@ -131,6 +134,7 @@ Serverobject use the environment name as the Key Value
 Key| Type| Values | Description
 --- | --- | --- | --- 
 datasources array | | Optional, instructions on how to update the datasources in the Layer of the Map, see Datasources below for more instructions
+rewrite_outputs | object | {string:string} | Optional, dictionary with the same keys as `rewrite_inputs` on the root level; the value for each key is the replacement text to use for this environment
 sharing | json dictionary {string:string / list} | | {"unshare" : "true / false", "esriEveryone": "true / false","organization": "true / false","groups": ["Group1","Group2" ]} ,"managementgroups" :[ "Shared update group"]| Setting esriEveryone to "true" makes the content available to anonymous users. Setting organization to "true" makes the content available to logged in users. groups contains a list of group names, separated by comma, managementgroups contains a list of group names with the Shared Update capability set, unshare ="true" will unshare the item completely on the portal before sharing it with the configured groups 
 sharingMapService, sharingFeatureService, sharingXXX | json dictionary {string:string / list} | | {"unshare" : "true / false", "esriEveryone": "true / false","organization": "true / false","groups": ["Group1","Group2" ]} ,"managementgroups" :[ "Shared update group"]| the same settings as above for sharing, but applied to the service type specified as the postfix after sharing. This makes it possible to differentiate the sharing settings of extensions, for example, you can use sharingFeatureService to share only the FeatureService extension with some additional groups. Be aware that this is only for better discoverability of content and cannot be used for advanced security on services or extensions. For example, when you share the MapService with the organization, the FeatureService is also available to the organization, not matter the configuration under sharingFeatureService.
 sharingjson | | Optional, file reference where the sharing configuration can be stored, which includes an inheriting mechanism. Details of this format can be found below

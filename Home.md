@@ -29,6 +29,8 @@ As your DTAP grows, [Presets](Presets) let you group environments together so us
 
 See [Updating GaiaBuilder](Updating-GaiaBuilder) when a new version is released.
 
+Running into an issue? Check the [FAQ](GaiaBuilder-FAQ) for common errors and their fixes.
+
 ## Content Publishing
 Deploy Webmaps, Webapps, Dashboards and other Portal items.
 * [Create New Content Project](Create-New-Content-Project), [Modify Content Project](Modify-Content-Project), [Update Content](Update-Content-Project), [Upload Content](Upload-Content-Project), [Restore Content](Restore-Content-Project), [Copy Content](Copy-Content)
@@ -44,7 +46,7 @@ Version Groups and Organizational Settings of Portal or ArcGIS Online in Git. Se
 ## Service Publishing
 Export maps to JSON and deploy mapservices, featureservices and geoprocessing services.
 * [Import Mapservice Wizard](Import-Mapservice-Wizard), a streamlined way to export the active map and configure the matching mapservice in a single flow
-* [Export To JSON](Export-To-JSON), [Import From JSON](Import-From-JSON), [Export Mapx](Export-Mapx), [Import Mapx](Import-Mapx)
+* [Export To JSON](Export-To-JSON), [Import Map From JSON](Import-From-JSON), [Export Mapx](Export-Mapx), [Import Mapx](Import-Mapx)
 * [Create Mapservice JSON](Create-Mapservice-JSON), [Import Mapservice to JSON](Import-Mapservice-to-JSON), [Add Database Configuration to JSON](Add-Database-Configuration), [Add Security Configuration to JSON](Add-Security-Configuration), [Add Database Hints to JSON](Add-database-hint)
 * Reference: [Mapservice JSON](Mapservice-JSON-configuration), [Sceneservice JSON](Sceneservice-JSON-configuration), [GP JSON](GP-JSON-configuration)
 * Services published by GaiaBuilder can also be removed again, automatically cleaning up the GaiaBuilder Item Registry, see [Deleting Content and Services](Deleting-Content-and-Services)

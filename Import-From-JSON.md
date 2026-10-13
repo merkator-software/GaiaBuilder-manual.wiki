@@ -1,9 +1,9 @@
 ![images/AddInToolbar.png](images/AddInToolbar.png)
 
-The Import From JSON restores the database connections to create a Mapx file. The Mapx can be imported into the current project or saved to a Mapx file on disk.
+The Import Map From JSON restores the database connections to create a Mapx file. The Mapx can be imported into the current project or saved to a Mapx file on disk.
 
 # Usage
-Click the Import From JSON Button in the AddIn Toolbar
+Click the Import Map From JSON Button in the AddIn Toolbar
 
 ![images/AddInImportPaneStart.png](images/AddInImportPaneStart.png)
 
