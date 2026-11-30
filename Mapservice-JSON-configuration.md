@@ -138,6 +138,23 @@ rewrite_outputs | object | {string:string} | Optional, dictionary with the same 
 sharing | json dictionary {string:string / list} | | {"unshare" : "true / false", "esriEveryone": "true / false","organization": "true / false","groups": ["Group1","Group2" ]} ,"managementgroups" :[ "Shared update group"]| Setting esriEveryone to "true" makes the content available to anonymous users. Setting organization to "true" makes the content available to logged in users. groups contains a list of group names, separated by comma, managementgroups contains a list of group names with the Shared Update capability set, unshare ="true" will unshare the item completely on the portal before sharing it with the configured groups 
 sharingMapService, sharingFeatureService, sharingXXX | json dictionary {string:string / list} | | {"unshare" : "true / false", "esriEveryone": "true / false","organization": "true / false","groups": ["Group1","Group2" ]} ,"managementgroups" :[ "Shared update group"]| the same settings as above for sharing, but applied to the service type specified as the postfix after sharing. This makes it possible to differentiate the sharing settings of extensions, for example, you can use sharingFeatureService to share only the FeatureService extension with some additional groups. Be aware that this is only for better discoverability of content and cannot be used for advanced security on services or extensions. For example, when you share the MapService with the organization, the FeatureService is also available to the organization, not matter the configuration under sharingFeatureService.
 sharingjson | | Optional, file reference where the sharing configuration can be stored, which includes an inheriting mechanism. Details of this format can be found below
+workspace_connectionstring_rewrites | object | {string:object} | Optional, rewrites the database user and schema in the workspace connection strings for this target environment. Both the `USER` and `SCHEMA` keys are required, each with a dictionary that maps the source value to the target value. If no rewrite is wanted for `USER` or `SCHEMA`, use the same value for the source and the target. The `USER` rewrite is applied before the full workspace connection string is reconstructed, so it can be used to remap to a different database user on this target environment. See [workspace_connectionstring_rewrites](#workspace_connectionstring_rewrites) below for an example
+
+### workspace_connectionstring_rewrites
+In the example below, the database user `gis` is updated to `gisdemo`, and the schema `gis` is updated to `gisdemo`.
+
+Both `USER` and `SCHEMA` must always be present in the configuration. If you don't want to rewrite one of them, map the value to itself. For example, to keep the user `gis` and only rewrite the schema, use `"USER" : {"gis": "gis"}`.
+
+> **Note:** the matching is currently case sensitive. `"gis"` will not match `GIS` or `Gis`, so use exactly the same casing as in the source connection string.
+
+```json
+{
+    "workspace_connectionstring_rewrites" : {
+        "USER" : {"gis": "gisdemo"},
+        "SCHEMA" : {"gis": "gisdemo"}
+    }
+}
+```
 
 ### datasources
 Datasources contains an array of objects, depending on desired behavior when restoring the mapx
