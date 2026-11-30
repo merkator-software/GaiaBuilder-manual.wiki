@@ -10,7 +10,7 @@ The following parameters are used as input to the script:
 * -p / password= Optional, Portal build in user password
 * -c / createSDFile= Optional default true, true/false, should a .SD service definition file be created
 * -h / stopService= Optional default true, true/false, should the service be stopped
-* -d / deleteService= Optional default false, true/false, should the service be deleted
+* -d / deleteService= Optional default false, true/false, should the service be deleted. Deleting the service might also remove the relatedItems from ArcGIS Enterprise; however, if delete protection is enabled on the Portal items (configured in the JSON with `"protected": "true"`), the items are kept, including their view count.
 * -i / installService= Optional default true, true/false, should the .SD service definition be published to the server, requires -c option or existing .SD file in the PUB directory
 * -a / configureService= Optional default true, true/false, should mapservice be configured with the settings from the json file
 * -z / startService= Optional default true, true/false, should the service be started
