@@ -9,6 +9,9 @@
 - [Updating GaiaBuilder](Updating-GaiaBuilder)
 - [Upgrading from 3.13.1 to 3.14.0](Upgrading-from-3.13.1-to-3.14.0)
 
+**Repository Configuration**
+- [Actions](Actions)
+
 **Deployment Architecture**
 - [Deploy Patterns (DTAP)](Deploy-Patterns)
 - [Build Server Setup: Jenkins](Installation-and-configuration-jenkins)

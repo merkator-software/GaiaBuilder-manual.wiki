@@ -27,6 +27,7 @@ This function is an alternative to:
 * Enable warnings for non-GIT-directories when loading/importing files: You will get a warning the file location you're trying to open is not a GIT repository and no GIT functions will be executed
 * Enable warnings for non-GIT-directories when saving/exporting files: You will get a warning the file location you're trying to save is not a GIT repository and no GIT functions will be executed
 * Enable all GIT notifications: The GIT execution will show as toast notifications when enabled
+* Enable GIT complete actions: when enabled, GaiaBuilder shows the [Actions](Actions) of the repository after a GIT commit and push
 * GIT External Tool Path: the file location of your favorite GIT tool (VS Code, Source Tree, Github), when configured you can start your tool and open the GIT repo there
 
 ## GIT command settings
