@@ -11,6 +11,7 @@
 
 **Repository Configuration**
 - [Actions](Actions)
+- [Folder Configuration](Folder-Configuration)
 
 **Deployment Architecture**
 - [Deploy Patterns (DTAP)](Deploy-Patterns)
