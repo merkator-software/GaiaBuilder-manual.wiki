@@ -16,7 +16,7 @@ Binary files are not supported and cannot be included in a content project:
 * Images
 
 ## Create a content project
-Open ArcGIS Pro, open a project and navigate to the Add-In Section of the Ribbon. Click Copy Content
+Open ArcGIS Pro, open a project and go to the GaiaBuilder tab of the ribbon. Click Copy Content in the GaiaBuilder Content group
 1. Sign in to the environment where you want to copy the content from and sign in to the environment where you want top copty content to, when this is a separate server.
 2. Select the source environment to copy the content from. 
 3. Click browse items to select the Portal Content Items you want to include in the project. The browse window doesn't show all types of content, Web Mapping Applications are not supported by the browse window of ArcGIS Pro. When the item is not visible in the browse window:

@@ -10,7 +10,7 @@ Portal and ArcGIS Online administration is spread across many settings pages, an
 * **Rollback**: a configuration change that causes problems can be reverted with Git, the same way as any other code change
 
 ## Tools
-Portal Configuration is part of the GaiaBuilder Content Publishing ribbon in ArcGIS Pro:
+The Portal Configuration tools are in the GaiaBuilder Portal Configuration group on the GaiaBuilder tab of the ribbon in ArcGIS Pro:
 * [Create New Portal Configuration](Create-New-Portal-Configuration) captures the current Groups and Organizational Settings from the active Portal into a new deploy configuration
 * [Modify Portal Configuration](Modify-Portal-Configuration) changes which Groups and Organizational Settings are included in an existing configuration, and which environments it targets
 * [Update Portal Configuration](Update-Portal-Configuration) refreshes the files of an existing configuration with the latest values from the active Portal

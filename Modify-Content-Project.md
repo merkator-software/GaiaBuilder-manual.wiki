@@ -1,7 +1,7 @@
 Modify Content Project opens the deploy configuration JSON file of an existing content project and lets you change its configuration: add or remove items, change the environment, sharing and delete protection settings, or adjust the advanced options. Unlike [Create New Content Project](Create-New-Content-Project), it does not let you change how the items for the project are sourced (manually, from a Portal Group, a Portal User and Folder, Service Proxy Items or Vertigis Server items), that choice is fixed when the project is created.
 
 ## Modify a content project
-Open ArcGIS Pro, open a project and navigate to the Add-In Section of the Ribbon. Click Modify Content Project
+Open ArcGIS Pro, open a project and go to the GaiaBuilder tab of the ribbon. Click Modify Content Project in the GaiaBuilder Content group
 
 ![images/AddInToolbar.png](images/AddInToolbar.png)
 

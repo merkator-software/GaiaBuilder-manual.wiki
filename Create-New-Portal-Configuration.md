@@ -3,7 +3,7 @@ This tool captures Groups and Organizational Settings from the active Portal int
 It's generally a good idea to create multiple, smaller Portal Configurations instead of one configuration with everything, for example a separate configuration per set of related Groups. This keeps configurations focused and avoids unrelated changes ending up in the same commit or deploy. There are exceptions though: combine a setting with the Groups it references into a single configuration whenever that setting depends on those Groups, for example the Home page and Resources (a Featured Group or a group used in the Gallery), the Basemap gallery, Configurable apps, Web styles or Analysis layers groups under Map and Scene, the Featured Groups under Groups, or the default Groups under New Member Defaults. Deploying a setting without the Groups it references already present can leave it referencing Groups that don't exist yet on the target Portal.
 
 ## Create a Portal Configuration
-Open ArcGIS Pro, open a project and navigate to the Add-In Section of the Ribbon. Click Create New Portal Configuration in the GaiaBuilder Portal Configuration group
+Open ArcGIS Pro, open a project and go to the GaiaBuilder tab of the ribbon. Click Create New Portal Configuration in the GaiaBuilder Portal Configuration group
 
 ![images/AddInToolbar.png](images/AddInToolbar.png)
 

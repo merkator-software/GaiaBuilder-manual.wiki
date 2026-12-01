@@ -1,7 +1,7 @@
 Modify Portal Configuration opens the deploy configuration JSON file of an existing [Portal Configuration](Portal-Configuration) and lets you change which Groups and Organizational Settings it includes, and which environments it targets.
 
 ## Modify a Portal Configuration
-Open ArcGIS Pro, open a project and navigate to the Add-In Section of the Ribbon. Click Modify Portal Configuration in the GaiaBuilder Portal Configuration group
+Open ArcGIS Pro, open a project and go to the GaiaBuilder tab of the ribbon. Click Modify Portal Configuration in the GaiaBuilder Portal Configuration group
 
 ![images/AddInToolbar.png](images/AddInToolbar.png)
 

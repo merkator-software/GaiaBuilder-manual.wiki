@@ -3,7 +3,7 @@
 The Import Map From JSON restores the database connections to create a Mapx file. The Mapx can be imported into the current project or saved to a Mapx file on disk.
 
 # Usage
-Click the Import Map From JSON Button in the AddIn Toolbar
+Click Import Map From Json in the GaiaBuilder Map to JSON group on the GaiaBuilder tab of the ribbon
 
 ![images/AddInImportPaneStart.png](images/AddInImportPaneStart.png)
 

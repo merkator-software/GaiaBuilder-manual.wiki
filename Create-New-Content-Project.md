@@ -23,7 +23,7 @@ ArcGIS Pro Templates (APRX templates) and Mobile Map Packages are not deployed t
 Binary files, such as Documents (PDF, Excel), Images and Zipped File Geodatabases or Shapefiles, can be included in a content project, but no JSON rewrites (URL's, ItemID's, texts) are applied to them. Because GIT tracks binary files as opaque blobs instead of readable text, changes to these files are difficult to review and track in version control.
 
 ## Create a content project
-Open ArcGIS Pro, open a project and navigate to the Add-In Section of the Ribbon. Click Create New Content Project
+Open ArcGIS Pro, open a project and go to the GaiaBuilder tab of the ribbon. Click Create New Content Project in the GaiaBuilder Content group
 
 1. Enter the path for the deploy configuration JSON file. The parent directory of this file will be used to save the content files to as well.
 2. Choose how the Portal Items for this project are selected:
