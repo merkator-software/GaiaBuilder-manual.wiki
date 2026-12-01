@@ -5,7 +5,7 @@ The folder configuration enforces a predefined folder structure in a GIT reposit
 
 The folder configuration is stored per GIT repository, in the file `.gaiabuilder/.config.json` in the root of the repository. Because the file is part of the repository, everyone who works in that repository uses the same folder structure.
 
-> **Note:** the folder configuration is applied by the GaiaBuilder wizards, such as the Create Content Project wizard (including its classic form) and the [Import Mapservice Wizard](Import-Mapservice-Wizard). The geoprocessing tools that you run from the Geoprocessing pane ignore the folder configuration and always write to the folder you specify in the tool.
+> **Note:** the folder configuration is applied by the GaiaBuilder wizards, such as the Create Content Project wizard (including its classic form) the [Import Mapservice Wizard](Import-Mapservice-Wizard) and the [Import Imageservice Wizard](Import-Imageservice-Wizard). The geoprocessing tools that you run from the Geoprocessing pane ignore the folder configuration and always write to the folder you specify in the tool.
 
 ## Edit the folder configuration
 Use the Edit Folder Config tool to create or edit the folder configuration of a repository.

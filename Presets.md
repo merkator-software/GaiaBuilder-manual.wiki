@@ -106,8 +106,8 @@ Filter | Preset is offered when you work with
 --- | ---
 Configuration | Portal configurations
 Content | content projects
-Map services | map services
-Image services | image services
+Map services | map services, in the [Import Mapservice Wizard](Import-Mapservice-Wizard)
+Image services | image services, in the [Import Imageservice Wizard](Import-Imageservice-Wizard)
 Hosted services | hosted services
 GP services | geoprocessing services
 

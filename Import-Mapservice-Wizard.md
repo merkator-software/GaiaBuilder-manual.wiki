@@ -2,12 +2,12 @@ The Import Mapservice Wizard provides a streamlined experience to save the activ
 
 When [presets](Presets) are configured, the wizard lets you pick a preset to select the target environments in one go. When no presets are configured, the wizard defaults to all registered environments. The wizard also tries to automatically pick the right [database hint](Add-database-options-env) for the active map, based on the Database Hint options configured for the source environment.
 
-For advanced scenarios, or when importing a configuration for another service type, [Import Service Configuration](Import-Mapservice-to-JSON) still needs to be used.
+To import an image service, use the [Import Imageservice Wizard](Import-Imageservice-Wizard). For advanced scenarios, or when importing a configuration for another service type, [Import Service Configuration](Import-Mapservice-to-JSON) still needs to be used.
 
 # Usage
 Make sure a Map is visible, this map will be exported. If you have multiple maps in your project, open the map you wish to export from the Catalog Pane.
 
-Click Import Mapservice Wizard in the GaiaBuilder Map to JSON group on the GaiaBuilder tab of the ribbon
+Click Import Mapservice Wizard in the GaiaBuilder Map to JSON group on the GaiaBuilder tab of the ribbon. The arrow under the button opens the other wizards, such as the [Import Imageservice Wizard](Import-Imageservice-Wizard)
 
 ![images/AddInToolbar.png](images/AddInToolbar.png)
 
