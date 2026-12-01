@@ -66,7 +66,7 @@ Open ArcGIS Pro, open a project and navigate to the Add-In Section of the Ribbon
 
 ![images/Create-Portal-config-org-member-security.png](images/Create-Portal-config-org-member-security.png)
 
-3. **Environments**: optionally select a [Preset](Presets) to quickly select its environments, then check the environments to include in the Environment table
+3. **Environments**: optionally select a [Preset](Presets) to quickly select its environments (only presets with Configuration checked in their [filter](Presets#filter) are listed), then check the environments to include in the Environment table
 4. Select the source environment from the dropdown menu
 5. Advanced options:
     - Remove folder content: when enabled, clears the configuration's output folder before writing the newly selected configuration files

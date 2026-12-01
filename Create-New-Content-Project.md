@@ -48,7 +48,7 @@ Open ArcGIS Pro, open a project and navigate to the Add-In Section of the Ribbon
 
     ⚠️ Don't use **Inherit sharing and folder from the item** together with **Portal Items from a Portal Group** or **Portal Items from a Portal User and Folder** when importing into a Virtual DTAP (a single ArcGIS Enterprise deployment where DEV, TEST, ACC and PROD share the same Portal). Inheriting the sharing and folder makes GaiaBuilder create the deployed Test, Acceptance and Production items in the same group or folder as the source item. Since the item selection for that group or folder is re-evaluated on every update, these newly created items will be picked up as additional source items on the next update, duplicating them in the JSON configuration and in Git. Use **Configure sharing and folder manually** with a dedicated Portal Folder or Group per environment on a Virtual DTAP instead.
 
-    Optionally, select a **Preset** to quickly select the environments which belong to that [preset](Presets).
+    Optionally, select a **Preset** to quickly select the environments which belong to that [preset](Presets). Only presets with Content checked in their [filter](Presets#filter) are listed.
 
     Configure each environment in the table:
     1. The pencil icon (de)selects the environment. An unchecked environment is not written to the configuration

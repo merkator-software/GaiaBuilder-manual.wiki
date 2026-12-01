@@ -13,6 +13,7 @@ This tool can only be run after you've run [Upgrade Environment Registry](Upgrad
     - Preset Alias: enter the name that will be shown to users wherever the preset can be selected, this can contain spaces
     - Preset Description: enter explanatory text for the preset
     - Preset Order: enter a number to sort the presets wherever they are displayed
+    - Filter (from GaiaBuilder 3.16): check the types of items the preset is used for: Configuration, Content, Map services, Image services, Hosted services and/or GP services. The wizards only offer the preset when its filter includes the type of item the wizard creates. Use Select All to check every type. See [Filter](Presets#filter) for details
 
 ![images/preset-add.png](images/preset-add.png)
 

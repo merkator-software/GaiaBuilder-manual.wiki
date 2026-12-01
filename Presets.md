@@ -95,3 +95,22 @@ A preset can only contain environments that are already registered, so run [Add 
 - Preset Alias: the name shown to users wherever the preset can be selected, this can contain spaces
 - Preset Description: explanatory text for the preset
 - Preset Order: a number used to sort the presets wherever they are displayed
+- Filter: the types of items the preset is used for, see [Filter](#filter) below
+
+## Filter
+_Available from GaiaBuilder 3.16._
+
+The filter decides in which wizards a preset is offered. A wizard only shows the presets whose filter includes the type of item that wizard creates. For example, a preset with only Content checked is offered when you create a content project, but not in the [Import Mapservice Wizard](Import-Mapservice-Wizard), which only shows presets with Map services checked.
+
+Filter | Preset is offered when you work with
+--- | ---
+Configuration | Portal configurations
+Content | content projects
+Map services | map services
+Image services | image services
+Hosted services | hosted services
+GP services | geoprocessing services
+
+Use the filter to keep the preset list in each wizard short and relevant. In the [Base deployment and Image Server](#example-base-deployment-and-image-server) example above, you would check Content, Map services and Hosted services for the `BASE` preset and only Image services for the `IMAGE` preset, so the `IMAGE` preset isn't offered when you create a content project.
+
+The filter is stored as a blocklist: GaiaBuilder saves the types that are unchecked. Presets created before GaiaBuilder 3.16 have no blocked types, so they continue to be offered in every wizard until you change their filter.

@@ -14,7 +14,7 @@ Open ArcGIS Pro, open a project and navigate to the Add-In Section of the Ribbon
     - The up and down arrow buttons manually reorder the selected item, overriding GaiaBuilder sorting
 4. The Environments section is pre-filled with the project's current configuration. Change it the same way as described in [Create New Content Project](Create-New-Content-Project):
     - **Configure sharing and folder manually** or **Inherit sharing and folder from the item**
-    - Optionally select a **Preset** to quickly select the environments which belong to that [preset](Presets)
+    - Optionally select a **Preset** to quickly select the environments which belong to that [preset](Presets). Only presets with Content checked in their [filter](Presets#filter) are listed
     - The Environment table: the pencil icon (de)selects the environment, 🔒 delete protection, ✔️ authoritative, 🌎 share to anonymous users, 🏢 share with your organization, Groups, Portal Folder, Environment Filter, Hosted Layer Suffix and Hosted Layer Remove Suffix
 5. Content User: the user that will own the deployed content, or `__FROM_ITEM__` to derive ownership from the configuration of each individual item
 6. Select the source environment from the dropdown menu

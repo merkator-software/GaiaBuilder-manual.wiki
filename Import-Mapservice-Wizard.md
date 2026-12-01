@@ -29,7 +29,7 @@ The wizard opens and walks through the following steps:
 
 ![images/service-wizard-4.png](images/service-wizard-4.png)
 
-5. **Target Environments**: Pick a Preset from the dropdown to select its environments, or leave it on the default to select every registered environment. Then pick the Source Environment the active portal corresponds to, and select one or more target environments to publish to. The ItemID behavior, Import layer config and Apply layer metadata defaults in use are shown above the dropdowns, manage these in [GaiaBuilder Settings](GaiaBuilder-Settings).
+5. **Target Environments**: Pick a Preset from the dropdown to select its environments (only presets with Map services checked in their [filter](Presets#filter) are listed), or leave it on the default to select every registered environment. Then pick the Source Environment the active portal corresponds to, and select one or more target environments to publish to. The ItemID behavior, Import layer config and Apply layer metadata defaults in use are shown above the dropdowns, manage these in [GaiaBuilder Settings](GaiaBuilder-Settings).
 
 ![images/service-wizard-5.png](images/service-wizard-5.png)
 
