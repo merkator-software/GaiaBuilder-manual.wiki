@@ -108,7 +108,7 @@ Configuration | Portal configurations
 Content | content projects
 Map services | map services, in the [Import Mapservice Wizard](Import-Mapservice-Wizard)
 Image services | image services, in the [Import Imageservice Wizard](Import-Imageservice-Wizard)
-Hosted services | hosted services
+Hosted services | hosted feature services, in the [Import Hosted Featureservice Wizard](Import-Hosted-Featureservice-Wizard)
 GP services | geoprocessing services
 
 Use the filter to keep the preset list in each wizard short and relevant. In the [Base deployment and Image Server](#example-base-deployment-and-image-server) example above, you would check Content, Map services and Hosted services for the `BASE` preset and only Image services for the `IMAGE` preset, so the `IMAGE` preset isn't offered when you create a content project.

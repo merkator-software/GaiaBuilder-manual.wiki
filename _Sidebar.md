@@ -58,6 +58,7 @@
 **Service Publishing**
 - [Import Mapservice Wizard](Import-Mapservice-Wizard)
 - [Import Imageservice Wizard](Import-Imageservice-Wizard)
+- [Import Hosted Featureservice Wizard](Import-Hosted-Featureservice-Wizard)
 - [Export Map to JSON](Export-To-JSON)
 - [Import Map From JSON](Import-From-JSON)
 - [Export Mapx](Export-Mapx)

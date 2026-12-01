@@ -1,6 +1,6 @@
 The ImportMapserviceJSONTool imports the settings from an existing Mapservice and creates a JSON configuration file for deploying this Mapservice. After running this tool, the AddDatabaseInfo tool and the AddSecurityInfo tool can be used to add database configuration and security configuration to the JSON. This tool cannot be run from the command line.
 
-For a streamlined experience that combines exporting the active map, importing the service configuration and picking the right database hint in a single flow, use the [Import Mapservice Wizard](Import-Mapservice-Wizard) instead. For image services, use the [Import Imageservice Wizard](Import-Imageservice-Wizard). This tool is still needed for advanced scenarios and for importing configurations for other service types.
+For a streamlined experience that combines exporting the active map, importing the service configuration and picking the right database hint in a single flow, use the [Import Mapservice Wizard](Import-Mapservice-Wizard) instead. For image services, use the [Import Imageservice Wizard](Import-Imageservice-Wizard), and for hosted feature services the [Import Hosted Featureservice Wizard](Import-Hosted-Featureservice-Wizard). This tool is still needed for advanced scenarios and for importing configurations for other service types.
 
 ![images/ImportMapserviceJSONTool.png](images/ImportMapserviceJSONTool.png)
 * JSON config file: navigate to the folder where the JSON file should be created, this should be the same directory where the ArcGIS Pro file (APRX, Mapx, json) is.

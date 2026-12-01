@@ -24,6 +24,7 @@ GaiaBuilder is a single Add-In for ArcGIS Pro, combined with a Python Toolbox fo
     * Content such as Webmaps, Webapps and Dashboards: [Create New Content Project](Create-New-Content-Project)
     * Mapservices: [Import Mapservice Wizard](Import-Mapservice-Wizard)
     * Image services: [Import Imageservice Wizard](Import-Imageservice-Wizard)
+    * Hosted feature services: [Import Hosted Featureservice Wizard](Import-Hosted-Featureservice-Wizard)
     * Portal or ArcGIS Online administrative settings: [Portal Configuration](Portal-Configuration)
 
 As your DTAP grows, [Presets](Presets) let you group environments together so users don't have to pick each one by hand, and [Database Hint Options](Add-database-options-env) help GaiaBuilder tell apart multiple Enterprise Geodatabases that use the same username.
@@ -48,6 +49,7 @@ Version Groups and Organizational Settings of Portal or ArcGIS Online in Git. Se
 Export maps to JSON and deploy mapservices, featureservices and geoprocessing services.
 * [Import Mapservice Wizard](Import-Mapservice-Wizard), a streamlined way to export the active map and configure the matching mapservice in a single flow
 * [Import Imageservice Wizard](Import-Imageservice-Wizard), a streamlined way to configure an existing image service in a single flow
+* [Import Hosted Featureservice Wizard](Import-Hosted-Featureservice-Wizard), a streamlined way to export the active map and configure the matching hosted feature service in a single flow
 * [Export To JSON](Export-To-JSON), [Import Map From JSON](Import-From-JSON), [Export Mapx](Export-Mapx), [Import Mapx](Import-Mapx)
 * [Create Mapservice JSON](Create-Mapservice-JSON), [Import Mapservice to JSON](Import-Mapservice-to-JSON), [Add Database Configuration to JSON](Add-Database-Configuration), [Add Security Configuration to JSON](Add-Security-Configuration), [Add Database Hints to JSON](Add-database-hint)
 * Reference: [Mapservice JSON](Mapservice-JSON-configuration), [Sceneservice JSON](Sceneservice-JSON-configuration), [GP JSON](GP-JSON-configuration)

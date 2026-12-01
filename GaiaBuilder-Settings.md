@@ -9,7 +9,7 @@ In ArcGIS Pro, go to Settings -> Options -> GaiaBuilder
 * Enable database check on Export map to JSON: when enabled, [Export To JSON](Export-To-JSON) checks the map's database connections against ArcGIS Enterprise before exporting
 
 ## Mapservice Import Defaults
-These defaults are used by the [Import Mapservice Wizard](Import-Mapservice-Wizard), the [Import Imageservice Wizard](Import-Imageservice-Wizard) and by [Import Mapservice to JSON](Import-Mapservice-to-JSON) when no [Preset](Presets) overrides them.
+These defaults are used by the [Import Mapservice Wizard](Import-Mapservice-Wizard), the [Import Imageservice Wizard](Import-Imageservice-Wizard), the [Import Hosted Featureservice Wizard](Import-Hosted-Featureservice-Wizard) and by [Import Mapservice to JSON](Import-Mapservice-to-JSON) when no [Preset](Presets) overrides them.
 * Item ID Behavior: how the `sourceitemid` of a new Mapservice is determined, for example "MD5 Hash from URL Path" generates the ItemID as a hash of the URL subfolder, so the same service gets the same ItemID across every environment it's published to
 * Import layer configuration: when enabled, layer configurations (such as popups, labels and symbology authored in Portal) are downloaded from Portal along with the Mapservice
 * Apply layer metadata from database to portal: when enabled, layer metadata from the Enterprise Geodatabase is applied to the Portal item
