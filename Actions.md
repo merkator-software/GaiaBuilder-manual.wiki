@@ -6,13 +6,13 @@ Actions are follow-up links that GaiaBuilder shows after it has committed and pu
 The actions are stored per GIT repository, in the file `.gaiabuilder/.actions.json` in the root of the repository. Because the file is part of the repository, everyone who works in that repository gets the same actions.
 
 ## Requirements
-* GIT Push to remote is enabled in the [GIT command settings](GaiaBuilder-Settings#git-command-settings). Push requires GIT Commit local, GIT Pull and GIT Fetch from remote to be enabled as well
-* Enable GIT complete actions is enabled in the [GaiaBuilder Settings](GaiaBuilder-Settings#git-environment-settings)
+* GIT Push to remote is enabled in the [GIT Commands settings](GaiaBuilder-Settings#git-commands-settings). Push requires GIT Commit local, GIT Pull and GIT Fetch from remote to be enabled as well
+* Enable GaiaBuilder actions is enabled in the [GIT Commands settings](GaiaBuilder-Settings#git-commands-settings)
 * The repository contains a `.gaiabuilder/.actions.json` file with at least one action
 
 ## Enable Actions
 1. In ArcGIS Pro, go to Settings -> Options -> GaiaBuilder
-2. Under GIT Environment settings, check Enable GIT complete actions
+2. Under GIT Commands Settings, check Enable GaiaBuilder actions
 3. Click OK
 
 This setting is stored per user, so every user who wants to see the actions has to enable it.
@@ -49,7 +49,7 @@ After GaiaBuilder has committed and pushed your changes from the GIT Commit wind
 
 The window only opens after a push to the remote. It doesn't open when:
 * GIT Push to remote is disabled, or the changes are only committed locally
-* Enable GIT complete actions is disabled
+* Enable GaiaBuilder actions is disabled
 * The repository has no `.gaiabuilder/.actions.json` file
 * The actions file contains no valid actions. Actions without a name, or with a URL that doesn't start with `http://` or `https://`, are skipped
 
