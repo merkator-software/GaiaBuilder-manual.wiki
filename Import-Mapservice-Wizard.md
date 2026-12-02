@@ -21,7 +21,7 @@ The wizard opens and walks through the following steps:
 
 ![images/service-wizard-2.png](images/service-wizard-2.png)
 
-3. **Service Name & Files**: This name is used for every file GaiaBuilder generates and is pre-filled from the selected service, edit it if needed. The files to be generated (the \*.aprx.json or \*.mapx.json, the \*.server.json and the layer data JSON) are listed below it.
+3. **Service Name & Files**: This name is used for every file GaiaBuilder generates and is pre-filled from the selected service, edit it if needed. The files to be generated (the \*.aprx.json main configuration file, the \*.server.json and the layer data JSON) are listed below it. The exported map document is added in the next step.
 
 ![images/service-wizard-3.png](images/service-wizard-3.png)
 

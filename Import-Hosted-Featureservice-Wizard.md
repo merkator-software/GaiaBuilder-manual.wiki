@@ -21,7 +21,7 @@ The wizard opens and walks through the following steps:
 
 ![images/hosted-service-wizard-2.png](images/hosted-service-wizard-2.png)
 
-3. **Service Name & Files**: This name is used for every file GaiaBuilder generates and is pre-filled from the URL of the selected service, edit it if needed. When the repository has a folder configuration, the wizard shows the folder configured for Hosted Featureservices and the resulting Output Folder. The files to be generated (the \*.aprx.json, the \*.server.json, the \*.serviceproperties.json and the layer data JSON) are listed below it.
+3. **Service Name & Files**: This name is used for every file GaiaBuilder generates and is pre-filled from the URL of the selected service, edit it if needed. When the repository has a folder configuration, the wizard shows the folder configured for Hosted Featureservices and the resulting Output Folder. The files to be generated (the \*.aprx.json main configuration file, the \*.server.json, the \*.serviceproperties.json and the layer data JSON) are listed below it. The exported map document is added in the next step.
 
 ![images/hosted-service-wizard-3.png](images/hosted-service-wizard-3.png)
 

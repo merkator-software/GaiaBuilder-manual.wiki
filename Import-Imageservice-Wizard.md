@@ -21,7 +21,7 @@ The wizard opens and walks through the following steps:
 
 ![images/imageservice-wizard-2.png](images/imageservice-wizard-2.png)
 
-3. **Service Name & Files**: This name is used for every file GaiaBuilder generates and is pre-filled from the URL of the selected service, edit it if needed. When the repository has a folder configuration, the wizard shows the folder configured for Imageservices and the resulting Output Folder. The files to be generated (the \*.aprx.json, the \*.server.json and the layer data JSON) are listed below it.
+3. **Service Name & Files**: This name is used for every file GaiaBuilder generates and is pre-filled from the URL of the selected service, edit it if needed. When the repository has a folder configuration, the wizard shows the folder configured for Imageservices and the resulting Output Folder. The files to be generated (the \*.aprx.json main configuration file, the \*.server.json and the layer data JSON) are listed below it.
 
 ![images/imageservice-wizard-3.png](images/imageservice-wizard-3.png)
 
