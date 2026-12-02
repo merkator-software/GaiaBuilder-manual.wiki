@@ -25,6 +25,49 @@ Binary files, such as Documents (PDF, Excel), Images and Zipped File Geodatabase
 ## Create a content project
 Open ArcGIS Pro, open a project and go to the GaiaBuilder tab of the ribbon. Click Create New Content Project in the GaiaBuilder Content group
 
+From GaiaBuilder 3.16, Create New Content Project opens as a wizard. The wizard covers the most common scenario with a subset of the options of the full form:
+* The Portal Items are selected manually, by browsing or by Item ID
+* The items are sorted automatically
+* Sharing, Portal Folder and owner are inherited from each source item
+
+For any other scenario, click **Switch to classic form** in the top right corner of the wizard to open the full form, see [Classic form](#classic-form). The choices you already made in the wizard are carried over to the classic form.
+
+⚠️ You can't switch back from the classic form to the wizard. Close the window and click Create New Content Project again to start over in the wizard.
+
+### Wizard
+The wizard walks through the following steps:
+
+1. **Working Directory**: Choose the directory where the content project will be saved. Select the root of a Git repository, or a folder on the configured path (for example Content\Maps), to place the content project in the folder from the repository's [folder configuration](Folder-Configuration). If this folder is part of a Git repository, GaiaBuilder will fetch and pull the latest changes automatically.
+
+![images/content-wizard-1.png](images/content-wizard-1.png)
+
+2. **Portal Items**: Add the Portal Items from your active Portal with Browse Items, or paste an Item ID and click Add ItemID. Related items are added automatically. Not all item types are supported by the item browser: for Web Apps, go to the Portal, find the item and copy its Item ID, see step 3 of the [classic form](#classic-form). Each selected item shows its Item Type, Item ID, Owner, Date Created and Date Modified, click Remove to remove it again. The items are sorted automatically by item type and relations, then by creation date (oldest first). To select items from a Portal Group or a Portal User and Folder, Service Proxy Items or Vertigis Server items, switch to the classic form.
+
+![images/content-wizard-2.png](images/content-wizard-2.png)
+
+3. **Content Project Location**: The Project Title is proposed from the first selected item, edit it if needed. When the repository has a [folder configuration](Folder-Configuration), the title is used as the folder name for the `{project_title}` placeholder, and the wizard shows which folder is applied and the full path of the Content Project File.
+
+![images/content-wizard-3.png](images/content-wizard-3.png)
+
+4. **Target Environments**: Pick a Preset from the dropdown to select its environments (only presets with Content checked in their [filter](Presets#filter) are listed). Then pick the Source Environment the active portal corresponds to, and expand Target Environments to check the environments to deploy to. Sharing, Portal Folder and owner are inherited from each source item. Switch to the classic form to configure them manually per environment.
+
+![images/content-wizard-4.png](images/content-wizard-4.png)
+
+5. **Import Summary**: Review the Content Project File, the Portal Items, the sharing, folder and owner (Content User `__FROM_ITEM__`), and the source and target environments. The content project will be created with exactly these settings.
+
+![images/content-wizard-5.png](images/content-wizard-5.png)
+
+Expand **Advanced options** to change the JSON formatting, Overwrite, Rewrite ItemID's and Delete protection settings. These work the same as in the classic form, see step 8 of the [classic form](#classic-form).
+
+![images/content-wizard-5-advanced.png](images/content-wizard-5-advanced.png)
+
+Once every step is completed, click Import.
+
+### Classic form
+The classic form exposes all options. Open it with **Switch to classic form** in the wizard. The choices made in the wizard, such as the JSON file path, the selected items, the preset, the source environment and the Content User, are filled in:
+
+![images/content-wizard-to-classic.png](images/content-wizard-to-classic.png)
+
 1. Enter the path for the deploy configuration JSON file. The parent directory of this file will be used to save the content files to as well.
 2. Choose how the Portal Items for this project are selected:
     - **Manually select the Portal Items**: you pick the items yourself and the selection stays fixed. Use the Browse Items button or paste an Item ID, as described in step 3
